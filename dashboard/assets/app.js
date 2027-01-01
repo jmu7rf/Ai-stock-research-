@@ -8,6 +8,18 @@ function num(v, d = 2) {
   if (typeof v !== "number") return "—";
   return v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
 }
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
+  ));
+}
+function tickerLink(ticker) {
+  if (!ticker || ticker === "—") return "—";
+  const symbol = String(ticker).trim().toUpperCase();
+  if (!/^[A-Z][A-Z0-9.\-]{0,9}$/.test(symbol)) return esc(symbol);
+  const href = `https://robinhood.com/stocks/${encodeURIComponent(symbol)}/`;
+  return `<a class="ticker-link" href="${href}" target="_blank" rel="noopener noreferrer">${esc(symbol)}</a>`;
+}
 function moveClass(label) {
   if (!label) return "move-flat";
   if (label.startsWith("NEW")) return "move-new";
@@ -22,30 +34,35 @@ async function load() {
   return res.json();
 }
 
-function render(app) {
-  $("stamp").innerHTML = `<strong>Last refresh</strong><br>${app.last_refresh_ct || "unknown"}<br><span>As of ${app.as_of_date || "—"}</span>`;
-  $("disclaimer").textContent = app.disclaimer || "Research only. Not financial advice.";
-
-  const tb = $("top10").querySelector("tbody");
+function fillRankTable(tableId, rows) {
+  const tb = $(tableId).querySelector("tbody");
   tb.innerHTML = "";
-  (app.top10 || []).forEach((row) => {
+  (rows || []).forEach((row) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td>${row.rank ?? "—"}</td>
-      <td class="${moveClass(row.label)}">${row.label || "—"}</td>
-      <td><strong>${row.ticker || ""}</strong><br><span style="color:#9aabc4">${row.name || ""}</span></td>
+      <td class="${moveClass(row.label)}">${esc(row.label || "—")}</td>
+      <td>${tickerLink(row.ticker)}<br><span class="muted">${esc(row.name || "")}</span></td>
       <td>${num(row.price)}</td>
       <td>${pct(row.perf_1m)}</td>
       <td>${pct(row.perf_6m)}</td>
       <td>${pct(row.perf_1y)}</td>
       <td>${num(row.score, 1)}</td>
-      <td>${row.confidence || "—"}</td>
-      <td>${row.direction || "—"}</td>`;
+      <td>${esc(row.confidence || "—")}</td>
+      <td>${esc(row.direction || "—")}</td>`;
     tb.appendChild(tr);
   });
-  if (!(app.top10 || []).length) {
+  if (!(rows || []).length) {
     tb.innerHTML = `<tr><td colspan="10">No ranking data yet.</td></tr>`;
   }
+}
+
+function render(app) {
+  $("stamp").innerHTML = `<strong>Last refresh</strong><br>${esc(app.last_refresh_ct || "unknown")}<br><span>As of ${esc(app.as_of_date || "—")}</span>`;
+  $("disclaimer").textContent = app.disclaimer || "Research only. Not financial advice.";
+
+  fillRankTable("top10", app.top10 || []);
+  fillRankTable("top50", app.top50 || []);
 
   const hot = $("hot");
   hot.innerHTML = "";
@@ -55,10 +72,10 @@ function render(app) {
     (app.hot || []).forEach((row) => {
       const card = document.createElement("div");
       card.className = "card";
-      const reasons = (row.reasons || []).map((r) => `<span class="pill">${r}</span>`).join("");
-      card.innerHTML = `<h3>${row.ticker} <span style="color:#9aabc4;font-weight:500">${num(row.price)}</span></h3>
+      const reasons = (row.reasons || []).map((r) => `<span class="pill">${esc(r)}</span>`).join("");
+      card.innerHTML = `<h3>${tickerLink(row.ticker)} <span class="muted">${num(row.price)}</span></h3>
         <div>${reasons}</div>
-        <p class="empty">${row.flag || "Further research"} · volume vs avg ${typeof row.volume_ratio === "number" ? row.volume_ratio.toFixed(2) + "x" : "—"}</p>`;
+        <p class="empty">${esc(row.flag || "Further research")} · volume vs avg ${typeof row.volume_ratio === "number" ? row.volume_ratio.toFixed(2) + "x" : "—"}</p>`;
       hot.appendChild(card);
     });
   }
@@ -73,18 +90,35 @@ function render(app) {
   } else {
     items.forEach((item) => {
       const art = document.createElement("article");
-      const title = item.url ? `<a href="${item.url}" target="_blank" rel="noopener">${item.headline || "Source"}</a>` : (item.headline || "Untitled");
-      art.innerHTML = `<div><strong>${item.ticker || "—"}</strong> · ${title}</div>
-        <div class="meta">${item.source || ""} · ${item.catalyst_type || "filing/news"} · ${item.published_at || "date unknown"} · ${item.sentiment || ""}</div>`;
+      const title = item.url
+        ? `<a class="source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.headline || "Source")}</a>`
+        : esc(item.headline || "Untitled");
+      art.innerHTML = `<div>${tickerLink(item.ticker)} · ${title}</div>
+        <div class="meta">${esc(item.source || "")} · ${esc(item.catalyst_type || "filing/news")} · ${esc(item.published_at || "date unknown")} · ${esc(item.sentiment || "")}</div>`;
       news.appendChild(art);
     });
   }
 
+  const forecastBody = $("forecasts").querySelector("tbody");
+  forecastBody.innerHTML = "";
+  (app.forecasts || []).forEach((row) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${tickerLink(row.ticker)}</td><td>${num(row.forecast_score, 1)}</td><td>${esc(row.confidence || "—")}</td><td>${esc(row.direction || "—")}</td><td>${num(row.reference_price)}</td>`;
+    forecastBody.appendChild(tr);
+  });
+  if (!(app.forecasts || []).length) {
+    forecastBody.innerHTML = `<tr><td colspan="5">No forecasts stored yet.</td></tr>`;
+  }
+
   const evalBox = $("eval");
   const summary = app.evaluation_summary || {};
+  const evalTable = $("evaluations");
+  const evalBody = evalTable.querySelector("tbody");
+  evalBody.innerHTML = "";
   if (!summary.ready) {
-    evalBox.innerHTML = `<p>${summary.message || "No results yet. First evaluations arrive after 1 trading day."}</p>
+    evalBox.innerHTML = `<p>${esc(summary.message || "No results yet. First evaluations arrive after 1 trading day.")}</p>
       <p class="empty">A later price rise is not the same as a correct forecast. Directional accuracy is tracked separately from “price went up.”</p>`;
+    evalTable.closest(".table-wrap").hidden = true;
   } else {
     const byc = summary.by_confidence || {};
     evalBox.innerHTML = `<div class="stats">
@@ -93,8 +127,27 @@ function render(app) {
       <div class="stat">Price went up<b>${pct(summary.price_up_rate)}</b></div>
       <div class="stat">Evaluations<b>${summary.count ?? 0}</b></div>
     </div>
-    <p class="empty">${summary.note || ""}</p>
+    <p class="empty">${esc(summary.note || "")}</p>
     <p>Low: ${pct((byc.low || {}).accuracy)} · Medium: ${pct((byc.medium || {}).accuracy)} · High: ${pct((byc.high || {}).accuracy)}</p>`;
+    evalTable.closest(".table-wrap").hidden = false;
+    (app.evaluations || []).forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${tickerLink(row.ticker)}</td><td>${esc(row.horizon_trading_days ?? "—")}</td><td>${esc(row.predicted_direction || "—")}</td><td>${esc(row.actual_class || "—")}</td><td>${pct(row.actual_return)}</td><td>${esc(row.directional_forecast_correct)}</td>`;
+      evalBody.appendChild(tr);
+    });
+  }
+
+  const histBody = $("history").querySelector("tbody");
+  histBody.innerHTML = "";
+  const history = app.ranking_history || [];
+  const latest = history.length ? history[history.length - 1] : null;
+  ((latest && latest.rankings) || []).forEach((row) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${esc(latest.as_of_date || "—")}</td><td>${row.rank ?? "—"}</td><td>${tickerLink(row.ticker)}</td><td>${num(row.score, 1)}</td><td>${esc(row.label || "—")}</td>`;
+    histBody.appendChild(tr);
+  });
+  if (!latest || !(latest.rankings || []).length) {
+    histBody.innerHTML = `<tr><td colspan="5">Ranking history appears after the first snapshot.</td></tr>`;
   }
 
   const rb = $("repeats").querySelector("tbody");
@@ -105,7 +158,7 @@ function render(app) {
   } else {
     repeats.slice(0, 20).forEach((row) => {
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${row.ticker}</td><td>${row.appearances}</td><td>${row.best_rank ?? "—"}</td><td>${row.worst_rank ?? "—"}</td><td>${row.last_seen || "—"}</td>`;
+      tr.innerHTML = `<td>${tickerLink(row.ticker)}</td><td>${row.appearances}</td><td>${row.best_rank ?? "—"}</td><td>${row.worst_rank ?? "—"}</td><td>${esc(row.last_seen || "—")}</td>`;
       rb.appendChild(tr);
     });
   }

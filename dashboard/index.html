@@ -26,7 +26,7 @@
     <section>
       <div class="section-head">
         <h2>Top 10 ranked stocks</h2>
-        <p>Full top 50 is stored in the data files. Movement compares with the previous ranking snapshot.</p>
+        <p>Tickers open the Robinhood quote page in a new tab. Movement compares with the previous ranking snapshot.</p>
       </div>
       <div class="table-wrap">
         <table id="top10">
@@ -47,6 +47,31 @@
           <tbody></tbody>
         </table>
       </div>
+    </section>
+
+    <section>
+      <details class="fold">
+        <summary>Full top 50</summary>
+        <div class="table-wrap">
+          <table id="top50">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Move</th>
+                <th>Ticker</th>
+                <th>Price</th>
+                <th>1M</th>
+                <th>6M</th>
+                <th>1Y</th>
+                <th>Score</th>
+                <th>Confidence</th>
+                <th>Outlook</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
     <section>
@@ -71,11 +96,67 @@
         <p>Each forecast is stored once and never edited. Accuracy means the predicted direction matched the later move.</p>
       </div>
       <div class="eval" id="eval"></div>
+      <div class="table-wrap" hidden>
+        <table id="evaluations">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Horizon</th>
+              <th>Predicted</th>
+              <th>Actual</th>
+              <th>Return</th>
+              <th>Direction correct</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
 
     <section>
       <div class="section-head">
-        <h2>Ranking history and repeat appearances</h2>
+        <h2>Forecasts</h2>
+        <p>Stored once per day. Tickers open Robinhood in a new tab.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="forecasts">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Score</th>
+              <th>Confidence</th>
+              <th>Direction</th>
+              <th>Ref price</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Ranking history</h2>
+      </div>
+      <div class="table-wrap">
+        <table id="history">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Rank</th>
+              <th>Ticker</th>
+              <th>Score</th>
+              <th>Move</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Repeat appearances</h2>
       </div>
       <div class="table-wrap">
         <table id="repeats">
