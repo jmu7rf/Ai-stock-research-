@@ -2,7 +2,7 @@
 
 [Open Robinhood](https://robinhood.com)
 
-**Last refresh:** Jan 1, 2027 2:51 PM CT  
+**Last refresh:** Jan 1, 2027 4:30 PM CT  
 **Data as of:** 2026-12-31  
 
 > Research and monitoring only. This is not financial advice, not a recommendation to buy or sell any security, and not a prediction that any stock will rise. Data may be delayed or incomplete. Missing values are left blank rather than guessed. Past performance and model scores do not guarantee future results.
