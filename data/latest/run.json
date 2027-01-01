@@ -1,19 +1,67 @@
 {
-  "mode": "rankings",
-  "started_at": "2027-01-01T20:25:33.028084Z",
-  "started_at_ct": "Jan 1, 2027 2:25 PM CT",
+  "mode": "all",
+  "started_at": "2027-01-01T20:49:43.507166Z",
+  "started_at_ct": "Jan 1, 2027 2:49 PM CT",
   "errors": [],
   "log": [
     {
-      "at": "2027-01-01T20:25:33.028237Z",
-      "message": "Starting mode=rankings"
+      "at": "2027-01-01T20:49:43.507342Z",
+      "message": "Starting mode=all"
     },
     {
-      "at": "2027-01-01T20:25:34.947620Z",
+      "at": "2027-01-01T20:49:45.655349Z",
       "message": "Universe after filters: 1022 candidates, 293 exclusions recorded"
     },
     {
-      "at": "2027-01-01T20:25:38.231961Z",
+      "at": "2027-01-01T20:49:47.971746Z",
+      "message": "Deep research on 180 candidates"
+    },
+    {
+      "at": "2027-01-01T20:49:57.248611Z",
+      "message": "Enriched 20/180"
+    },
+    {
+      "at": "2027-01-01T20:50:08.243508Z",
+      "message": "Enriched 40/180"
+    },
+    {
+      "at": "2027-01-01T20:50:17.473446Z",
+      "message": "Enriched 60/180"
+    },
+    {
+      "at": "2027-01-01T20:50:28.765764Z",
+      "message": "Enriched 80/180"
+    },
+    {
+      "at": "2027-01-01T20:50:38.662893Z",
+      "message": "Enriched 100/180"
+    },
+    {
+      "at": "2027-01-01T20:50:48.823738Z",
+      "message": "Enriched 120/180"
+    },
+    {
+      "at": "2027-01-01T20:50:58.722657Z",
+      "message": "Enriched 140/180"
+    },
+    {
+      "at": "2027-01-01T20:51:07.915050Z",
+      "message": "Enriched 160/180"
+    },
+    {
+      "at": "2027-01-01T20:51:19.195375Z",
+      "message": "Enriched 180/180"
+    },
+    {
+      "at": "2027-01-01T20:51:19.579540Z",
+      "message": "Fetching 1-year split-adjusted history for top 50"
+    },
+    {
+      "at": "2027-01-01T20:51:38.806090Z",
+      "message": "Forecast store: {'wrote': False, 'reason': 'forecasts for this date already exist and were left unchanged', 'path': '/home/runner/work/Ai-stock-research-/Ai-stock-research-/data/forecasts/2026-12-31.json', 'count': 50}"
+    },
+    {
+      "at": "2027-01-01T20:51:38.816620Z",
       "message": "No forecast horizons newly due"
     }
   ],
@@ -22,25 +70,31 @@
       "name": "Nasdaq Trader listings",
       "status": "ok",
       "detail": "13295 symbols",
-      "fetched_at": "2027-01-01T20:25:33.031075Z"
+      "fetched_at": "2027-01-01T20:49:43.825416Z"
     },
     {
       "name": "Yahoo Finance screener",
       "status": "ok",
       "detail": "2111 quotes under $5 with avg volume > 100k (includes OTC before filter). Delayed.",
-      "fetched_at": "2027-01-01T20:25:34.928302Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "name": "SEC EDGAR ticker map",
       "status": "ok",
       "detail": "9390 tickers",
-      "fetched_at": "2027-01-01T20:25:34.955415Z"
+      "fetched_at": "2027-01-01T20:49:45.845593Z"
     },
     {
       "name": "News RSS",
       "status": "ok",
-      "detail": "feeds: PR Newswire, MarketWatch, WSJ Markets, NYTimes Business, BBC Business, FDA Press, Benzinga, Motley Fool, Google News Reuters filter, Google News AP filter",
-      "fetched_at": "2027-01-01T20:25:34.983339Z"
+      "detail": "feeds: PR Newswire, MarketWatch, WSJ Markets, NYTimes Business, BBC Business, Benzinga, Motley Fool, Google News Reuters filter, Google News AP filter",
+      "fetched_at": "2027-01-01T20:49:47.971734Z"
+    },
+    {
+      "name": "News RSS",
+      "status": "partial",
+      "detail": "FDA Press: HTTP 404",
+      "fetched_at": "2027-01-01T20:49:47.971739Z"
     }
   ]
 }

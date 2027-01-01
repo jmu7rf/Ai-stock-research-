@@ -1,68 +1,68 @@
 {
   "run": {
     "mode": "all",
-    "started_at": "2027-01-01T20:25:20.675989Z",
-    "started_at_ct": "Jan 1, 2027 2:25 PM CT",
+    "started_at": "2027-01-01T20:49:43.507166Z",
+    "started_at_ct": "Jan 1, 2027 2:49 PM CT",
     "errors": [],
     "log": [
       {
-        "at": "2027-01-01T20:25:20.676033Z",
+        "at": "2027-01-01T20:49:43.507342Z",
         "message": "Starting mode=all"
       },
       {
-        "at": "2027-01-01T20:25:22.492325Z",
+        "at": "2027-01-01T20:49:45.655349Z",
         "message": "Universe after filters: 1022 candidates, 293 exclusions recorded"
       },
       {
-        "at": "2027-01-01T20:25:22.528092Z",
+        "at": "2027-01-01T20:49:47.971746Z",
         "message": "Deep research on 180 candidates"
       },
       {
-        "at": "2027-01-01T20:25:23.088872Z",
+        "at": "2027-01-01T20:49:57.248611Z",
         "message": "Enriched 20/180"
       },
       {
-        "at": "2027-01-01T20:25:23.747062Z",
+        "at": "2027-01-01T20:50:08.243508Z",
         "message": "Enriched 40/180"
       },
       {
-        "at": "2027-01-01T20:25:24.293316Z",
+        "at": "2027-01-01T20:50:17.473446Z",
         "message": "Enriched 60/180"
       },
       {
-        "at": "2027-01-01T20:25:24.872145Z",
+        "at": "2027-01-01T20:50:28.765764Z",
         "message": "Enriched 80/180"
       },
       {
-        "at": "2027-01-01T20:25:25.440096Z",
+        "at": "2027-01-01T20:50:38.662893Z",
         "message": "Enriched 100/180"
       },
       {
-        "at": "2027-01-01T20:25:26.045465Z",
+        "at": "2027-01-01T20:50:48.823738Z",
         "message": "Enriched 120/180"
       },
       {
-        "at": "2027-01-01T20:25:26.636731Z",
+        "at": "2027-01-01T20:50:58.722657Z",
         "message": "Enriched 140/180"
       },
       {
-        "at": "2027-01-01T20:25:27.188005Z",
+        "at": "2027-01-01T20:51:07.915050Z",
         "message": "Enriched 160/180"
       },
       {
-        "at": "2027-01-01T20:25:27.799718Z",
+        "at": "2027-01-01T20:51:19.195375Z",
         "message": "Enriched 180/180"
       },
       {
-        "at": "2027-01-01T20:25:27.822354Z",
+        "at": "2027-01-01T20:51:19.579540Z",
         "message": "Fetching 1-year split-adjusted history for top 50"
       },
       {
-        "at": "2027-01-01T20:25:32.457290Z",
-        "message": "Forecast store: {'wrote': True, 'path': '/workspace/data/forecasts/2026-12-31.json', 'count': 50}"
+        "at": "2027-01-01T20:51:38.806090Z",
+        "message": "Forecast store: {'wrote': False, 'reason': 'forecasts for this date already exist and were left unchanged', 'path': '/home/runner/work/Ai-stock-research-/Ai-stock-research-/data/forecasts/2026-12-31.json', 'count': 50}"
       },
       {
-        "at": "2027-01-01T20:25:32.465324Z",
+        "at": "2027-01-01T20:51:38.816620Z",
         "message": "No forecast horizons newly due"
       }
     ],
@@ -71,25 +71,31 @@
         "name": "Nasdaq Trader listings",
         "status": "ok",
         "detail": "13295 symbols",
-        "fetched_at": "2027-01-01T20:25:20.677048Z"
+        "fetched_at": "2027-01-01T20:49:43.825416Z"
       },
       {
         "name": "Yahoo Finance screener",
         "status": "ok",
         "detail": "2111 quotes under $5 with avg volume > 100k (includes OTC before filter). Delayed.",
-        "fetched_at": "2027-01-01T20:25:22.473164Z"
+        "fetched_at": "2027-01-01T20:49:45.634504Z"
       },
       {
         "name": "SEC EDGAR ticker map",
         "status": "ok",
         "detail": "9390 tickers",
-        "fetched_at": "2027-01-01T20:25:22.500291Z"
+        "fetched_at": "2027-01-01T20:49:45.845593Z"
       },
       {
         "name": "News RSS",
         "status": "ok",
-        "detail": "feeds: PR Newswire, MarketWatch, WSJ Markets, NYTimes Business, BBC Business, FDA Press, Benzinga, Motley Fool, Google News Reuters filter, Google News AP filter",
-        "fetched_at": "2027-01-01T20:25:22.528083Z"
+        "detail": "feeds: PR Newswire, MarketWatch, WSJ Markets, NYTimes Business, BBC Business, Benzinga, Motley Fool, Google News Reuters filter, Google News AP filter",
+        "fetched_at": "2027-01-01T20:49:47.971734Z"
+      },
+      {
+        "name": "News RSS",
+        "status": "partial",
+        "detail": "FDA Press: HTTP 404",
+        "fetched_at": "2027-01-01T20:49:47.971739Z"
       }
     ]
   },
@@ -174,7 +180,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Commerce.com, Inc.",
-        "fetched_at": "2027-01-01T20:25:27.834661Z",
+        "fetched_at": "2027-01-01T20:51:19.668040Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001626450.json"
       },
       "going_concern": false,
@@ -335,7 +341,7 @@
           "volume": 3057500
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 2,
@@ -417,7 +423,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Waton Financial Limited",
-        "fetched_at": "2027-01-01T20:25:27.885258Z",
+        "fetched_at": "2027-01-01T20:51:20.055188Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001987363.json"
       },
       "going_concern": false,
@@ -577,7 +583,7 @@
           "volume": 6184600
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 3,
@@ -659,7 +665,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Century Therapeutics,\u00a0Inc.",
-        "fetched_at": "2027-01-01T20:25:27.957448Z",
+        "fetched_at": "2027-01-01T20:51:20.607949Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001850119.json"
       },
       "going_concern": false,
@@ -819,7 +825,7 @@
           "volume": 910800
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 4,
@@ -901,7 +907,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "SERVE ROBOTICS INC.",
-        "fetched_at": "2027-01-01T20:25:28.057571Z",
+        "fetched_at": "2027-01-01T20:51:21.096410Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001832483.json"
       },
       "going_concern": false,
@@ -1063,7 +1069,7 @@
           "volume": 6006200
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 5,
@@ -1145,7 +1151,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "TMD ENERGY LIMITED",
-        "fetched_at": "2027-01-01T20:25:28.167167Z",
+        "fetched_at": "2027-01-01T20:51:21.738578Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002009714.json"
       },
       "going_concern": false,
@@ -1303,7 +1309,7 @@
           "volume": 2536400
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 6,
@@ -1385,7 +1391,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "STITCH FIX, INC.",
-        "fetched_at": "2027-01-01T20:25:28.242731Z",
+        "fetched_at": "2027-01-01T20:51:22.072594Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001576942.json"
       },
       "going_concern": false,
@@ -1543,7 +1549,7 @@
           "volume": 2431500
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 7,
@@ -1565,7 +1571,7 @@
       "volume_ratio": 1.6189898597447705,
       "perf_1m": 0.6000000635782878,
       "perf_6m": -0.568064548075423,
-      "perf_1y": -0.494586793312055,
+      "perf_1y": -0.4945867425601852,
       "perf_1m_reason": null,
       "perf_6m_reason": null,
       "perf_1y_reason": null,
@@ -1625,7 +1631,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Xerox Holdings Corp",
-        "fetched_at": "2027-01-01T20:25:29.621233Z",
+        "fetched_at": "2027-01-01T20:51:28.042206Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001770450.json"
       },
       "going_concern": false,
@@ -1783,7 +1789,7 @@
           "volume": 24436300
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 8,
@@ -1865,7 +1871,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Treace Medical Concepts, Inc.",
-        "fetched_at": "2027-01-01T20:25:28.672985Z",
+        "fetched_at": "2027-01-01T20:51:23.543914Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001630627.json"
       },
       "going_concern": false,
@@ -2026,7 +2032,7 @@
           "volume": 724600
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 9,
@@ -2108,7 +2114,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "MIMEDX GROUP, INC.",
-        "fetched_at": "2027-01-01T20:25:28.631468Z",
+        "fetched_at": "2027-01-01T20:51:23.407519Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001376339.json"
       },
       "going_concern": false,
@@ -2266,7 +2272,7 @@
           "volume": 1810000
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 10,
@@ -2348,7 +2354,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "NN, Inc.",
-        "fetched_at": "2027-01-01T20:25:28.438316Z",
+        "fetched_at": "2027-01-01T20:51:22.805849Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000918541.json"
       },
       "going_concern": false,
@@ -2508,7 +2514,7 @@
           "volume": 1074700
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 11,
@@ -2590,7 +2596,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ARDAGH METAL PACKAGING S.A.",
-        "fetched_at": "2027-01-01T20:25:28.543684Z",
+        "fetched_at": "2027-01-01T20:51:23.139556Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001845097.json"
       },
       "going_concern": false,
@@ -2751,7 +2757,7 @@
           "volume": 725000
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 12,
@@ -2833,7 +2839,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "CERUS CORP",
-        "fetched_at": "2027-01-01T20:25:29.048518Z",
+        "fetched_at": "2027-01-01T20:51:25.167777Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001020214.json"
       },
       "going_concern": false,
@@ -2991,7 +2997,7 @@
           "volume": 1024500
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 13,
@@ -3073,7 +3079,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "VERRA MOBILITY CORPORATION",
-        "fetched_at": "2027-01-01T20:25:30.110733Z",
+        "fetched_at": "2027-01-01T20:51:29.868816Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001682745.json"
       },
       "going_concern": false,
@@ -3233,7 +3239,7 @@
           "volume": 4042900
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 14,
@@ -3255,7 +3261,7 @@
       "volume_ratio": 0.6450111172873819,
       "perf_1m": 0.2425387458170971,
       "perf_6m": 0.40166616558583024,
-      "perf_1y": 0.7668758733815859,
+      "perf_1y": 0.7668760030518316,
       "perf_1m_reason": null,
       "perf_6m_reason": null,
       "perf_1y_reason": null,
@@ -3315,7 +3321,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "DIANA SHIPPING INC.",
-        "fetched_at": "2027-01-01T20:25:29.111353Z",
+        "fetched_at": "2027-01-01T20:51:25.516404Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318885.json"
       },
       "going_concern": null,
@@ -3473,7 +3479,7 @@
           "volume": 547800
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 15,
@@ -3555,7 +3561,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ARBUTUS BIOPHARMA CORP",
-        "fetched_at": "2027-01-01T20:25:28.728579Z",
+        "fetched_at": "2027-01-01T20:51:24.057342Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001447028.json"
       },
       "going_concern": false,
@@ -3713,7 +3719,7 @@
           "volume": 4390300
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 16,
@@ -3795,7 +3801,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Vistance Networks, Inc.",
-        "fetched_at": "2027-01-01T20:25:31.716257Z",
+        "fetched_at": "2027-01-01T20:51:34.052942Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001517228.json"
       },
       "going_concern": false,
@@ -3953,7 +3959,7 @@
           "volume": 2589700
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 17,
@@ -4035,7 +4041,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Lexicon Pharmaceuticals, Inc.",
-        "fetched_at": "2027-01-01T20:25:28.996101Z",
+        "fetched_at": "2027-01-01T20:51:24.976297Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001062822.json"
       },
       "going_concern": false,
@@ -4193,7 +4199,7 @@
           "volume": 4381000
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 18,
@@ -4275,7 +4281,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "VANDA PHARMACEUTICALS INC.",
-        "fetched_at": "2027-01-01T20:25:29.149739Z",
+        "fetched_at": "2027-01-01T20:51:25.621260Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001347178.json"
       },
       "going_concern": false,
@@ -4433,7 +4439,7 @@
           "volume": 2013700
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 19,
@@ -4515,7 +4521,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "AMBEV S.A.",
-        "fetched_at": "2027-01-01T20:25:29.197294Z",
+        "fetched_at": "2027-01-01T20:51:25.856486Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001565025.json"
       },
       "going_concern": null,
@@ -4675,7 +4681,7 @@
           "volume": 10074000
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 20,
@@ -4757,7 +4763,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "TTEC Holdings, Inc.",
-        "fetched_at": "2027-01-01T20:25:28.368881Z",
+        "fetched_at": "2027-01-01T20:51:22.567332Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001013880.json"
       },
       "going_concern": false,
@@ -4915,7 +4921,7 @@
           "volume": 341100
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 21,
@@ -4997,7 +5003,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "TURKCELL ILETISIM HIZMETLERI A S",
-        "fetched_at": "2027-01-01T20:25:29.276181Z",
+        "fetched_at": "2027-01-01T20:51:26.338425Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001071321.json"
       },
       "going_concern": false,
@@ -5157,7 +5163,7 @@
           "volume": 1822100
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 22,
@@ -5239,7 +5245,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "MannKind Corporation",
-        "fetched_at": "2027-01-01T20:25:28.920584Z",
+        "fetched_at": "2027-01-01T20:51:24.708015Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000899460.json"
       },
       "going_concern": false,
@@ -5399,7 +5405,7 @@
           "volume": 3032200
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 23,
@@ -5481,7 +5487,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Enovix Corporation",
-        "fetched_at": "2027-01-01T20:25:29.512770Z",
+        "fetched_at": "2027-01-01T20:51:27.571346Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001828318.json"
       },
       "going_concern": false,
@@ -5641,7 +5647,7 @@
           "volume": 9207200
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 24,
@@ -5723,7 +5729,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "AMERICAS GOLD AND SILVER CORPORATION",
-        "fetched_at": "2027-01-01T20:25:29.564879Z",
+        "fetched_at": "2027-01-01T20:51:27.826587Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001286973.json"
       },
       "going_concern": false,
@@ -5884,7 +5890,7 @@
           "volume": 5588700
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 25,
@@ -5966,7 +5972,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
-        "fetched_at": "2027-01-01T20:25:30.750151Z",
+        "fetched_at": "2027-01-01T20:51:32.285512Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001801170.json"
       },
       "going_concern": false,
@@ -6124,7 +6130,7 @@
           "volume": 3737200
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 26,
@@ -6145,8 +6151,8 @@
       "avg_volume": 1840588,
       "volume_ratio": 0.7544279328127751,
       "perf_1m": 0.00648630823498153,
-      "perf_6m": -0.08637945831499982,
-      "perf_1y": -0.19265093120941734,
+      "perf_6m": -0.08637936986673234,
+      "perf_1y": -0.19265086214087157,
       "perf_1m_reason": null,
       "perf_6m_reason": null,
       "perf_1y_reason": null,
@@ -6206,7 +6212,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ICL GROUP LTD.",
-        "fetched_at": "2027-01-01T20:25:29.684422Z",
+        "fetched_at": "2027-01-01T20:51:28.320383Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000941221.json"
       },
       "going_concern": false,
@@ -6366,7 +6372,7 @@
           "volume": 1388600
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 27,
@@ -6448,7 +6454,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "COURSERA, INC.",
-        "fetched_at": "2027-01-01T20:25:30.209282Z",
+        "fetched_at": "2027-01-01T20:51:30.268659Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001651562.json"
       },
       "going_concern": false,
@@ -6606,7 +6612,7 @@
           "volume": 4387800
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 28,
@@ -6688,7 +6694,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "SPORTSMAN\u2019S WAREHOUSE HOLDINGS, INC.",
-        "fetched_at": "2027-01-01T20:25:29.793934Z",
+        "fetched_at": "2027-01-01T20:51:28.762771Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001132105.json"
       },
       "going_concern": false,
@@ -6846,7 +6852,7 @@
           "volume": 818500
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 29,
@@ -6928,7 +6934,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ASPEN AEROGELS INC",
-        "fetched_at": "2027-01-01T20:25:29.849719Z",
+        "fetched_at": "2027-01-01T20:51:28.938505Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001145986.json"
       },
       "going_concern": false,
@@ -7088,7 +7094,7 @@
           "volume": 2233500
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 30,
@@ -7109,7 +7115,7 @@
       "avg_volume": 2500896,
       "volume_ratio": 0.9777039908896652,
       "perf_1m": 0.12992083511439634,
-      "perf_6m": 0.1288503414645923,
+      "perf_6m": 0.12885041098806127,
       "perf_1y": 0.16598306284242081,
       "perf_1m_reason": null,
       "perf_6m_reason": null,
@@ -7170,7 +7176,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "B&G FOODS,\u00a0INC.",
-        "fetched_at": "2027-01-01T20:25:28.791024Z",
+        "fetched_at": "2027-01-01T20:51:24.238959Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001278027.json"
       },
       "going_concern": false,
@@ -7328,7 +7334,7 @@
           "volume": 2445100
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 31,
@@ -7410,7 +7416,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "GILAT SATELLITE NETWORKS LTD.",
-        "fetched_at": "2027-01-01T20:25:30.040092Z",
+        "fetched_at": "2027-01-01T20:51:29.645649Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000897322.json"
       },
       "going_concern": false,
@@ -7570,7 +7576,7 @@
           "volume": 653900
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 32,
@@ -7652,7 +7658,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "GEVO,\u00a0INC.",
-        "fetched_at": "2027-01-01T20:25:28.495151Z",
+        "fetched_at": "2027-01-01T20:51:22.971478Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001392380.json"
       },
       "going_concern": false,
@@ -7810,7 +7816,7 @@
           "volume": 2934100
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 33,
@@ -7892,7 +7898,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "LITHIUM ARGENTINA AG",
-        "fetched_at": "2027-01-01T20:25:32.009284Z",
+        "fetched_at": "2027-01-01T20:51:36.155207Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001440972.json"
       },
       "going_concern": false,
@@ -8052,7 +8058,7 @@
           "volume": 1863700
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 34,
@@ -8074,7 +8080,7 @@
       "volume_ratio": 0.7269393003816297,
       "perf_1m": -0.010344899593718315,
       "perf_6m": -0.06454034482608562,
-      "perf_1y": 0.0883275977045912,
+      "perf_1y": 0.08832779449665229,
       "perf_1m_reason": null,
       "perf_6m_reason": null,
       "perf_1y_reason": null,
@@ -8134,7 +8140,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Brandywine Realty Trust",
-        "fetched_at": "2027-01-01T20:25:30.907869Z",
+        "fetched_at": "2027-01-01T20:51:33.016460Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000790816.json"
       },
       "going_concern": false,
@@ -8294,7 +8300,7 @@
           "volume": 1751300
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 35,
@@ -8376,7 +8382,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "HERTZ GLOBAL HOLDINGS, INC",
-        "fetched_at": "2027-01-01T20:25:30.552629Z",
+        "fetched_at": "2027-01-01T20:51:31.650090Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001657853.json"
       },
       "going_concern": false,
@@ -8536,7 +8542,7 @@
           "volume": 31525800
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 36,
@@ -8618,7 +8624,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "PROTALIX BIOTHERAPEUTICS,\u00a0INC.",
-        "fetched_at": "2027-01-01T20:25:30.164458Z",
+        "fetched_at": "2027-01-01T20:51:30.099949Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001006281.json"
       },
       "going_concern": false,
@@ -8776,7 +8782,7 @@
           "volume": 802600
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 37,
@@ -8798,7 +8804,7 @@
       "volume_ratio": 0.683599618818747,
       "perf_1m": -0.01055920377772801,
       "perf_6m": 0.03342480347032395,
-      "perf_1y": 0.22728869106571148,
+      "perf_1y": 0.22728860106195592,
       "perf_1m_reason": null,
       "perf_6m_reason": null,
       "perf_1y_reason": null,
@@ -8858,7 +8864,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "BAYTEX ENERGY CORP.",
-        "fetched_at": "2027-01-01T20:25:32.089914Z",
+        "fetched_at": "2027-01-01T20:51:37.246156Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001279495.json"
       },
       "going_concern": false,
@@ -9018,7 +9024,7 @@
           "volume": 13443400
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 38,
@@ -9099,7 +9105,7 @@
         "dilution_reason": "fewer than two share-count observations",
         "source": "SEC XBRL company facts",
         "entity_name": "INTER & Co, INC.",
-        "fetched_at": "2027-01-01T20:25:30.792323Z",
+        "fetched_at": "2027-01-01T20:51:32.527124Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001864163.json"
       },
       "going_concern": false,
@@ -9257,7 +9263,7 @@
           "volume": 2124800
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 39,
@@ -9339,7 +9345,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Outdoor Holding Company",
-        "fetched_at": "2027-01-01T20:25:29.398128Z",
+        "fetched_at": "2027-01-01T20:51:26.999148Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001015383.json"
       },
       "going_concern": false,
@@ -9497,7 +9503,7 @@
           "volume": 534600
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 40,
@@ -9519,7 +9525,7 @@
       "volume_ratio": 0.6771547770425104,
       "perf_1m": -0.07036245622172332,
       "perf_6m": 0.09781024053694298,
-      "perf_1y": 0.19745795740815542,
+      "perf_1y": 0.1974578789976753,
       "perf_1m_reason": null,
       "perf_6m_reason": null,
       "perf_1y_reason": null,
@@ -9579,7 +9585,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "GERDAU S.A.",
-        "fetched_at": "2027-01-01T20:25:30.446884Z",
+        "fetched_at": "2027-01-01T20:51:31.216568Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001073404.json"
       },
       "going_concern": false,
@@ -9739,7 +9745,7 @@
           "volume": 11505400
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 41,
@@ -9821,7 +9827,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Alector, Inc.",
-        "fetched_at": "2027-01-01T20:25:30.313410Z",
+        "fetched_at": "2027-01-01T20:51:30.638132Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001653087.json"
       },
       "going_concern": false,
@@ -9981,7 +9987,7 @@
           "volume": 1448100
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 42,
@@ -10063,7 +10069,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Lloyds Banking Group plc",
-        "fetched_at": "2027-01-01T20:25:31.860967Z",
+        "fetched_at": "2027-01-01T20:51:34.881364Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001160106.json"
       },
       "going_concern": null,
@@ -10221,7 +10227,7 @@
           "volume": 16295900
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 43,
@@ -10303,7 +10309,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "DENISON MINES CORP.",
-        "fetched_at": "2027-01-01T20:25:31.773325Z",
+        "fetched_at": "2027-01-01T20:51:34.440669Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001063259.json"
       },
       "going_concern": false,
@@ -10463,7 +10469,7 @@
           "volume": 26783400
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 44,
@@ -10545,7 +10551,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "MEDICAL PROPERTIES TRUST INC",
-        "fetched_at": "2027-01-01T20:25:31.901550Z",
+        "fetched_at": "2027-01-01T20:51:35.024918Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001287865.json"
       },
       "going_concern": false,
@@ -10705,7 +10711,7 @@
           "volume": 15586100
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 45,
@@ -10787,7 +10793,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "LegalZoom.com, Inc.",
-        "fetched_at": "2027-01-01T20:25:32.126296Z",
+        "fetched_at": "2027-01-01T20:51:37.446179Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001286139.json"
       },
       "going_concern": false,
@@ -10947,7 +10953,7 @@
           "volume": 1959700
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 46,
@@ -11028,7 +11034,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "QUANTUMSCAPE CORPORATION",
-        "fetched_at": "2027-01-01T20:25:32.202278Z",
+        "fetched_at": "2027-01-01T20:51:37.802025Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001811414.json"
       },
       "going_concern": false,
@@ -11186,7 +11192,7 @@
           "volume": 16268700
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 47,
@@ -11268,7 +11274,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Tilray Brands, Inc.",
-        "fetched_at": "2027-01-01T20:25:32.260575Z",
+        "fetched_at": "2027-01-01T20:51:38.015059Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001731348.json"
       },
       "going_concern": false,
@@ -11426,7 +11432,7 @@
           "volume": 7061700
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 48,
@@ -11507,7 +11513,7 @@
         "dilution_reason": "fewer than two share-count observations",
         "source": "SEC XBRL company facts",
         "entity_name": "EVgo Inc.",
-        "fetched_at": "2027-01-01T20:25:31.808296Z",
+        "fetched_at": "2027-01-01T20:51:34.633211Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001821159.json"
       },
       "going_concern": false,
@@ -11665,7 +11671,7 @@
           "volume": 2040900
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 49,
@@ -11687,7 +11693,7 @@
       "volume_ratio": 0.34895531761650755,
       "perf_1m": -0.045211656445825366,
       "perf_6m": -0.08632685935230988,
-      "perf_1y": -0.01488125123990014,
+      "perf_1y": -0.014881313104988081,
       "perf_1m_reason": null,
       "perf_6m_reason": null,
       "perf_1y_reason": null,
@@ -11747,7 +11753,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ENERGY CO OF MINAS GERAIS",
-        "fetched_at": "2027-01-01T20:25:32.312622Z",
+        "fetched_at": "2027-01-01T20:51:38.214740Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001157557.json"
       },
       "going_concern": false,
@@ -11905,7 +11911,7 @@
           "volume": 1680200
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     },
     {
       "rank": 50,
@@ -11987,7 +11993,7 @@
         "dilution_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Borr Drilling Limited",
-        "fetched_at": "2027-01-01T20:25:32.171707Z",
+        "fetched_at": "2027-01-01T20:51:37.683810Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001715497.json"
       },
       "going_concern": null,
@@ -12145,7 +12151,7 @@
           "volume": 5810700
         }
       ],
-      "fetched_at": "2027-01-01T20:25:22.473164Z"
+      "fetched_at": "2027-01-01T20:49:45.634504Z"
     }
   ],
   "hot": [

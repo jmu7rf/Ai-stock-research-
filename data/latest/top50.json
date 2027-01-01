@@ -11,7 +11,7 @@
     "exchange_name": "NasdaqGM",
     "price": 4.110000133514404,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 3057431,
@@ -79,7 +79,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Commerce.com, Inc.",
-      "fetched_at": "2027-01-01T20:25:35.173143Z",
+      "fetched_at": "2027-01-01T20:51:19.668040Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001626450.json"
     },
     "going_concern": false,
@@ -240,7 +240,7 @@
         "volume": 3057500
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 2,
@@ -254,7 +254,7 @@
     "exchange_name": "NasdaqCM",
     "price": 3.0999999046325684,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 5819369,
@@ -322,7 +322,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Waton Financial Limited",
-      "fetched_at": "2027-01-01T20:25:35.227017Z",
+      "fetched_at": "2027-01-01T20:51:20.055188Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001987363.json"
     },
     "going_concern": false,
@@ -482,7 +482,7 @@
         "volume": 6184600
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 3,
@@ -496,7 +496,7 @@
     "exchange_name": "NasdaqCM",
     "price": 2.049999952316284,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 910617,
@@ -564,7 +564,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Century Therapeutics,\u00a0Inc.",
-      "fetched_at": "2027-01-01T20:25:35.296801Z",
+      "fetched_at": "2027-01-01T20:51:20.607949Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001850119.json"
     },
     "going_concern": false,
@@ -724,7 +724,7 @@
         "volume": 910800
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 4,
@@ -738,7 +738,7 @@
     "exchange_name": "NasdaqCM",
     "price": 2.0999999046325684,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 5974035,
@@ -806,7 +806,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "SERVE ROBOTICS INC.",
-      "fetched_at": "2027-01-01T20:25:35.344363Z",
+      "fetched_at": "2027-01-01T20:51:21.096410Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001832483.json"
     },
     "going_concern": false,
@@ -968,7 +968,7 @@
         "volume": 6006200
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 5,
@@ -982,7 +982,7 @@
     "exchange_name": "NYSE American",
     "price": 0.6859999895095825,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2453438,
@@ -1050,7 +1050,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "TMD ENERGY LIMITED",
-      "fetched_at": "2027-01-01T20:25:35.388207Z",
+      "fetched_at": "2027-01-01T20:51:21.738578Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002009714.json"
     },
     "going_concern": false,
@@ -1208,7 +1208,7 @@
         "volume": 2536400
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 6,
@@ -1222,7 +1222,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.430000066757202,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2431484,
@@ -1290,7 +1290,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "STITCH FIX, INC.",
-      "fetched_at": "2027-01-01T20:25:35.462016Z",
+      "fetched_at": "2027-01-01T20:51:22.072594Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001576942.json"
     },
     "going_concern": false,
@@ -1448,7 +1448,7 @@
         "volume": 2431500
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 7,
@@ -1462,7 +1462,7 @@
     "exchange_name": "NasdaqGS",
     "price": 1.2000000476837158,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 24268590,
@@ -1470,7 +1470,7 @@
     "volume_ratio": 1.6189898597447705,
     "perf_1m": 0.6000000635782878,
     "perf_6m": -0.568064548075423,
-    "perf_1y": -0.494586793312055,
+    "perf_1y": -0.4945867425601852,
     "perf_1m_reason": null,
     "perf_6m_reason": null,
     "perf_1y_reason": null,
@@ -1530,7 +1530,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Xerox Holdings Corp",
-      "fetched_at": "2027-01-01T20:25:35.519982Z",
+      "fetched_at": "2027-01-01T20:51:28.042206Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001770450.json"
     },
     "going_concern": false,
@@ -1688,7 +1688,7 @@
         "volume": 24436300
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 8,
@@ -1702,7 +1702,7 @@
     "exchange_name": "NasdaqGS",
     "price": 4.940000057220459,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 724627,
@@ -1770,7 +1770,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Treace Medical Concepts, Inc.",
-      "fetched_at": "2027-01-01T20:25:35.587015Z",
+      "fetched_at": "2027-01-01T20:51:23.543914Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001630627.json"
     },
     "going_concern": false,
@@ -1931,7 +1931,7 @@
         "volume": 724600
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 9,
@@ -1945,7 +1945,7 @@
     "exchange_name": "NasdaqCM",
     "price": 3.4200000762939453,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1810039,
@@ -2013,7 +2013,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "MIMEDX GROUP, INC.",
-      "fetched_at": "2027-01-01T20:25:35.647457Z",
+      "fetched_at": "2027-01-01T20:51:23.407519Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001376339.json"
     },
     "going_concern": false,
@@ -2171,7 +2171,7 @@
         "volume": 1810000
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 10,
@@ -2185,7 +2185,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.809999942779541,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1074704,
@@ -2253,7 +2253,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "NN, Inc.",
-      "fetched_at": "2027-01-01T20:25:35.704066Z",
+      "fetched_at": "2027-01-01T20:51:22.805849Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000918541.json"
     },
     "going_concern": false,
@@ -2413,7 +2413,7 @@
         "volume": 1074700
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 11,
@@ -2427,7 +2427,7 @@
     "exchange_name": "NYSE",
     "price": 4.340000152587891,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 725030,
@@ -2495,7 +2495,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ARDAGH METAL PACKAGING S.A.",
-      "fetched_at": "2027-01-01T20:25:35.747540Z",
+      "fetched_at": "2027-01-01T20:51:23.139556Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001845097.json"
     },
     "going_concern": false,
@@ -2656,7 +2656,7 @@
         "volume": 725000
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 12,
@@ -2670,7 +2670,7 @@
     "exchange_name": "NasdaqGM",
     "price": 2.390000104904175,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1024515,
@@ -2738,7 +2738,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "CERUS CORP",
-      "fetched_at": "2027-01-01T20:25:35.831160Z",
+      "fetched_at": "2027-01-01T20:51:25.167777Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001020214.json"
     },
     "going_concern": false,
@@ -2896,7 +2896,7 @@
         "volume": 1024500
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 13,
@@ -2910,7 +2910,7 @@
     "exchange_name": "NasdaqCM",
     "price": 1.5700000524520874,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 3986564,
@@ -2978,7 +2978,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "VERRA MOBILITY CORPORATION",
-      "fetched_at": "2027-01-01T20:25:35.897763Z",
+      "fetched_at": "2027-01-01T20:51:29.868816Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001682745.json"
     },
     "going_concern": false,
@@ -3138,7 +3138,7 @@
         "volume": 4042900
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 14,
@@ -3152,7 +3152,7 @@
     "exchange_name": "NYSE",
     "price": 2.869999885559082,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 547697,
@@ -3160,7 +3160,7 @@
     "volume_ratio": 0.6450111172873819,
     "perf_1m": 0.2425387458170971,
     "perf_6m": 0.40166616558583024,
-    "perf_1y": 0.7668758733815859,
+    "perf_1y": 0.7668760030518316,
     "perf_1m_reason": null,
     "perf_6m_reason": null,
     "perf_1y_reason": null,
@@ -3220,7 +3220,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "DIANA SHIPPING INC.",
-      "fetched_at": "2027-01-01T20:25:35.947199Z",
+      "fetched_at": "2027-01-01T20:51:25.516404Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318885.json"
     },
     "going_concern": null,
@@ -3378,7 +3378,7 @@
         "volume": 547800
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 15,
@@ -3392,7 +3392,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.1600000858306885,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 4390207,
@@ -3460,7 +3460,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ARBUTUS BIOPHARMA CORP",
-      "fetched_at": "2027-01-01T20:25:35.982877Z",
+      "fetched_at": "2027-01-01T20:51:24.057342Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001447028.json"
     },
     "going_concern": false,
@@ -3618,7 +3618,7 @@
         "volume": 4390300
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 16,
@@ -3632,7 +3632,7 @@
     "exchange_name": "NasdaqGS",
     "price": 4.5,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2588412,
@@ -3700,7 +3700,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Vistance Networks, Inc.",
-      "fetched_at": "2027-01-01T20:25:36.041277Z",
+      "fetched_at": "2027-01-01T20:51:34.052942Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001517228.json"
     },
     "going_concern": false,
@@ -3858,7 +3858,7 @@
         "volume": 2589700
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 17,
@@ -3872,7 +3872,7 @@
     "exchange_name": "NasdaqCM",
     "price": 1.5800000429153442,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 4343971,
@@ -3940,7 +3940,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Lexicon Pharmaceuticals, Inc.",
-      "fetched_at": "2027-01-01T20:25:36.113974Z",
+      "fetched_at": "2027-01-01T20:51:24.976297Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001062822.json"
     },
     "going_concern": false,
@@ -4098,7 +4098,7 @@
         "volume": 4381000
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 18,
@@ -4112,7 +4112,7 @@
     "exchange_name": "NasdaqGM",
     "price": 4.889999866485596,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2010918,
@@ -4180,7 +4180,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "VANDA PHARMACEUTICALS INC.",
-      "fetched_at": "2027-01-01T20:25:36.164157Z",
+      "fetched_at": "2027-01-01T20:51:25.621260Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001347178.json"
     },
     "going_concern": false,
@@ -4338,7 +4338,7 @@
         "volume": 2013700
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 19,
@@ -4352,7 +4352,7 @@
     "exchange_name": "NYSE",
     "price": 2.559999942779541,
     "price_timestamp": "2026-12-31T21:00:03Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 10072980,
@@ -4420,7 +4420,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "AMBEV S.A.",
-      "fetched_at": "2027-01-01T20:25:36.211077Z",
+      "fetched_at": "2027-01-01T20:51:25.856486Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001565025.json"
     },
     "going_concern": null,
@@ -4580,7 +4580,7 @@
         "volume": 10074000
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 20,
@@ -4594,7 +4594,7 @@
     "exchange_name": "NasdaqGS",
     "price": 4.050000190734863,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 341072,
@@ -4662,7 +4662,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "TTEC Holdings, Inc.",
-      "fetched_at": "2027-01-01T20:25:36.260058Z",
+      "fetched_at": "2027-01-01T20:51:22.567332Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001013880.json"
     },
     "going_concern": false,
@@ -4820,7 +4820,7 @@
         "volume": 341100
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 21,
@@ -4834,7 +4834,7 @@
     "exchange_name": "NYSE",
     "price": 3.9800000190734863,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1822112,
@@ -4902,7 +4902,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "TURKCELL ILETISIM HIZMETLERI A S",
-      "fetched_at": "2027-01-01T20:25:36.313839Z",
+      "fetched_at": "2027-01-01T20:51:26.338425Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001071321.json"
     },
     "going_concern": false,
@@ -5062,7 +5062,7 @@
         "volume": 1822100
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 22,
@@ -5076,7 +5076,7 @@
     "exchange_name": "NasdaqGM",
     "price": 4.269999980926514,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2995605,
@@ -5144,7 +5144,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "MannKind Corporation",
-      "fetched_at": "2027-01-01T20:25:36.440567Z",
+      "fetched_at": "2027-01-01T20:51:24.708015Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000899460.json"
     },
     "going_concern": false,
@@ -5304,7 +5304,7 @@
         "volume": 3032200
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 23,
@@ -5318,7 +5318,7 @@
     "exchange_name": "NasdaqGS",
     "price": 1.090000033378601,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 9186963,
@@ -5386,7 +5386,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Enovix Corporation",
-      "fetched_at": "2027-01-01T20:25:36.508260Z",
+      "fetched_at": "2027-01-01T20:51:27.571346Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001828318.json"
     },
     "going_concern": false,
@@ -5546,7 +5546,7 @@
         "volume": 9207200
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 24,
@@ -5560,7 +5560,7 @@
     "exchange_name": "NYSE American",
     "price": 2.0799999237060547,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 5550007,
@@ -5628,7 +5628,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "AMERICAS GOLD AND SILVER CORPORATION",
-      "fetched_at": "2027-01-01T20:25:36.559584Z",
+      "fetched_at": "2027-01-01T20:51:27.826587Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001286973.json"
     },
     "going_concern": false,
@@ -5789,7 +5789,7 @@
         "volume": 5588700
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 25,
@@ -5803,7 +5803,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.8399999141693115,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 3736551,
@@ -5871,7 +5871,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
-      "fetched_at": "2027-01-01T20:25:36.594823Z",
+      "fetched_at": "2027-01-01T20:51:32.285512Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001801170.json"
     },
     "going_concern": false,
@@ -6029,7 +6029,7 @@
         "volume": 3737200
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 26,
@@ -6043,15 +6043,15 @@
     "exchange_name": "NYSE",
     "price": 4.5,
     "price_timestamp": "2026-12-31T21:00:03Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1388591,
     "avg_volume": 1840588,
     "volume_ratio": 0.7544279328127751,
     "perf_1m": 0.00648630823498153,
-    "perf_6m": -0.08637945831499982,
-    "perf_1y": -0.19265093120941734,
+    "perf_6m": -0.08637936986673234,
+    "perf_1y": -0.19265086214087157,
     "perf_1m_reason": null,
     "perf_6m_reason": null,
     "perf_1y_reason": null,
@@ -6111,7 +6111,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ICL GROUP LTD.",
-      "fetched_at": "2027-01-01T20:25:36.639340Z",
+      "fetched_at": "2027-01-01T20:51:28.320383Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000941221.json"
     },
     "going_concern": false,
@@ -6271,7 +6271,7 @@
         "volume": 1388600
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 27,
@@ -6285,7 +6285,7 @@
     "exchange_name": "NYSE",
     "price": 3.880000114440918,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 4387774,
@@ -6353,7 +6353,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "COURSERA, INC.",
-      "fetched_at": "2027-01-01T20:25:36.743251Z",
+      "fetched_at": "2027-01-01T20:51:30.268659Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001651562.json"
     },
     "going_concern": false,
@@ -6511,7 +6511,7 @@
         "volume": 4387800
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 28,
@@ -6525,7 +6525,7 @@
     "exchange_name": "NasdaqGS",
     "price": 2.880000114440918,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 818520,
@@ -6593,7 +6593,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "SPORTSMAN\u2019S WAREHOUSE HOLDINGS, INC.",
-      "fetched_at": "2027-01-01T20:25:36.804901Z",
+      "fetched_at": "2027-01-01T20:51:28.762771Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001132105.json"
     },
     "going_concern": false,
@@ -6751,7 +6751,7 @@
         "volume": 818500
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 29,
@@ -6765,7 +6765,7 @@
     "exchange_name": "NYSE",
     "price": 4.170000076293945,
     "price_timestamp": "2026-12-31T21:00:03Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2230955,
@@ -6833,7 +6833,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ASPEN AEROGELS INC",
-      "fetched_at": "2027-01-01T20:25:36.859509Z",
+      "fetched_at": "2027-01-01T20:51:28.938505Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001145986.json"
     },
     "going_concern": false,
@@ -6993,7 +6993,7 @@
         "volume": 2233500
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 30,
@@ -7007,14 +7007,14 @@
     "exchange_name": "NYSE",
     "price": 4.369999885559082,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2445136,
     "avg_volume": 2500896,
     "volume_ratio": 0.9777039908896652,
     "perf_1m": 0.12992083511439634,
-    "perf_6m": 0.1288503414645923,
+    "perf_6m": 0.12885041098806127,
     "perf_1y": 0.16598306284242081,
     "perf_1m_reason": null,
     "perf_6m_reason": null,
@@ -7075,7 +7075,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "B&G FOODS,\u00a0INC.",
-      "fetched_at": "2027-01-01T20:25:36.928308Z",
+      "fetched_at": "2027-01-01T20:51:24.238959Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001278027.json"
     },
     "going_concern": false,
@@ -7233,7 +7233,7 @@
         "volume": 2445100
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 31,
@@ -7247,7 +7247,7 @@
     "exchange_name": "NasdaqGS",
     "price": 4.889999866485596,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 653170,
@@ -7315,7 +7315,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "GILAT SATELLITE NETWORKS LTD.",
-      "fetched_at": "2027-01-01T20:25:36.987776Z",
+      "fetched_at": "2027-01-01T20:51:29.645649Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000897322.json"
     },
     "going_concern": false,
@@ -7475,7 +7475,7 @@
         "volume": 653900
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 32,
@@ -7489,7 +7489,7 @@
     "exchange_name": "NasdaqCM",
     "price": 1.6699999570846558,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2922113,
@@ -7557,7 +7557,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "GEVO,\u00a0INC.",
-      "fetched_at": "2027-01-01T20:25:37.061061Z",
+      "fetched_at": "2027-01-01T20:51:22.971478Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001392380.json"
     },
     "going_concern": false,
@@ -7715,7 +7715,7 @@
         "volume": 2934100
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 33,
@@ -7729,7 +7729,7 @@
     "exchange_name": "NYSE",
     "price": 3.549999952316284,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1854259,
@@ -7797,7 +7797,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "LITHIUM ARGENTINA AG",
-      "fetched_at": "2027-01-01T20:25:37.108274Z",
+      "fetched_at": "2027-01-01T20:51:36.155207Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001440972.json"
     },
     "going_concern": false,
@@ -7957,7 +7957,7 @@
         "volume": 1863700
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 34,
@@ -7971,7 +7971,7 @@
     "exchange_name": "NYSE",
     "price": 2.869999885559082,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1751300,
@@ -7979,7 +7979,7 @@
     "volume_ratio": 0.7269393003816297,
     "perf_1m": -0.010344899593718315,
     "perf_6m": -0.06454034482608562,
-    "perf_1y": 0.0883275977045912,
+    "perf_1y": 0.08832779449665229,
     "perf_1m_reason": null,
     "perf_6m_reason": null,
     "perf_1y_reason": null,
@@ -8039,7 +8039,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Brandywine Realty Trust",
-      "fetched_at": "2027-01-01T20:25:37.217079Z",
+      "fetched_at": "2027-01-01T20:51:33.016460Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000790816.json"
     },
     "going_concern": false,
@@ -8199,7 +8199,7 @@
         "volume": 1751300
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 35,
@@ -8213,7 +8213,7 @@
     "exchange_name": "NasdaqGS",
     "price": 0.8320000171661377,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 31471340,
@@ -8281,7 +8281,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "HERTZ GLOBAL HOLDINGS, INC",
-      "fetched_at": "2027-01-01T20:25:37.279446Z",
+      "fetched_at": "2027-01-01T20:51:31.650090Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001657853.json"
     },
     "going_concern": false,
@@ -8441,7 +8441,7 @@
         "volume": 31525800
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 36,
@@ -8455,7 +8455,7 @@
     "exchange_name": "NYSE American",
     "price": 3.5299999713897705,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 802557,
@@ -8523,7 +8523,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "PROTALIX BIOTHERAPEUTICS,\u00a0INC.",
-      "fetched_at": "2027-01-01T20:25:37.343088Z",
+      "fetched_at": "2027-01-01T20:51:30.099949Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001006281.json"
     },
     "going_concern": false,
@@ -8681,7 +8681,7 @@
         "volume": 802600
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 37,
@@ -8695,7 +8695,7 @@
     "exchange_name": "NYSE",
     "price": 3.990000009536743,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 12306833,
@@ -8703,7 +8703,7 @@
     "volume_ratio": 0.683599618818747,
     "perf_1m": -0.01055920377772801,
     "perf_6m": 0.03342480347032395,
-    "perf_1y": 0.22728869106571148,
+    "perf_1y": 0.22728860106195592,
     "perf_1m_reason": null,
     "perf_6m_reason": null,
     "perf_1y_reason": null,
@@ -8763,7 +8763,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "BAYTEX ENERGY CORP.",
-      "fetched_at": "2027-01-01T20:25:37.383087Z",
+      "fetched_at": "2027-01-01T20:51:37.246156Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001279495.json"
     },
     "going_concern": false,
@@ -8923,7 +8923,7 @@
         "volume": 13443400
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 38,
@@ -8937,7 +8937,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.8499999046325684,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2124768,
@@ -9004,7 +9004,7 @@
       "dilution_reason": "fewer than two share-count observations",
       "source": "SEC XBRL company facts",
       "entity_name": "INTER & Co, INC.",
-      "fetched_at": "2027-01-01T20:25:37.412002Z",
+      "fetched_at": "2027-01-01T20:51:32.527124Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001864163.json"
     },
     "going_concern": false,
@@ -9162,7 +9162,7 @@
         "volume": 2124800
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 39,
@@ -9176,7 +9176,7 @@
     "exchange_name": "NasdaqCM",
     "price": 2.690000057220459,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 534576,
@@ -9244,7 +9244,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Outdoor Holding Company",
-      "fetched_at": "2027-01-01T20:25:37.510917Z",
+      "fetched_at": "2027-01-01T20:51:26.999148Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001015383.json"
     },
     "going_concern": false,
@@ -9402,7 +9402,7 @@
         "volume": 534600
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 40,
@@ -9416,7 +9416,7 @@
     "exchange_name": "NYSE",
     "price": 4.360000133514404,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 11505398,
@@ -9424,7 +9424,7 @@
     "volume_ratio": 0.6771547770425104,
     "perf_1m": -0.07036245622172332,
     "perf_6m": 0.09781024053694298,
-    "perf_1y": 0.19745795740815542,
+    "perf_1y": 0.1974578789976753,
     "perf_1m_reason": null,
     "perf_6m_reason": null,
     "perf_1y_reason": null,
@@ -9484,7 +9484,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "GERDAU S.A.",
-      "fetched_at": "2027-01-01T20:25:37.563463Z",
+      "fetched_at": "2027-01-01T20:51:31.216568Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001073404.json"
     },
     "going_concern": false,
@@ -9644,7 +9644,7 @@
         "volume": 11505400
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 41,
@@ -9658,7 +9658,7 @@
     "exchange_name": "NasdaqGS",
     "price": 2.819999933242798,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1448065,
@@ -9726,7 +9726,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Alector, Inc.",
-      "fetched_at": "2027-01-01T20:25:37.659055Z",
+      "fetched_at": "2027-01-01T20:51:30.638132Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001653087.json"
     },
     "going_concern": false,
@@ -9886,7 +9886,7 @@
         "volume": 1448100
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 42,
@@ -9900,7 +9900,7 @@
     "exchange_name": "NYSE",
     "price": 4.710000038146973,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 16294901,
@@ -9968,7 +9968,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Lloyds Banking Group plc",
-      "fetched_at": "2027-01-01T20:25:37.716452Z",
+      "fetched_at": "2027-01-01T20:51:34.881364Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001160106.json"
     },
     "going_concern": null,
@@ -10126,7 +10126,7 @@
         "volume": 16295900
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 43,
@@ -10140,7 +10140,7 @@
     "exchange_name": "NYSE American",
     "price": 1.9800000190734863,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 26689915,
@@ -10208,7 +10208,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "DENISON MINES CORP.",
-      "fetched_at": "2027-01-01T20:25:37.742561Z",
+      "fetched_at": "2027-01-01T20:51:34.440669Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001063259.json"
     },
     "going_concern": false,
@@ -10368,7 +10368,7 @@
         "volume": 26783400
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 44,
@@ -10382,7 +10382,7 @@
     "exchange_name": "NYSE",
     "price": 1.840000033378601,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 15573363,
@@ -10450,7 +10450,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "MEDICAL PROPERTIES TRUST INC",
-      "fetched_at": "2027-01-01T20:25:37.788164Z",
+      "fetched_at": "2027-01-01T20:51:35.024918Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001287865.json"
     },
     "going_concern": false,
@@ -10610,7 +10610,7 @@
         "volume": 15586100
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 45,
@@ -10624,7 +10624,7 @@
     "exchange_name": "NasdaqGS",
     "price": 4.059999942779541,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1958849,
@@ -10692,7 +10692,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "LegalZoom.com, Inc.",
-      "fetched_at": "2027-01-01T20:25:37.852101Z",
+      "fetched_at": "2027-01-01T20:51:37.446179Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001286139.json"
     },
     "going_concern": false,
@@ -10852,7 +10852,7 @@
         "volume": 1959700
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 46,
@@ -10866,7 +10866,7 @@
     "exchange_name": "NasdaqGS",
     "price": 2.5350000858306885,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 16251978,
@@ -10933,7 +10933,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "QUANTUMSCAPE CORPORATION",
-      "fetched_at": "2027-01-01T20:25:37.898232Z",
+      "fetched_at": "2027-01-01T20:51:37.802025Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001811414.json"
     },
     "going_concern": false,
@@ -11091,7 +11091,7 @@
         "volume": 16268700
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 47,
@@ -11105,7 +11105,7 @@
     "exchange_name": "NasdaqGS",
     "price": 1.6699999570846558,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 6980067,
@@ -11173,7 +11173,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Tilray Brands, Inc.",
-      "fetched_at": "2027-01-01T20:25:37.953145Z",
+      "fetched_at": "2027-01-01T20:51:38.015059Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001731348.json"
     },
     "going_concern": false,
@@ -11331,7 +11331,7 @@
         "volume": 7061700
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 48,
@@ -11345,7 +11345,7 @@
     "exchange_name": "NasdaqGS",
     "price": 1.4700000286102295,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2039419,
@@ -11412,7 +11412,7 @@
       "dilution_reason": "fewer than two share-count observations",
       "source": "SEC XBRL company facts",
       "entity_name": "EVgo Inc.",
-      "fetched_at": "2027-01-01T20:25:38.006740Z",
+      "fetched_at": "2027-01-01T20:51:34.633211Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001821159.json"
     },
     "going_concern": false,
@@ -11570,7 +11570,7 @@
         "volume": 2040900
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 49,
@@ -11584,7 +11584,7 @@
     "exchange_name": "NYSE",
     "price": 1.8700000047683716,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1680238,
@@ -11592,7 +11592,7 @@
     "volume_ratio": 0.34895531761650755,
     "perf_1m": -0.045211656445825366,
     "perf_6m": -0.08632685935230988,
-    "perf_1y": -0.01488125123990014,
+    "perf_1y": -0.014881313104988081,
     "perf_1m_reason": null,
     "perf_6m_reason": null,
     "perf_1y_reason": null,
@@ -11652,7 +11652,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ENERGY CO OF MINAS GERAIS",
-      "fetched_at": "2027-01-01T20:25:38.054991Z",
+      "fetched_at": "2027-01-01T20:51:38.214740Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001157557.json"
     },
     "going_concern": false,
@@ -11810,7 +11810,7 @@
         "volume": 1680200
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   },
   {
     "rank": 50,
@@ -11824,7 +11824,7 @@
     "exchange_name": "NYSE",
     "price": 4.670000076293945,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": null,
+    "price_source": "Yahoo Finance",
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 5807596,
@@ -11892,7 +11892,7 @@
       "dilution_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Borr Drilling Limited",
-      "fetched_at": "2027-01-01T20:25:38.201872Z",
+      "fetched_at": "2027-01-01T20:51:37.683810Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001715497.json"
     },
     "going_concern": null,
@@ -12050,6 +12050,6 @@
         "volume": 5810700
       }
     ],
-    "fetched_at": "2027-01-01T20:25:22.473164Z"
+    "fetched_at": "2027-01-01T20:49:45.634504Z"
   }
 ]

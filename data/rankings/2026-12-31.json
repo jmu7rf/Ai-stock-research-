@@ -1,306 +1,406 @@
 {
   "as_of_date": "2026-12-31",
-  "generated_at": "2027-01-01T20:25:38.222367Z",
+  "generated_at": "2027-01-01T20:51:38.806112Z",
   "rankings": [
     {
       "rank": 1,
       "ticker": "CMRC",
+      "name": "Commerce.com, Inc.",
       "score": 75.21,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.110000133514404
     },
     {
       "rank": 2,
       "ticker": "WTF",
+      "name": "Waton Financial Limited",
       "score": 72.67,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.0999999046325684
     },
     {
       "rank": 3,
       "ticker": "IPSC",
+      "name": "Century Therapeutics, Inc.",
       "score": 61.8,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.049999952316284
     },
     {
       "rank": 4,
       "ticker": "SERV",
+      "name": "Serve Robotics Inc.",
       "score": 60.89,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.0999999046325684
     },
     {
       "rank": 5,
       "ticker": "TMDE",
+      "name": "TMD Energy Limited",
       "score": 59.29,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 0.6859999895095825
     },
     {
       "rank": 6,
       "ticker": "SFIX",
+      "name": "Stitch Fix, Inc.",
       "score": 58.28,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.430000066757202
     },
     {
       "rank": 7,
       "ticker": "XRX",
+      "name": "Xerox Holdings Corporation",
       "score": 58.08,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 1.2000000476837158
     },
     {
       "rank": 8,
       "ticker": "TMCI",
+      "name": "Treace Medical Concepts, Inc.",
       "score": 56.96,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.940000057220459
     },
     {
       "rank": 9,
       "ticker": "MDXG",
+      "name": "MiMedx Group, Inc.",
       "score": 55.82,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.4200000762939453
     },
     {
       "rank": 10,
       "ticker": "NNBR",
+      "name": "NN, Inc.",
       "score": 54.64,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.809999942779541
     },
     {
       "rank": 11,
       "ticker": "AMBP",
+      "name": "Ardagh Metal Packaging S.A.",
       "score": 53.13,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.340000152587891
     },
     {
       "rank": 12,
       "ticker": "CERS",
+      "name": "Cerus Corporation",
       "score": 52.58,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.390000104904175
     },
     {
       "rank": 13,
       "ticker": "VRRM",
+      "name": "Verra Mobility Corporation",
       "score": 51.44,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 1.5700000524520874
     },
     {
       "rank": 14,
       "ticker": "DSX",
+      "name": "Diana Shipping Inc.",
       "score": 51.39,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.869999885559082
     },
     {
       "rank": 15,
       "ticker": "ABUS",
+      "name": "Arbutus Biopharma Corporation",
       "score": 51.37,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.1600000858306885
     },
     {
       "rank": 16,
       "ticker": "VISN",
+      "name": "Vistance Networks, Inc.",
       "score": 50.65,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.5
     },
     {
       "rank": 17,
       "ticker": "LXRX",
+      "name": "Lexicon Pharmaceuticals, Inc.",
       "score": 50.55,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 1.5800000429153442
     },
     {
       "rank": 18,
       "ticker": "VNDA",
+      "name": "Vanda Pharmaceuticals Inc.",
       "score": 49.82,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.889999866485596
     },
     {
       "rank": 19,
       "ticker": "ABEV",
+      "name": "Ambev S.A.",
       "score": 49.62,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.559999942779541
     },
     {
       "rank": 20,
       "ticker": "TTEC",
+      "name": "TTEC Holdings, Inc.",
       "score": 49.33,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.050000190734863
     },
     {
       "rank": 21,
       "ticker": "TKC",
+      "name": "Turkcell Iletisim Hizmetleri A.S.",
       "score": 48.96,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.9800000190734863
     },
     {
       "rank": 22,
       "ticker": "MNKD",
+      "name": "MannKind Corporation",
       "score": 48.66,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.269999980926514
     },
     {
       "rank": 23,
       "ticker": "ENVX",
+      "name": "Enovix Corporation",
       "score": 48.4,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 1.090000033378601
     },
     {
       "rank": 24,
       "ticker": "USAS",
+      "name": "Americas Gold and Silver Corporation",
       "score": 48.09,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.0799999237060547
     },
     {
       "rank": 25,
       "ticker": "CLOV",
+      "name": "Clover Health Investments, Corp.",
       "score": 48.0,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.8399999141693115
     },
     {
       "rank": 26,
       "ticker": "ICL",
+      "name": "ICL Group Ltd",
       "score": 47.97,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.5
     },
     {
       "rank": 27,
       "ticker": "COUR",
+      "name": "Coursera, Inc.",
       "score": 47.75,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.880000114440918
     },
     {
       "rank": 28,
       "ticker": "SPWH",
+      "name": "Sportsman's Warehouse Holdings, Inc.",
       "score": 47.4,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.880000114440918
     },
     {
       "rank": 29,
       "ticker": "ASPN",
+      "name": "Aspen Aerogels, Inc.",
       "score": 47.25,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.170000076293945
     },
     {
       "rank": 30,
       "ticker": "BGS",
+      "name": "B&G Foods, Inc.",
       "score": 46.92,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.369999885559082
     },
     {
       "rank": 31,
       "ticker": "GILT",
+      "name": "Gilat Satellite Networks Ltd.",
       "score": 46.67,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.889999866485596
     },
     {
       "rank": 32,
       "ticker": "GEVO",
+      "name": "Gevo, Inc.",
       "score": 46.53,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 1.6699999570846558
     },
     {
       "rank": 33,
       "ticker": "LAR",
+      "name": "Lithium Argentina AG",
       "score": 45.78,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.549999952316284
     },
     {
       "rank": 34,
       "ticker": "BDN",
+      "name": "Brandywine Realty Trust",
       "score": 45.73,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.869999885559082
     },
     {
       "rank": 35,
       "ticker": "HTZ",
+      "name": "Hertz Global Holdings, Inc.",
       "score": 45.66,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 0.8320000171661377
     },
     {
       "rank": 36,
       "ticker": "PLX",
+      "name": "Protalix BioTherapeutics, Inc.",
       "score": 45.64,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.5299999713897705
     },
     {
       "rank": 37,
       "ticker": "BTE",
+      "name": "Baytex Energy Corp.",
       "score": 45.03,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.990000009536743
     },
     {
       "rank": 38,
       "ticker": "INTR",
+      "name": "Inter & Co, Inc.",
       "score": 44.93,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 3.8499999046325684
     },
     {
       "rank": 39,
       "ticker": "POWW",
+      "name": "Outdoor Holding Company",
       "score": 44.55,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.690000057220459
     },
     {
       "rank": 40,
       "ticker": "GGB",
+      "name": "Gerdau S.A.",
       "score": 44.51,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.360000133514404
     },
     {
       "rank": 41,
       "ticker": "ALEC",
+      "name": "Alector, Inc.",
       "score": 44.1,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.819999933242798
     },
     {
       "rank": 42,
       "ticker": "LYG",
+      "name": "Lloyds Banking Group plc",
       "score": 43.67,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.710000038146973
     },
     {
       "rank": 43,
       "ticker": "DNN",
+      "name": "Denison Mines Corp.",
       "score": 43.66,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 1.9800000190734863
     },
     {
       "rank": 44,
       "ticker": "MPT",
+      "name": "Medical Properties Trust, Inc.",
       "score": 43.37,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 1.840000033378601
     },
     {
       "rank": 45,
       "ticker": "LZ",
+      "name": "LegalZoom.com, Inc.",
       "score": 42.26,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.059999942779541
     },
     {
       "rank": 46,
       "ticker": "QS",
+      "name": "QuantumScape Corporation",
       "score": 41.3,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 2.5350000858306885
     },
     {
       "rank": 47,
       "ticker": "TLRY",
+      "name": "Tilray Brands, Inc.",
       "score": 41.14,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 1.6699999570846558
     },
     {
       "rank": 48,
       "ticker": "EVGO",
+      "name": "EVgo, Inc.",
       "score": 40.89,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 1.4700000286102295
     },
     {
       "rank": 49,
       "ticker": "CIG",
+      "name": "Companhia Energ\u00e9tica de Minas Gerais - CEMIG",
       "score": 39.52,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 1.8700000047683716
     },
     {
       "rank": 50,
       "ticker": "BORR",
+      "name": "Borr Drilling Limited",
       "score": 37.2,
-      "label": "NEW"
+      "label": "NEW",
+      "price": 4.670000076293945
     }
   ]
 }
