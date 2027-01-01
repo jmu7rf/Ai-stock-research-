@@ -250,6 +250,8 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
     lines = [
         "# AI Stock Research Dashboard",
         "",
+        "[Open Robinhood](https://robinhood.com)",
+        "",
         f"**Last refresh:** {app.get('last_refresh_ct') or 'unknown'}  ",
         f"**Data as of:** {app.get('as_of_date') or 'unknown'}  ",
         "",
