@@ -1,0 +1,442 @@
+"""Yahoo Finance public endpoints (no API key). Quotes are typically delayed."""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from typing import Any
+
+import requests
+
+from .config import HTTP_TIMEOUT, HTTP_USER_AGENT, LISTED_EXCHANGES, PRICE_MAX, AVG_VOLUME_MIN
+from .http import fetch, qs
+from .timeutil import to_iso
+
+_CRUMB: str | None = None
+_SESSION = requests.Session()
+_SESSION.headers.update({"User-Agent": HTTP_USER_AGENT})
+
+
+def _ensure_crumb() -> str | None:
+    global _CRUMB
+    if _CRUMB:
+        return _CRUMB
+    try:
+        _SESSION.get("https://fc.yahoo.com", timeout=HTTP_TIMEOUT)
+    except requests.RequestException:
+        pass
+    try:
+        resp = _SESSION.get(
+            "https://query2.finance.yahoo.com/v1/test/getcrumb",
+            timeout=HTTP_TIMEOUT,
+        )
+        if resp.status_code == 200 and resp.text and "Too Many" not in resp.text:
+            _CRUMB = resp.text.strip()
+            return _CRUMB
+    except requests.RequestException:
+        return None
+    return None
+
+
+def _yahoo_get(url: str, ttl_key: str, cache_key: str | None = None) -> dict[str, Any]:
+    crumb = _ensure_crumb()
+    full = url
+    if crumb:
+        sep = "&" if "?" in url else "?"
+        full = f"{url}{sep}crumb={crumb}"
+    result = fetch(
+        full,
+        headers={"User-Agent": HTTP_USER_AGENT, "Accept": "application/json"},
+        ttl_key=ttl_key,
+        cache_key=cache_key or url,
+        throttle="yahoo",
+        accept_json=True,
+    )
+    if result["status"] in {401, 403}:
+        global _CRUMB
+        _CRUMB = None
+        crumb = _ensure_crumb()
+        if crumb:
+            full = f"{url}{'&' if '?' in url else '?'}crumb={crumb}"
+            result = fetch(
+                full,
+                headers={"User-Agent": HTTP_USER_AGENT, "Accept": "application/json"},
+                ttl_key=ttl_key,
+                cache_key=cache_key or url,
+                throttle="yahoo",
+                accept_json=True,
+                allow_cache=False,
+            )
+    return result
+
+
+def _yahoo_post(url: str, payload: dict[str, Any], cache_key: str) -> dict[str, Any]:
+    crumb = _ensure_crumb()
+    full = f"{url}{'&' if '?' in url else '?'}crumb={crumb}" if crumb else url
+    try:
+        resp = _SESSION.post(
+            full,
+            json=payload,
+            timeout=HTTP_TIMEOUT,
+            headers={"User-Agent": HTTP_USER_AGENT, "Content-Type": "application/json"},
+        )
+        ok = 200 <= resp.status_code < 300
+        body = None
+        if ok:
+            try:
+                body = resp.json()
+            except ValueError:
+                body = None
+        return {
+            "ok": ok and body is not None,
+            "status": resp.status_code,
+            "body": body,
+            "error": None if ok else f"HTTP {resp.status_code}",
+            "fetched_at": to_iso(datetime.now(timezone.utc)),
+            "url": url,
+            "from_cache": False,
+        }
+    except requests.RequestException as exc:
+        return {
+            "ok": False,
+            "status": None,
+            "body": None,
+            "error": str(exc),
+            "fetched_at": to_iso(datetime.now(timezone.utc)),
+            "url": url,
+            "from_cache": False,
+        }
+
+
+def _ts_iso(epoch: Any) -> str | None:
+    try:
+        if epoch is None:
+            return None
+        return to_iso(datetime.fromtimestamp(int(epoch), tz=timezone.utc))
+    except (TypeError, ValueError, OSError):
+        return None
+
+
+def screen_under_five() -> dict[str, Any]:
+    """US equities with price < $5 and 3-month avg volume > 100k. Includes OTC; caller filters."""
+    quotes: list[dict[str, Any]] = []
+    errors: list[str] = []
+    fetched_at = None
+    offset = 0
+    total = None
+    while True:
+        payload = {
+            "size": 250,
+            "offset": offset,
+            "sortField": "ticker",
+            "sortType": "ASC",
+            "quoteType": "EQUITY",
+            "query": {
+                "operator": "AND",
+                "operands": [
+                    {"operator": "eq", "operands": ["region", "us"]},
+                    {"operator": "lt", "operands": ["intradayprice", PRICE_MAX]},
+                    {"operator": "gt", "operands": ["avgdailyvol3m", AVG_VOLUME_MIN]},
+                ],
+            },
+        }
+        result = _yahoo_post(
+            "https://query1.finance.yahoo.com/v1/finance/screener?lang=en-US&region=US",
+            payload,
+            cache_key=f"screener:{offset}",
+        )
+        fetched_at = result.get("fetched_at")
+        if not result["ok"]:
+            errors.append(result.get("error") or "screener failed")
+            break
+        block = ((result["body"] or {}).get("finance") or {}).get("result") or []
+        if not block:
+            errors.append("screener returned no result block")
+            break
+        page = block[0]
+        total = page.get("total")
+        page_quotes = page.get("quotes") or []
+        quotes.extend(page_quotes)
+        if not page_quotes:
+            break
+        offset += len(page_quotes)
+        if total is not None and offset >= int(total):
+            break
+        if offset > 5000:
+            break
+    return {
+        "ok": bool(quotes),
+        "quotes": quotes,
+        "total": total,
+        "errors": errors,
+        "source": "Yahoo Finance screener",
+        "delayed": True,
+        "delay_note": "Yahoo Finance quotes are typically delayed by about 15 minutes.",
+        "fetched_at": fetched_at,
+    }
+
+
+def is_listed_exchange(quote: dict[str, Any]) -> bool:
+    exch = str(quote.get("exchange") or "").upper()
+    full = str(quote.get("fullExchangeName") or "").upper().replace(" ", "")
+    if exch in LISTED_EXCHANGES:
+        return True
+    if full in {"NASDAQGS", "NASDAQGM", "NASDAQCM", "NYSE", "NYSEAMERICAN"}:
+        return True
+    return False
+
+
+def normalize_quote(q: dict[str, Any], fetched_at: str | None) -> dict[str, Any]:
+    price = q.get("regularMarketPrice")
+    volume = q.get("regularMarketVolume")
+    avg = q.get("averageDailyVolume3Month")
+    delayed_by = q.get("exchangeDataDelayedBy")
+    return {
+        "ticker": q.get("symbol"),
+        "name": q.get("longName") or q.get("shortName") or q.get("displayName"),
+        "exchange": q.get("exchange"),
+        "exchange_name": q.get("fullExchangeName"),
+        "quote_type": q.get("quoteType"),
+        "currency": q.get("currency"),
+        "price": price if isinstance(price, (int, float)) else None,
+        "price_reason": None if isinstance(price, (int, float)) else "regularMarketPrice missing",
+        "previous_close": q.get("regularMarketPreviousClose"),
+        "open": q.get("regularMarketOpen"),
+        "day_high": q.get("regularMarketDayHigh"),
+        "day_low": q.get("regularMarketDayLow"),
+        "change_pct": q.get("regularMarketChangePercent"),
+        "volume": volume if isinstance(volume, (int, float)) else None,
+        "avg_volume_3m": avg if isinstance(avg, (int, float)) else None,
+        "avg_volume_10d": q.get("averageDailyVolume10Day"),
+        "market_cap": q.get("marketCap"),
+        "shares_outstanding": q.get("sharesOutstanding"),
+        "fifty_day_avg": q.get("fiftyDayAverage"),
+        "two_hundred_day_avg": q.get("twoHundredDayAverage"),
+        "fifty_two_week_high": q.get("fiftyTwoWeekHigh"),
+        "fifty_two_week_low": q.get("fiftyTwoWeekLow"),
+        "fifty_two_week_change_pct": q.get("fiftyTwoWeekChangePercent"),
+        "eps_ttm": q.get("epsTrailingTwelveMonths"),
+        "price_to_book": q.get("priceToBook"),
+        "book_value": q.get("bookValue"),
+        "market_state": q.get("marketState"),
+        "price_timestamp": _ts_iso(q.get("regularMarketTime")),
+        "delayed": True,
+        "delay_minutes": delayed_by if delayed_by is not None else 15,
+        "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
+        "source": "Yahoo Finance",
+        "source_url": f"https://finance.yahoo.com/quote/{q.get('symbol')}",
+        "fetched_at": fetched_at,
+    }
+
+
+def fetch_quotes(tickers: list[str]) -> dict[str, Any]:
+    out: dict[str, dict[str, Any]] = {}
+    errors: list[str] = []
+    fetched_at = None
+    for i in range(0, len(tickers), 80):
+        batch = tickers[i : i + 80]
+        url = qs(
+            "https://query1.finance.yahoo.com/v7/finance/quote",
+            {"symbols": ",".join(batch)},
+        )
+        result = _yahoo_get(url, "quote", cache_key=f"quote:{','.join(batch)}")
+        fetched_at = result.get("fetched_at")
+        if not result["ok"]:
+            errors.append(f"quote batch failed: {result.get('error')}")
+            continue
+        rows = ((result["body"] or {}).get("quoteResponse") or {}).get("result") or []
+        for row in rows:
+            norm = normalize_quote(row, fetched_at)
+            if norm["ticker"]:
+                out[norm["ticker"]] = norm
+    return {"quotes": out, "errors": errors, "fetched_at": fetched_at, "source": "Yahoo Finance"}
+
+
+def fetch_chart(ticker: str, range_: str = "1y") -> dict[str, Any]:
+    url = qs(
+        f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}",
+        {
+            "interval": "1d",
+            "range": range_,
+            "events": "div|split",
+            "includeAdjustedClose": "true",
+        },
+    )
+    result = fetch(
+        url,
+        headers={"User-Agent": HTTP_USER_AGENT, "Accept": "application/json"},
+        ttl_key="chart",
+        cache_key=f"chart:{ticker}:{range_}",
+        throttle="yahoo",
+        accept_json=True,
+    )
+    empty = {
+        "ticker": ticker,
+        "ok": False,
+        "bars": [],
+        "splits": [],
+        "error": result.get("error") or "chart unavailable",
+        "source": "Yahoo Finance chart",
+        "source_url": url,
+        "fetched_at": result.get("fetched_at"),
+        "delayed": True,
+        "adjusted": True,
+        "adjustment_note": "Uses Yahoo split-adjusted close (adjclose) when available.",
+    }
+    if not result["ok"]:
+        return empty
+    chart = ((result["body"] or {}).get("chart") or {})
+    rows = chart.get("result") or []
+    if not rows:
+        err = ((chart.get("error") or {}).get("description")) or "no chart result"
+        empty["error"] = err
+        return empty
+    row = rows[0]
+    meta = row.get("meta") or {}
+    timestamps = row.get("timestamp") or []
+    indicators = row.get("indicators") or {}
+    quote = (indicators.get("quote") or [{}])[0]
+    adj = ((indicators.get("adjclose") or [{}])[0]).get("adjclose") or []
+    bars = []
+    for i, ts in enumerate(timestamps):
+        close = (quote.get("close") or [None])[i] if i < len(quote.get("close") or []) else None
+        adj_close = adj[i] if i < len(adj) else None
+        volume = (quote.get("volume") or [None])[i] if i < len(quote.get("volume") or []) else None
+        bars.append(
+            {
+                "date": datetime.fromtimestamp(int(ts), tz=timezone.utc).date().isoformat(),
+                "timestamp": _ts_iso(ts),
+                "open": (quote.get("open") or [None])[i] if i < len(quote.get("open") or []) else None,
+                "high": (quote.get("high") or [None])[i] if i < len(quote.get("high") or []) else None,
+                "low": (quote.get("low") or [None])[i] if i < len(quote.get("low") or []) else None,
+                "close": close,
+                "adj_close": adj_close if adj_close is not None else close,
+                "volume": volume,
+            }
+        )
+    splits = []
+    events = (row.get("events") or {}).get("splits") or {}
+    for item in events.values():
+        splits.append(
+            {
+                "date": _ts_iso(item.get("date")),
+                "numerator": item.get("numerator"),
+                "denominator": item.get("denominator"),
+                "split_ratio": item.get("splitRatio"),
+            }
+        )
+    return {
+        "ticker": ticker,
+        "ok": True,
+        "bars": bars,
+        "splits": splits,
+        "currency": meta.get("currency"),
+        "exchange_name": meta.get("fullExchangeName") or meta.get("exchangeName"),
+        "instrument_type": meta.get("instrumentType"),
+        "regular_market_price": meta.get("regularMarketPrice"),
+        "regular_market_time": _ts_iso(meta.get("regularMarketTime")),
+        "regular_market_volume": meta.get("regularMarketVolume"),
+        "fifty_two_week_high": meta.get("fiftyTwoWeekHigh"),
+        "fifty_two_week_low": meta.get("fiftyTwoWeekLow"),
+        "error": None,
+        "source": "Yahoo Finance chart",
+        "source_url": f"https://finance.yahoo.com/quote/{ticker}/history",
+        "fetched_at": result.get("fetched_at"),
+        "delayed": True,
+        "delay_note": "Yahoo Finance daily history; last bar may be delayed or incomplete until the close.",
+        "adjusted": True,
+        "adjustment_note": "Performance uses split-adjusted closes (adjclose).",
+    }
+
+
+def performance_from_bars(bars: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compute 1m/6m/1y split-adjusted returns from daily bars. Missing stays missing."""
+    usable = [b for b in bars if isinstance(b.get("adj_close"), (int, float))]
+    if not usable:
+        return {
+            "current_price": None,
+            "current_price_reason": "no split-adjusted bars",
+            "perf_1m": None,
+            "perf_6m": None,
+            "perf_1y": None,
+            "perf_1m_reason": "insufficient history",
+            "perf_6m_reason": "insufficient history",
+            "perf_1y_reason": "insufficient history",
+            "avg_volume_calc": None,
+            "last_bar_date": None,
+        }
+    last = usable[-1]
+    last_price = last["adj_close"]
+    last_date = last["date"]
+
+    def lookback(days: int) -> tuple[float | None, str | None]:
+        if len(usable) < 2:
+            return None, "insufficient history"
+        target_idx = max(0, len(usable) - 1 - days)
+        # Use trading-day offsets: ~21, ~126, ~252
+        base = usable[target_idx]["adj_close"]
+        if not isinstance(base, (int, float)) or base == 0:
+            return None, "baseline price missing"
+        if target_idx == len(usable) - 1:
+            return None, "insufficient history"
+        return (last_price / base) - 1.0, None
+
+    p1m, r1m = lookback(21)
+    p6m, r6m = lookback(126)
+    p1y, r1y = lookback(252)
+    vols = [b["volume"] for b in usable[-63:] if isinstance(b.get("volume"), (int, float))]
+    avg_vol = sum(vols) / len(vols) if vols else None
+    recent = usable[-30:]
+    return {
+        "current_price": last_price,
+        "current_price_reason": None,
+        "perf_1m": p1m,
+        "perf_6m": p6m,
+        "perf_1y": p1y,
+        "perf_1m_reason": r1m,
+        "perf_6m_reason": r6m,
+        "perf_1y_reason": r1y,
+        "avg_volume_calc": avg_vol,
+        "last_bar_date": last_date,
+        "history_30d": [
+            {"date": b["date"], "adj_close": b["adj_close"], "volume": b.get("volume")}
+            for b in recent
+        ],
+    }
+
+
+def search_news(ticker: str, count: int = 8) -> dict[str, Any]:
+    url = qs(
+        "https://query1.finance.yahoo.com/v1/finance/search",
+        {"q": ticker, "newsCount": count, "quotesCount": 1, "listsCount": 0},
+    )
+    result = fetch(
+        url,
+        headers={"User-Agent": HTTP_USER_AGENT, "Accept": "application/json"},
+        ttl_key="news",
+        cache_key=f"yahoo-news:{ticker}:{count}",
+        throttle="yahoo",
+        accept_json=True,
+    )
+    items = []
+    if result["ok"]:
+        for row in (result["body"] or {}).get("news") or []:
+            items.append(
+                {
+                    "headline": row.get("title"),
+                    "summary": row.get("publisher"),
+                    "source": row.get("publisher") or "Yahoo Finance",
+                    "url": row.get("link"),
+                    "published_at": _ts_iso(row.get("providerPublishTime")),
+                    "related": row.get("relatedTickers") or [],
+                    "fetched_at": result.get("fetched_at"),
+                    "via": "Yahoo Finance search",
+                }
+            )
+    return {
+        "ok": result["ok"],
+        "items": items,
+        "error": result.get("error"),
+        "fetched_at": result.get("fetched_at"),
+        "source": "Yahoo Finance search",
+    }

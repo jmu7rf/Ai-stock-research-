@@ -1,0 +1,59 @@
+{
+  "mode": "rankings",
+  "started_at": "2027-01-01T20:25:33.028084Z",
+  "started_at_ct": "Jan 1, 2027 2:25 PM CT",
+  "errors": [],
+  "log": [
+    {
+      "at": "2027-01-01T20:25:33.028237Z",
+      "message": "Starting mode=rankings"
+    },
+    {
+      "at": "2027-01-01T20:25:34.947620Z",
+      "message": "Universe after filters: 1022 candidates, 293 exclusions recorded"
+    },
+    {
+      "at": "2027-01-01T20:25:38.231961Z",
+      "message": "No forecast horizons newly due"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Nasdaq Trader listings",
+      "status": "ok",
+      "detail": "13295 symbols",
+      "fetched_at": "2027-01-01T20:25:33.031075Z"
+    },
+    {
+      "name": "Yahoo Finance screener",
+      "status": "ok",
+      "detail": "2111 quotes under $5 with avg volume > 100k (includes OTC before filter). Delayed.",
+      "fetched_at": "2027-01-01T20:25:34.928302Z"
+    },
+    {
+      "name": "SEC EDGAR ticker map",
+      "status": "ok",
+      "detail": "9390 tickers",
+      "fetched_at": "2027-01-01T20:25:34.955415Z"
+    },
+    {
+      "name": "News RSS",
+      "status": "ok",
+      "detail": "feeds: PR Newswire, MarketWatch, WSJ Markets, NYTimes Business, BBC Business, FDA Press, Benzinga, Motley Fool, Google News Reuters filter, Google News AP filter",
+      "fetched_at": "2027-01-01T20:25:34.983339Z"
+    }
+  ],
+  "finished_at": "2027-01-01T20:25:38.536304Z",
+  "top10": [
+    "CMRC",
+    "WTF",
+    "IPSC",
+    "SERV",
+    "TMDE",
+    "SFIX",
+    "XRX",
+    "TMCI",
+    "MDXG",
+    "NNBR"
+  ]
+}

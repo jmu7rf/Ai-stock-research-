@@ -1,0 +1,107 @@
+{
+  "mode": "all",
+  "started_at": "2027-01-01T20:25:20.675989Z",
+  "started_at_ct": "Jan 1, 2027 2:25 PM CT",
+  "errors": [],
+  "log": [
+    {
+      "at": "2027-01-01T20:25:20.676033Z",
+      "message": "Starting mode=all"
+    },
+    {
+      "at": "2027-01-01T20:25:22.492325Z",
+      "message": "Universe after filters: 1022 candidates, 293 exclusions recorded"
+    },
+    {
+      "at": "2027-01-01T20:25:22.528092Z",
+      "message": "Deep research on 180 candidates"
+    },
+    {
+      "at": "2027-01-01T20:25:23.088872Z",
+      "message": "Enriched 20/180"
+    },
+    {
+      "at": "2027-01-01T20:25:23.747062Z",
+      "message": "Enriched 40/180"
+    },
+    {
+      "at": "2027-01-01T20:25:24.293316Z",
+      "message": "Enriched 60/180"
+    },
+    {
+      "at": "2027-01-01T20:25:24.872145Z",
+      "message": "Enriched 80/180"
+    },
+    {
+      "at": "2027-01-01T20:25:25.440096Z",
+      "message": "Enriched 100/180"
+    },
+    {
+      "at": "2027-01-01T20:25:26.045465Z",
+      "message": "Enriched 120/180"
+    },
+    {
+      "at": "2027-01-01T20:25:26.636731Z",
+      "message": "Enriched 140/180"
+    },
+    {
+      "at": "2027-01-01T20:25:27.188005Z",
+      "message": "Enriched 160/180"
+    },
+    {
+      "at": "2027-01-01T20:25:27.799718Z",
+      "message": "Enriched 180/180"
+    },
+    {
+      "at": "2027-01-01T20:25:27.822354Z",
+      "message": "Fetching 1-year split-adjusted history for top 50"
+    },
+    {
+      "at": "2027-01-01T20:25:32.457290Z",
+      "message": "Forecast store: {'wrote': True, 'path': '/workspace/data/forecasts/2026-12-31.json', 'count': 50}"
+    },
+    {
+      "at": "2027-01-01T20:25:32.465324Z",
+      "message": "No forecast horizons newly due"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Nasdaq Trader listings",
+      "status": "ok",
+      "detail": "13295 symbols",
+      "fetched_at": "2027-01-01T20:25:20.677048Z"
+    },
+    {
+      "name": "Yahoo Finance screener",
+      "status": "ok",
+      "detail": "2111 quotes under $5 with avg volume > 100k (includes OTC before filter). Delayed.",
+      "fetched_at": "2027-01-01T20:25:22.473164Z"
+    },
+    {
+      "name": "SEC EDGAR ticker map",
+      "status": "ok",
+      "detail": "9390 tickers",
+      "fetched_at": "2027-01-01T20:25:22.500291Z"
+    },
+    {
+      "name": "News RSS",
+      "status": "ok",
+      "detail": "feeds: PR Newswire, MarketWatch, WSJ Markets, NYTimes Business, BBC Business, FDA Press, Benzinga, Motley Fool, Google News Reuters filter, Google News AP filter",
+      "fetched_at": "2027-01-01T20:25:22.528083Z"
+    }
+  ],
+  "finished_at": "2027-01-01T20:25:32.765706Z",
+  "top10": [
+    "CMRC",
+    "WTF",
+    "IPSC",
+    "SERV",
+    "TMDE",
+    "SFIX",
+    "XRX",
+    "TMCI",
+    "MDXG",
+    "NNBR"
+  ]
+}

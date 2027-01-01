@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Stock Research</title>
+  <meta name="description" content="Research-only dashboard for US-listed stocks under $5. Not financial advice." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Research only · not financial advice</p>
+        <h1>AI Stock Research</h1>
+        <p class="sub">US-listed names under $5 with liquid volume. Scores are rule-based. Nothing here is a guarantee that a stock will rise.</p>
+      </div>
+      <div class="stamp" id="stamp">Loading last refresh…</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="banner" id="disclaimer"></section>
+
+    <section>
+      <div class="section-head">
+        <h2>Top 10 ranked stocks</h2>
+        <p>Full top 50 is stored in the data files. Movement compares with the previous ranking snapshot.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="top10">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Move</th>
+              <th>Ticker</th>
+              <th>Price</th>
+              <th>1M</th>
+              <th>6M</th>
+              <th>1Y</th>
+              <th>Score</th>
+              <th>Confidence</th>
+              <th>Outlook</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Near-term hot stocks</h2>
+        <p>Flagged for further research: unusual volume, momentum, or positive catalysts. Not a buy list.</p>
+      </div>
+      <div class="cards" id="hot"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Positive news and filings</h2>
+        <p>Headlines from SEC EDGAR, company releases, and established publications. Links go to the original source.</p>
+      </div>
+      <div class="news" id="news"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Forecast results</h2>
+        <p>Each forecast is stored once and never edited. Accuracy means the predicted direction matched the later move.</p>
+      </div>
+      <div class="eval" id="eval"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Ranking history and repeat appearances</h2>
+      </div>
+      <div class="table-wrap">
+        <table id="repeats">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Appearances</th>
+              <th>Best rank</th>
+              <th>Worst rank</th>
+              <th>Last seen</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Sources this run</h2>
+      </div>
+      <ul class="sources" id="sources"></ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Data may be delayed. Missing values stay blank. Times are shown in US Central (America/Chicago).</p>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

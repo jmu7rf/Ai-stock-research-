@@ -1,0 +1,211 @@
+[
+  {
+    "ticker": "WTF",
+    "name": "Waton Financial Limited",
+    "price": 3.0999999046325684,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 5819369,
+    "avg_volume": 914680,
+    "volume_ratio": 6.362191148817073,
+    "perf_1m": 1.3308269207551344,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "unusual volume (6.4x average)",
+      "positive 1-month momentum (133.1%)"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "Waton Financial Limited Announces Release of MoTA 3.1, with Upgrades to the Investor Platform and Creator Center"
+    ],
+    "source": null,
+    "delayed": true
+  },
+  {
+    "ticker": "CMRC",
+    "name": "Commerce.com, Inc.",
+    "price": 4.110000133514404,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 3057431,
+    "avg_volume": 1151293,
+    "volume_ratio": 2.6556497781190367,
+    "perf_1m": 0.177650464837666,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "unusual volume (2.7x average)",
+      "positive 1-month momentum (17.8%)"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "Commerce to be Acquired by Haveli Investments for $4.15 per Share in Cash",
+      "Commerce Introduces New AI Tools That Help Merchants Run Their BigCommerce Stores Faster, Smarter and More Efficiently"
+    ],
+    "source": null,
+    "delayed": true
+  },
+  {
+    "ticker": "TMDE",
+    "name": "TMD Energy Limited",
+    "price": 0.6859999895095825,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 2453438,
+    "avg_volume": 687815,
+    "volume_ratio": 3.567002755101299,
+    "perf_1m": 0.5043859411204143,
+    "reasons": [
+      "unusual volume (3.6x average)",
+      "positive 1-month momentum (50.4%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": null,
+    "delayed": true
+  },
+  {
+    "ticker": "TMCI",
+    "name": "Treace Medical Concepts, Inc.",
+    "price": 4.940000057220459,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 724627,
+    "avg_volume": 424128,
+    "volume_ratio": 1.7085101667421156,
+    "perf_1m": 0.12018145762961097,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "positive 1-month momentum (12.0%) with above-average volume"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "Treace Medical Concepts Shares Rise After Stifel Upgrade",
+      "Stifel Upgrades Treace Medical Concepts to Buy From Hold, Price Target is $6.50"
+    ],
+    "source": null,
+    "delayed": true
+  },
+  {
+    "ticker": "ASPN",
+    "name": "Aspen Aerogels, Inc.",
+    "price": 4.170000076293945,
+    "price_timestamp": "2026-12-31T21:00:03Z",
+    "volume": 2230955,
+    "avg_volume": 1300073,
+    "volume_ratio": 1.7160228694850213,
+    "perf_1m": -0.23765992024876426,
+    "reasons": [
+      "breaking/positive catalyst news or filing"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "B. Riley Cuts Price Target on Aspen Aerogels to $8 From $9, Keeps Buy Rating"
+    ],
+    "source": null,
+    "delayed": true
+  },
+  {
+    "ticker": "XRX",
+    "name": "Xerox Holdings Corporation",
+    "price": 1.2000000476837158,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 24268590,
+    "avg_volume": 14989958,
+    "volume_ratio": 1.6189898597447705,
+    "perf_1m": 0.6000000635782878,
+    "reasons": [
+      "positive 1-month momentum (60.0%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": null,
+    "delayed": true
+  },
+  {
+    "ticker": "HTZ",
+    "name": "Hertz Global Holdings, Inc.",
+    "price": 0.8320000171661377,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 31471340,
+    "avg_volume": 19964971,
+    "volume_ratio": 1.5763278594293977,
+    "perf_1m": -0.28275858525288555,
+    "reasons": [
+      "breaking/positive catalyst news or filing"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "Hertz Global (HTZ) Fell 82% While Sales Rose"
+    ],
+    "source": null,
+    "delayed": true
+  },
+  {
+    "ticker": "SERV",
+    "name": "Serve Robotics Inc.",
+    "price": 2.0999999046325684,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 5974035,
+    "avg_volume": 4334506,
+    "volume_ratio": 1.378250485753163,
+    "perf_1m": -0.17322837158606175,
+    "reasons": [
+      "breaking/positive catalyst news or filing"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "How to Play Serve Robotics Stock on News of a T-Mobile 5G Partnership",
+      "Serve Robotics stock rises on T-Mobile 5G partnership",
+      "Serve Robotics and T-Mobile Announce Strategic Partnership to Advance Physical AI with 5G-Advanced Connectivity"
+    ],
+    "source": null,
+    "delayed": true
+  },
+  {
+    "ticker": "SPWH",
+    "name": "Sportsman's Warehouse Holdings, Inc.",
+    "price": 2.880000114440918,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 818520,
+    "avg_volume": 923565,
+    "volume_ratio": 0.8862613892904126,
+    "perf_1m": 1.1254613091520005,
+    "reasons": [
+      "positive 1-month momentum (112.5%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": null,
+    "delayed": true
+  },
+  {
+    "ticker": "SFIX",
+    "name": "Stitch Fix, Inc.",
+    "price": 3.430000066757202,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 2431484,
+    "avg_volume": 3003822,
+    "volume_ratio": 0.8094634102819674,
+    "perf_1m": 0.3091603880071445,
+    "reasons": [
+      "positive 1-month momentum (30.9%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": null,
+    "delayed": true
+  },
+  {
+    "ticker": "DSX",
+    "name": "Diana Shipping Inc.",
+    "price": 2.869999885559082,
+    "price_timestamp": "2026-12-31T21:00:02Z",
+    "volume": 547697,
+    "avg_volume": 849128,
+    "volume_ratio": 0.6450111172873819,
+    "perf_1m": 0.2425387458170971,
+    "reasons": [
+      "positive 1-month momentum (24.3%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": null,
+    "delayed": true
+  }
+]

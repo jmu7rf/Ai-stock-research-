@@ -1,0 +1,306 @@
+{
+  "as_of_date": "2026-12-31",
+  "generated_at": "2027-01-01T20:25:38.222367Z",
+  "rankings": [
+    {
+      "rank": 1,
+      "ticker": "CMRC",
+      "score": 75.21,
+      "label": "NEW"
+    },
+    {
+      "rank": 2,
+      "ticker": "WTF",
+      "score": 72.67,
+      "label": "NEW"
+    },
+    {
+      "rank": 3,
+      "ticker": "IPSC",
+      "score": 61.8,
+      "label": "NEW"
+    },
+    {
+      "rank": 4,
+      "ticker": "SERV",
+      "score": 60.89,
+      "label": "NEW"
+    },
+    {
+      "rank": 5,
+      "ticker": "TMDE",
+      "score": 59.29,
+      "label": "NEW"
+    },
+    {
+      "rank": 6,
+      "ticker": "SFIX",
+      "score": 58.28,
+      "label": "NEW"
+    },
+    {
+      "rank": 7,
+      "ticker": "XRX",
+      "score": 58.08,
+      "label": "NEW"
+    },
+    {
+      "rank": 8,
+      "ticker": "TMCI",
+      "score": 56.96,
+      "label": "NEW"
+    },
+    {
+      "rank": 9,
+      "ticker": "MDXG",
+      "score": 55.82,
+      "label": "NEW"
+    },
+    {
+      "rank": 10,
+      "ticker": "NNBR",
+      "score": 54.64,
+      "label": "NEW"
+    },
+    {
+      "rank": 11,
+      "ticker": "AMBP",
+      "score": 53.13,
+      "label": "NEW"
+    },
+    {
+      "rank": 12,
+      "ticker": "CERS",
+      "score": 52.58,
+      "label": "NEW"
+    },
+    {
+      "rank": 13,
+      "ticker": "VRRM",
+      "score": 51.44,
+      "label": "NEW"
+    },
+    {
+      "rank": 14,
+      "ticker": "DSX",
+      "score": 51.39,
+      "label": "NEW"
+    },
+    {
+      "rank": 15,
+      "ticker": "ABUS",
+      "score": 51.37,
+      "label": "NEW"
+    },
+    {
+      "rank": 16,
+      "ticker": "VISN",
+      "score": 50.65,
+      "label": "NEW"
+    },
+    {
+      "rank": 17,
+      "ticker": "LXRX",
+      "score": 50.55,
+      "label": "NEW"
+    },
+    {
+      "rank": 18,
+      "ticker": "VNDA",
+      "score": 49.82,
+      "label": "NEW"
+    },
+    {
+      "rank": 19,
+      "ticker": "ABEV",
+      "score": 49.62,
+      "label": "NEW"
+    },
+    {
+      "rank": 20,
+      "ticker": "TTEC",
+      "score": 49.33,
+      "label": "NEW"
+    },
+    {
+      "rank": 21,
+      "ticker": "TKC",
+      "score": 48.96,
+      "label": "NEW"
+    },
+    {
+      "rank": 22,
+      "ticker": "MNKD",
+      "score": 48.66,
+      "label": "NEW"
+    },
+    {
+      "rank": 23,
+      "ticker": "ENVX",
+      "score": 48.4,
+      "label": "NEW"
+    },
+    {
+      "rank": 24,
+      "ticker": "USAS",
+      "score": 48.09,
+      "label": "NEW"
+    },
+    {
+      "rank": 25,
+      "ticker": "CLOV",
+      "score": 48.0,
+      "label": "NEW"
+    },
+    {
+      "rank": 26,
+      "ticker": "ICL",
+      "score": 47.97,
+      "label": "NEW"
+    },
+    {
+      "rank": 27,
+      "ticker": "COUR",
+      "score": 47.75,
+      "label": "NEW"
+    },
+    {
+      "rank": 28,
+      "ticker": "SPWH",
+      "score": 47.4,
+      "label": "NEW"
+    },
+    {
+      "rank": 29,
+      "ticker": "ASPN",
+      "score": 47.25,
+      "label": "NEW"
+    },
+    {
+      "rank": 30,
+      "ticker": "BGS",
+      "score": 46.92,
+      "label": "NEW"
+    },
+    {
+      "rank": 31,
+      "ticker": "GILT",
+      "score": 46.67,
+      "label": "NEW"
+    },
+    {
+      "rank": 32,
+      "ticker": "GEVO",
+      "score": 46.53,
+      "label": "NEW"
+    },
+    {
+      "rank": 33,
+      "ticker": "LAR",
+      "score": 45.78,
+      "label": "NEW"
+    },
+    {
+      "rank": 34,
+      "ticker": "BDN",
+      "score": 45.73,
+      "label": "NEW"
+    },
+    {
+      "rank": 35,
+      "ticker": "HTZ",
+      "score": 45.66,
+      "label": "NEW"
+    },
+    {
+      "rank": 36,
+      "ticker": "PLX",
+      "score": 45.64,
+      "label": "NEW"
+    },
+    {
+      "rank": 37,
+      "ticker": "BTE",
+      "score": 45.03,
+      "label": "NEW"
+    },
+    {
+      "rank": 38,
+      "ticker": "INTR",
+      "score": 44.93,
+      "label": "NEW"
+    },
+    {
+      "rank": 39,
+      "ticker": "POWW",
+      "score": 44.55,
+      "label": "NEW"
+    },
+    {
+      "rank": 40,
+      "ticker": "GGB",
+      "score": 44.51,
+      "label": "NEW"
+    },
+    {
+      "rank": 41,
+      "ticker": "ALEC",
+      "score": 44.1,
+      "label": "NEW"
+    },
+    {
+      "rank": 42,
+      "ticker": "LYG",
+      "score": 43.67,
+      "label": "NEW"
+    },
+    {
+      "rank": 43,
+      "ticker": "DNN",
+      "score": 43.66,
+      "label": "NEW"
+    },
+    {
+      "rank": 44,
+      "ticker": "MPT",
+      "score": 43.37,
+      "label": "NEW"
+    },
+    {
+      "rank": 45,
+      "ticker": "LZ",
+      "score": 42.26,
+      "label": "NEW"
+    },
+    {
+      "rank": 46,
+      "ticker": "QS",
+      "score": 41.3,
+      "label": "NEW"
+    },
+    {
+      "rank": 47,
+      "ticker": "TLRY",
+      "score": 41.14,
+      "label": "NEW"
+    },
+    {
+      "rank": 48,
+      "ticker": "EVGO",
+      "score": 40.89,
+      "label": "NEW"
+    },
+    {
+      "rank": 49,
+      "ticker": "CIG",
+      "score": 39.52,
+      "label": "NEW"
+    },
+    {
+      "rank": 50,
+      "ticker": "BORR",
+      "score": 37.2,
+      "label": "NEW"
+    }
+  ]
+}
