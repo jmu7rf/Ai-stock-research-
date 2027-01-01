@@ -141,6 +141,9 @@ jobs:
     needs: run
     continue-on-error: true
     runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write

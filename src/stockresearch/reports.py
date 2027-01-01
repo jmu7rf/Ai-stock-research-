@@ -11,12 +11,14 @@ from openpyxl.styles import Alignment, Font, PatternFill, Border, Side
 from openpyxl.utils import get_column_letter
 
 from .config import DASHBOARD_DATA_DIR, DATA_DIR, DISCLAIMER, DISPLAY_N, ROOT
+from .links import markdown_ticker, robinhood_stock_url
 from .storage import write_csv, write_json
 from .timeutil import format_ct
 
 
 HEADER_FILL = PatternFill("solid", fgColor="0F2744")
 HEADER_FONT = Font(color="FFFFFF", bold=True)
+LINK_FONT = Font(color="0563C1", underline="single")
 NEW_FILL = PatternFill("solid", fgColor="E8F5E9")
 HOT_FILL = PatternFill("solid", fgColor="FFF3E0")
 THIN = Border(
@@ -39,6 +41,14 @@ def _num(value: Any, digits: int = 2) -> str:
     return f"{value:,.{digits}f}"
 
 
+def _apply_ticker_link(cell, ticker: Any) -> None:
+    url = robinhood_stock_url(str(ticker) if ticker else None)
+    if not url:
+        return
+    cell.hyperlink = url
+    cell.font = LINK_FONT
+
+
 def _sheet(wb: Workbook, title: str, rows: list[dict[str, Any]], columns: list[tuple[str, str]]) -> None:
     ws = wb.create_sheet(title)
     for col, (_, header) in enumerate(columns, start=1):
@@ -46,6 +56,7 @@ def _sheet(wb: Workbook, title: str, rows: list[dict[str, Any]], columns: list[t
         cell.fill = HEADER_FILL
         cell.font = HEADER_FONT
         cell.alignment = Alignment(horizontal="center")
+    ticker_cols = {i for i, (key, _) in enumerate(columns, start=1) if key == "ticker"}
     for r_i, row in enumerate(rows, start=2):
         for c_i, (key, _) in enumerate(columns, start=1):
             val = row.get(key)
@@ -54,6 +65,8 @@ def _sheet(wb: Workbook, title: str, rows: list[dict[str, Any]], columns: list[t
             cell = ws.cell(r_i, c_i, val)
             cell.border = THIN
             cell.alignment = Alignment(wrap_text=True, vertical="top")
+            if c_i in ticker_cols:
+                _apply_ticker_link(cell, row.get("ticker"))
     for i, _ in enumerate(columns, start=1):
         ws.column_dimensions[get_column_letter(i)].width = 22
     ws.auto_filter.ref = ws.dimensions
@@ -83,7 +96,8 @@ def write_excel(app: dict[str, Any], path: Path) -> None:
     for i, row in enumerate(app.get("top10") or [], start=10):
         cover.cell(i, 1, row.get("rank"))
         cover.cell(i, 2, row.get("label"))
-        cover.cell(i, 3, row.get("ticker"))
+        ticker_cell = cover.cell(i, 3, row.get("ticker"))
+        _apply_ticker_link(ticker_cell, row.get("ticker"))
         cover.cell(i, 4, row.get("name"))
         cover.cell(i, 5, row.get("price"))
         cover.cell(i, 6, row.get("perf_1m"))
@@ -267,7 +281,7 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
             "| {rank} | {label} | {ticker} | {name} | {price} | {p1} | {p6} | {py} | {score} | {conf} | {outlook} |".format(
                 rank=row.get("rank"),
                 label=row.get("label") or "",
-                ticker=row.get("ticker"),
+                ticker=markdown_ticker(row.get("ticker")),
                 name=(row.get("name") or "").replace("|", "/"),
                 price=_num(row.get("price")),
                 p1=_pct(row.get("perf_1m")),
@@ -295,7 +309,7 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
             if isinstance(reasons, list):
                 reasons = "; ".join(reasons)
             lines.append(
-                f"| {row.get('ticker')} | {_num(row.get('price'))} | {_num(row.get('volume_ratio'))}x | {reasons} |"
+                f"| {markdown_ticker(row.get('ticker'))} | {_num(row.get('price'))} | {_num(row.get('volume_ratio'))}x | {reasons} |"
             )
 
     lines += ["", "## Positive news summaries", ""]
@@ -310,12 +324,40 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
             title = item.get("headline") or "Untitled"
             link = f"[{title}]({url})" if url else title
             lines.append(
-                f"- **{item.get('ticker') or '—'}** · {link} · {item.get('source')} · "
+                f"- **{markdown_ticker(item.get('ticker'))}** · {link} · {item.get('source')} · "
                 f"{item.get('catalyst_type') or 'n/a'} · {item.get('published_at') or 'date unknown'}"
+            )
+
+    lines += ["", "## Forecasts", ""]
+    forecasts = app.get("forecasts") or []
+    if not forecasts:
+        lines.append("No forecasts stored yet.")
+    else:
+        lines += [
+            "| Ticker | Score | Confidence | Direction | Ref price |",
+            "| --- | ---: | --- | --- | ---: |",
+        ]
+        for row in forecasts:
+            lines.append(
+                f"| {markdown_ticker(row.get('ticker'))} | {_num(row.get('forecast_score'), 1)} | "
+                f"{row.get('confidence') or '—'} | {row.get('direction') or '—'} | {_num(row.get('reference_price'))} |"
             )
 
     summary = app.get("evaluation_summary") or {}
     lines += ["", "## Forecast results", ""]
+    evals = app.get("evaluations") or []
+    if evals:
+        lines += [
+            "",
+            "| Ticker | Horizon | Predicted | Actual | Return | Direction correct |",
+            "| --- | ---: | --- | --- | ---: | --- |",
+        ]
+        for row in evals[:50]:
+            lines.append(
+                f"| {markdown_ticker(row.get('ticker'))} | {row.get('horizon_trading_days') or '—'} | "
+                f"{row.get('predicted_direction') or '—'} | {row.get('actual_class') or '—'} | "
+                f"{_pct(row.get('actual_return'))} | {row.get('directional_forecast_correct')} |"
+            )
     if not summary.get("ready"):
         lines.append(summary.get("message") or "No results yet. First evaluations arrive after 1 trading day.")
     else:
@@ -330,7 +372,20 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
                 f"avg return={_pct(stats.get('average_actual_return'))}"
             )
 
-    lines += ["", "## Ranking history and repeat appearances", ""]
+    lines += ["", "## Ranking history", ""]
+    history = app.get("ranking_history") or []
+    if not history:
+        lines.append("Ranking history appears after the first snapshot.")
+    else:
+        latest = history[-1]
+        lines.append(f"Latest snapshot: {latest.get('as_of_date') or 'unknown'}")
+        lines += ["", "| Rank | Ticker | Score | Move |", "| ---: | --- | ---: | --- |"]
+        for row in latest.get("rankings") or []:
+            lines.append(
+                f"| {row.get('rank')} | {markdown_ticker(row.get('ticker'))} | {_num(row.get('score'), 1)} | {row.get('label') or '—'} |"
+            )
+
+    lines += ["", "## Repeat appearances", ""]
     repeats = app.get("repeat_appearances") or []
     if not repeats:
         lines.append("Repeat-appearance stats appear after more than one ranking snapshot.")
@@ -338,7 +393,7 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
         lines += ["| Ticker | Appearances | Best rank | Worst rank |", "| --- | ---: | ---: | ---: |"]
         for row in repeats[:20]:
             lines.append(
-                f"| {row.get('ticker')} | {row.get('appearances')} | {row.get('best_rank')} | {row.get('worst_rank')} |"
+                f"| {markdown_ticker(row.get('ticker'))} | {row.get('appearances')} | {row.get('best_rank')} | {row.get('worst_rank')} |"
             )
 
     lines += [
