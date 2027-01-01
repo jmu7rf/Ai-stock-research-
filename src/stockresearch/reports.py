@@ -1,0 +1,368 @@
+"""Excel workbook, CSV mirrors, DASHBOARD.md, and dashboard JSON."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill, Border, Side
+from openpyxl.utils import get_column_letter
+
+from .config import DASHBOARD_DATA_DIR, DATA_DIR, DISCLAIMER, DISPLAY_N, ROOT
+from .storage import write_csv, write_json
+from .timeutil import format_ct
+
+
+HEADER_FILL = PatternFill("solid", fgColor="0F2744")
+HEADER_FONT = Font(color="FFFFFF", bold=True)
+NEW_FILL = PatternFill("solid", fgColor="E8F5E9")
+HOT_FILL = PatternFill("solid", fgColor="FFF3E0")
+THIN = Border(
+    left=Side(style="thin", color="D0D7E2"),
+    right=Side(style="thin", color="D0D7E2"),
+    top=Side(style="thin", color="D0D7E2"),
+    bottom=Side(style="thin", color="D0D7E2"),
+)
+
+
+def _pct(value: Any) -> str:
+    if not isinstance(value, (int, float)):
+        return "—"
+    return f"{value:.1%}"
+
+
+def _num(value: Any, digits: int = 2) -> str:
+    if not isinstance(value, (int, float)):
+        return "—"
+    return f"{value:,.{digits}f}"
+
+
+def _sheet(wb: Workbook, title: str, rows: list[dict[str, Any]], columns: list[tuple[str, str]]) -> None:
+    ws = wb.create_sheet(title)
+    for col, (_, header) in enumerate(columns, start=1):
+        cell = ws.cell(1, col, header)
+        cell.fill = HEADER_FILL
+        cell.font = HEADER_FONT
+        cell.alignment = Alignment(horizontal="center")
+    for r_i, row in enumerate(rows, start=2):
+        for c_i, (key, _) in enumerate(columns, start=1):
+            val = row.get(key)
+            if isinstance(val, (dict, list)):
+                val = json.dumps(val, default=str)
+            cell = ws.cell(r_i, c_i, val)
+            cell.border = THIN
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+    for i, _ in enumerate(columns, start=1):
+        ws.column_dimensions[get_column_letter(i)].width = 22
+    ws.auto_filter.ref = ws.dimensions
+    ws.freeze_panes = "A2"
+    ws.page_setup.fitToPage = True
+    ws.page_setup.orientation = "landscape"
+    ws.oddHeader.left.text = "AI Stock Research — not financial advice"
+
+
+def write_excel(app: dict[str, Any], path: Path) -> None:
+    wb = Workbook()
+    cover = wb.active
+    cover.title = "Overview"
+    cover["A1"] = "AI Stock Research Dashboard"
+    cover["A1"].font = Font(size=18, bold=True, color="0F2744")
+    cover["A2"] = f"Last refresh: {app.get('last_refresh_ct')}"
+    cover["A3"] = DISCLAIMER
+    cover["A3"].alignment = Alignment(wrap_text=True)
+    cover.merge_cells("A3:F6")
+    cover["A8"] = "Top 10"
+    cover["A8"].font = Font(bold=True, size=14)
+    headers = ["Rank", "Move", "Ticker", "Name", "Price", "1M", "6M", "1Y", "Score", "Confidence"]
+    for i, h in enumerate(headers, start=1):
+        cell = cover.cell(9, i, h)
+        cell.fill = HEADER_FILL
+        cell.font = HEADER_FONT
+    for i, row in enumerate(app.get("top10") or [], start=10):
+        cover.cell(i, 1, row.get("rank"))
+        cover.cell(i, 2, row.get("label"))
+        cover.cell(i, 3, row.get("ticker"))
+        cover.cell(i, 4, row.get("name"))
+        cover.cell(i, 5, row.get("price"))
+        cover.cell(i, 6, row.get("perf_1m"))
+        cover.cell(i, 7, row.get("perf_6m"))
+        cover.cell(i, 8, row.get("perf_1y"))
+        cover.cell(i, 9, row.get("score"))
+        cover.cell(i, 10, row.get("confidence"))
+    for col in range(1, 11):
+        cover.column_dimensions[get_column_letter(col)].width = 16
+    cover.column_dimensions["D"].width = 36
+
+    top50 = app.get("top50") or []
+    _sheet(
+        wb,
+        "Top 50",
+        top50,
+        [
+            ("rank", "Rank"),
+            ("label", "Move"),
+            ("ticker", "Ticker"),
+            ("name", "Name"),
+            ("exchange_name", "Exchange"),
+            ("price", "Price"),
+            ("perf_1m", "1M"),
+            ("perf_6m", "6M"),
+            ("perf_1y", "1Y"),
+            ("volume", "Volume"),
+            ("avg_volume", "Avg volume"),
+            ("score", "Score"),
+            ("confidence", "Confidence"),
+            ("direction", "Direction"),
+        ],
+    )
+    _sheet(
+        wb,
+        "Hot stocks",
+        app.get("hot") or [],
+        [
+            ("ticker", "Ticker"),
+            ("name", "Name"),
+            ("price", "Price"),
+            ("volume_ratio", "Vol vs avg"),
+            ("perf_1m", "1M"),
+            ("reasons", "Reasons"),
+            ("flag", "Flag"),
+        ],
+    )
+    _sheet(
+        wb,
+        "News",
+        app.get("news") or [],
+        [
+            ("ticker", "Ticker"),
+            ("headline", "Headline"),
+            ("summary", "Summary"),
+            ("source", "Source"),
+            ("url", "URL"),
+            ("published_at", "Published"),
+            ("catalyst_type", "Catalyst"),
+            ("sentiment", "Sentiment"),
+        ],
+    )
+    _sheet(
+        wb,
+        "Forecasts",
+        app.get("forecasts") or [],
+        [
+            ("ticker", "Ticker"),
+            ("forecast_score", "Score"),
+            ("confidence", "Confidence"),
+            ("direction", "Direction"),
+            ("reference_price", "Ref price"),
+            ("reference_price_timestamp", "Ref time"),
+            ("generated_at", "Generated"),
+        ],
+    )
+    evals = app.get("evaluations") or []
+    if not evals:
+        evals = [{"note": app.get("evaluation_summary", {}).get("message") or "No results yet."}]
+    _sheet(
+        wb,
+        "Evaluations",
+        evals,
+        [
+            ("ticker", "Ticker"),
+            ("forecast_date", "Forecast date"),
+            ("horizon_trading_days", "Horizon days"),
+            ("predicted_direction", "Predicted"),
+            ("actual_class", "Actual class"),
+            ("actual_return", "Actual return"),
+            ("price_went_up", "Price went up"),
+            ("directional_forecast_correct", "Direction correct"),
+            ("confidence", "Confidence"),
+            ("note", "Note"),
+        ],
+    )
+    _sheet(
+        wb,
+        "Accuracy",
+        [app.get("evaluation_summary") or {}],
+        [
+            ("count", "Evaluated"),
+            ("accuracy", "Directional accuracy"),
+            ("average_actual_return", "Avg actual return"),
+            ("price_up_rate", "Price-up rate"),
+            ("message", "Status"),
+            ("note", "Note"),
+        ],
+    )
+    hist_rows = []
+    for snap in app.get("ranking_history") or []:
+        for row in snap.get("rankings") or []:
+            hist_rows.append(
+                {
+                    "date": snap.get("as_of_date"),
+                    "rank": row.get("rank"),
+                    "ticker": row.get("ticker"),
+                    "score": row.get("score"),
+                    "label": row.get("label"),
+                }
+            )
+    _sheet(wb, "Ranking history", hist_rows, [("date", "Date"), ("rank", "Rank"), ("ticker", "Ticker"), ("score", "Score"), ("label", "Move")])
+    _sheet(
+        wb,
+        "Repeat appearances",
+        app.get("repeat_appearances") or [],
+        [
+            ("ticker", "Ticker"),
+            ("appearances", "Appearances"),
+            ("best_rank", "Best rank"),
+            ("worst_rank", "Worst rank"),
+            ("last_seen", "Last seen"),
+        ],
+    )
+    _sheet(
+        wb,
+        "Exclusions",
+        app.get("exclusions") or [],
+        [("ticker", "Ticker"), ("name", "Name"), ("reason", "Reason")],
+    )
+    _sheet(
+        wb,
+        "Sources",
+        app.get("sources") or [],
+        [("name", "Source"), ("status", "Status"), ("detail", "Detail"), ("fetched_at", "Fetched")],
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
+
+
+def write_csvs(app: dict[str, Any]) -> None:
+    latest = DATA_DIR / "latest"
+    write_csv(latest / "top50.csv", app.get("top50") or [])
+    write_csv(latest / "top10.csv", app.get("top10") or [])
+    write_csv(latest / "hot.csv", app.get("hot") or [])
+    write_csv(latest / "news.csv", app.get("news") or [])
+    write_csv(latest / "forecasts.csv", app.get("forecasts") or [])
+    write_csv(latest / "evaluations.csv", app.get("evaluations") or [])
+    write_csv(latest / "exclusions.csv", app.get("exclusions") or [])
+    write_csv(latest / "repeat_appearances.csv", app.get("repeat_appearances") or [])
+
+
+def write_dashboard_md(app: dict[str, Any]) -> None:
+    lines = [
+        "# AI Stock Research Dashboard",
+        "",
+        f"**Last refresh:** {app.get('last_refresh_ct') or 'unknown'}  ",
+        f"**Data as of:** {app.get('as_of_date') or 'unknown'}  ",
+        "",
+        f"> {DISCLAIMER}",
+        "",
+        "## Top 10 ranked stocks",
+        "",
+        "| Rank | Move | Ticker | Name | Price | 1M | 6M | 1Y | Score | Confidence | 1D outlook |",
+        "| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |",
+    ]
+    for row in app.get("top10") or []:
+        lines.append(
+            "| {rank} | {label} | {ticker} | {name} | {price} | {p1} | {p6} | {py} | {score} | {conf} | {outlook} |".format(
+                rank=row.get("rank"),
+                label=row.get("label") or "",
+                ticker=row.get("ticker"),
+                name=(row.get("name") or "").replace("|", "/"),
+                price=_num(row.get("price")),
+                p1=_pct(row.get("perf_1m")),
+                p6=_pct(row.get("perf_6m")),
+                py=_pct(row.get("perf_1y")),
+                score=_num(row.get("score"), 1),
+                conf=row.get("confidence") or "—",
+                outlook=row.get("direction") or "—",
+            )
+        )
+    if not app.get("top10"):
+        lines.append("|  |  |  | No ranking data yet |  |  |  |  |  |  |  |")
+
+    lines += ["", "## Near-term hot stocks", ""]
+    hot = app.get("hot") or []
+    if not hot:
+        lines.append("No near-term hot names flagged on this run.")
+    else:
+        lines += [
+            "| Ticker | Price | Volume vs avg | Why flagged |",
+            "| --- | ---: | ---: | --- |",
+        ]
+        for row in hot:
+            reasons = row.get("reasons")
+            if isinstance(reasons, list):
+                reasons = "; ".join(reasons)
+            lines.append(
+                f"| {row.get('ticker')} | {_num(row.get('price'))} | {_num(row.get('volume_ratio'))}x | {reasons} |"
+            )
+
+    lines += ["", "## Positive news summaries", ""]
+    news = [n for n in (app.get("news") or []) if n.get("sentiment") == "positive"][:15]
+    if not news:
+        news = [n for n in (app.get("news") or []) if n.get("source") == "SEC EDGAR"][:10]
+    if not news:
+        lines.append("No positive catalyst headlines stored for this refresh.")
+    else:
+        for item in news:
+            url = item.get("url") or ""
+            title = item.get("headline") or "Untitled"
+            link = f"[{title}]({url})" if url else title
+            lines.append(
+                f"- **{item.get('ticker') or '—'}** · {link} · {item.get('source')} · "
+                f"{item.get('catalyst_type') or 'n/a'} · {item.get('published_at') or 'date unknown'}"
+            )
+
+    summary = app.get("evaluation_summary") or {}
+    lines += ["", "## Forecast results", ""]
+    if not summary.get("ready"):
+        lines.append(summary.get("message") or "No results yet. First evaluations arrive after 1 trading day.")
+    else:
+        lines.append(f"- Directional accuracy: {_pct(summary.get('accuracy'))}")
+        lines.append(f"- Average actual return: {_pct(summary.get('average_actual_return'))}")
+        lines.append(f"- Share of forecasts where price went up: {_pct(summary.get('price_up_rate'))}")
+        lines.append("- Accuracy means the predicted direction matched HOT / FLAT / NOT HOT. A rising price after a flat or down forecast is a miss.")
+        byc = summary.get("by_confidence") or {}
+        for level, stats in byc.items():
+            lines.append(
+                f"- {level.title()} confidence: n={stats.get('count')}, accuracy={_pct(stats.get('accuracy'))}, "
+                f"avg return={_pct(stats.get('average_actual_return'))}"
+            )
+
+    lines += ["", "## Ranking history and repeat appearances", ""]
+    repeats = app.get("repeat_appearances") or []
+    if not repeats:
+        lines.append("Repeat-appearance stats appear after more than one ranking snapshot.")
+    else:
+        lines += ["| Ticker | Appearances | Best rank | Worst rank |", "| --- | ---: | ---: | ---: |"]
+        for row in repeats[:20]:
+            lines.append(
+                f"| {row.get('ticker')} | {row.get('appearances')} | {row.get('best_rank')} | {row.get('worst_rank')} |"
+            )
+
+    lines += [
+        "",
+        "## Where to look",
+        "",
+        "- Phone-friendly page: GitHub Pages dashboard (see README)",
+        "- Excel: `data/latest/dashboard.xlsx`",
+        "- Spreadsheets: `data/latest/*.csv`",
+        "- Full JSON history: `data/`",
+        "",
+        f"_Generated automatically. Times shown in US Central. {DISCLAIMER}_",
+        "",
+    ]
+    (ROOT / "DASHBOARD.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def write_dashboard_json(app: dict[str, Any]) -> None:
+    DASHBOARD_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    write_json(DASHBOARD_DATA_DIR / "app.json", app)
+    write_json(DATA_DIR / "latest" / "app.json", app)
+
+
+def write_all_reports(app: dict[str, Any]) -> None:
+    write_dashboard_json(app)
+    write_csvs(app)
+    write_excel(app, DATA_DIR / "latest" / "dashboard.xlsx")
+    write_excel(app, ROOT / "dashboard.xlsx")
+    write_dashboard_md(app)

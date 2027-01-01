@@ -1,0 +1,153 @@
+name: Stock research pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to refresh
+        type: choice
+        options:
+          - all
+          - hot
+          - rankings
+        default: all
+  schedule:
+    # Hot monitor: union of EDT and EST slots. The job exits unless it is a
+    # NYSE session and close to 9:30 / 11:30 / 13:30 / 15:30 America/New_York.
+    - cron: "30 13,14,15,16,17,18,19,20 * * 1-5"
+    # Daily full analysis after the close: 5:00 p.m. ET (21:00 UTC in EDT, 22:00 UTC in EST).
+    - cron: "0 21,22 * * 1-5"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: stock-research-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.mode.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Decide mode
+        id: mode
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          python - <<'PY'
+          import os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          event = os.environ.get("EVENT_NAME")
+          schedule = os.environ.get("SCHEDULE") or ""
+          et = datetime.now(ZoneInfo("America/New_York"))
+          mode = "all"
+          skip = "false"
+          force = "false"
+
+          if event == "workflow_dispatch":
+              mode = os.environ.get("INPUT_MODE") or "all"
+              force = "true"
+          elif schedule.startswith("0 21") or schedule.startswith("0 22"):
+              # Daily job: only the UTC hour that is 5 p.m. Eastern.
+              if et.hour == 17:
+                  mode = "all"
+              else:
+                  skip = "true"
+          else:
+              # Hot monitor
+              mode = "hot"
+              minutes = et.hour * 60 + et.minute
+              slots = [9*60+30, 11*60+30, 13*60+30, 15*60+30]
+              near = any(abs(minutes - s) <= 25 for s in slots)
+              if et.weekday() >= 5 or not near:
+                  skip = "true"
+          print(f"mode={mode}")
+          print(f"skip={skip}")
+          print(f"force={force}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"mode={mode}\nskip={skip}\nforce={force}\n")
+          PY
+
+      - name: Restore HTTP cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: http-cache-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            http-cache-${{ runner.os }}-
+
+      - name: Run pipeline
+        if: steps.mode.outputs.skip != 'true'
+        env:
+          PYTHONPATH: src
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
+        run: |
+          MODE="${{ steps.mode.outputs.mode }}"
+          FORCE="${{ steps.mode.outputs.force }}"
+          if [ "$MODE" = "hot" ] && [ "$FORCE" = "true" ]; then
+            python -m stockresearch hot --force
+          else
+            python -m stockresearch "$MODE"
+          fi
+
+      - name: Unit tests
+        if: steps.mode.outputs.skip != 'true'
+        env:
+          PYTHONPATH: src
+        run: pytest -q
+
+      - name: Commit data
+        if: steps.mode.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data dashboard/data DASHBOARD.md dashboard.xlsx README.md || true
+          if git diff --cached --quiet; then
+            echo "No data changes to commit"
+          else
+            git commit -m "Update research data from ${{ steps.mode.outputs.mode }} run"
+            git push
+          fi
+
+      - name: Upload Pages artifact
+        if: steps.mode.outputs.skip != 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard
+
+  deploy:
+    if: needs.run.result == 'success' && needs.run.outputs.skip != 'true'
+    needs: run
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
