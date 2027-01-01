@@ -1,5 +1,7 @@
 # AI Stock Research Dashboard
 
+[Open Robinhood](https://robinhood.com)
+
 **Last refresh:** Jan 1, 2027 2:51 PM CT  
 **Data as of:** 2026-12-31  
 
