@@ -28,7 +28,7 @@
         <h2>Top 10 ranked stocks</h2>
         <p>Tickers open the Robinhood quote page in a new tab. Movement compares with the previous ranking snapshot.</p>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap desktop-only">
         <table id="top10">
           <thead>
             <tr>
@@ -36,17 +36,28 @@
               <th>Move</th>
               <th>Ticker</th>
               <th>Price</th>
-              <th>1M</th>
-              <th>6M</th>
-              <th>1Y</th>
-              <th>Score</th>
-              <th>Confidence</th>
-              <th>Outlook</th>
+              <th>Trend</th>
+              <th>RSI</th>
+              <th>Volume</th>
+              <th>Signals</th>
+              <th>Chart</th>
+              <th></th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
+      <div class="mobile-cards" id="top10-cards"></div>
+    </section>
+
+    <section id="detail-section" hidden>
+      <div class="section-head">
+        <h2 id="detail-title">Stock detail</h2>
+        <p id="detail-summary"></p>
+      </div>
+      <div id="detail-chart" class="chart-box"></div>
+      <div id="detail-metrics" class="metric-grid"></div>
+      <div id="detail-checklist"></div>
     </section>
 
     <section>
@@ -60,12 +71,12 @@
                 <th>Move</th>
                 <th>Ticker</th>
                 <th>Price</th>
-                <th>1M</th>
-                <th>6M</th>
-                <th>1Y</th>
-                <th>Score</th>
-                <th>Confidence</th>
-                <th>Outlook</th>
+                <th>Trend</th>
+                <th>RSI</th>
+                <th>Volume</th>
+                <th>Signals</th>
+                <th>Chart</th>
+                <th></th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -183,6 +194,23 @@
         <h2>Sources this run</h2>
       </div>
       <ul class="sources" id="sources"></ul>
+    </section>
+    <section id="learn">
+      <div class="section-head">
+        <h2>Learn</h2>
+        <p>Short explanations for the metrics on this page. Research only — not a promise that any stock will rise.</p>
+      </div>
+      <div class="learn-grid">
+        <article><h3>Moving averages</h3><p>A moving average is the average closing price over the last 20, 50, or 200 trading days. Price above a rising average is an uptrend. A golden cross is the 50-day average moving above the 200-day average. A death cross is the opposite.</p></article>
+        <article><h3>RSI</h3><p>RSI(14) measures how hard a stock has been rising or falling. Below 30 is often called oversold, 30–70 is normal, and above 70 is overbought. Overbought does not mean it must fall.</p></article>
+        <article><h3>MACD</h3><p>MACD compares a fast and slow average of price. A bullish cross is when MACD moves above its signal line. A bearish cross is the reverse.</p></article>
+        <article><h3>Relative volume</h3><p>Relative volume compares today’s volume with the prior 30-day average. About 1x is normal. 1.5x or more means unusually heavy trading.</p></article>
+        <article><h3>Breakout</h3><p>A breakout is a close above a recent high, such as the 20-day high. It is more meaningful when volume is above average.</p></article>
+        <article><h3>Cash runway and dilution</h3><p>Cash runway estimates how many months cash could last if the company keeps burning cash at the latest reported pace. Dilution is growth in shares outstanding. Both can hurt existing holders even if the chart looks strong.</p></article>
+        <article><h3>Patterns people watch</h3><p>Common “might rise” patterns include a breakout on volume, a pullback to a rising 50-day average, a golden cross, an oversold bounce, and a real catalyst with heavy volume. None of these is reliable by itself.</p></article>
+        <article><h3>Warning signs</h3><p>Watch for dilution, overbought RSI with falling volume, going-concern language, delisting notices, and pump patterns common in stocks under $5: a sudden spike on promotional volume that fades quickly.</p></article>
+        <article><h3>Risk habits</h3><p>If you ever trade, decide the maximum loss first, keep any one position small, and use a stop-loss plan. This site does not place trades and is not financial advice.</p></article>
+      </div>
     </section>
   </main>
 

@@ -34,6 +34,11 @@ DEBT_TAGS = [
     "Borrowings",
     "ShortTermBorrowings",
 ]
+OCF_TAGS = [
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "CashFlowsFromUsedInOperatingActivities",
+]
 SHARE_TAGS = [
     "CommonStockSharesOutstanding",
     "WeightedAverageNumberOfSharesOutstandingBasic",
@@ -116,6 +121,9 @@ def extract_fundamentals(companyfacts: dict[str, Any] | None) -> dict[str, Any]:
         "shares_prior": None,
         "dilution": None,
         "dilution_reason": "SEC company facts unavailable",
+        "operating_cash_flow": None,
+        "operating_cash_flow_months": None,
+        "operating_cash_flow_reason": "SEC company facts unavailable",
         "source": "SEC XBRL company facts",
     }
     if not companyfacts:
@@ -126,6 +134,31 @@ def extract_fundamentals(companyfacts: dict[str, Any] | None) -> dict[str, Any]:
     cash_tag, cash_rows = _pick_series(companyfacts, CASH_TAGS)
     debt_tag, debt_rows = _pick_series(companyfacts, DEBT_TAGS)
     share_tag, share_rows = _pick_series(companyfacts, SHARE_TAGS)
+    ocf_tag, ocf_rows = _pick_series(companyfacts, OCF_TAGS)
+    ocf_latest = _latest(ocf_rows)
+    ocf_months = None
+    ocf_reason = None
+    if ocf_latest and ocf_latest.get("start") and ocf_latest.get("end"):
+        try:
+            from datetime import date as _date
+            start = _date.fromisoformat(str(ocf_latest["start"])[:10])
+            end = _date.fromisoformat(str(ocf_latest["end"])[:10])
+            days = (end - start).days
+            if days > 0:
+                ocf_months = round(days / 30.4375, 2)
+        except ValueError:
+            ocf_reason = "operating cash flow dates unreadable"
+    elif ocf_latest:
+        fp = str(ocf_latest.get("fp") or "")
+        form = str(ocf_latest.get("form") or "")
+        if fp == "FY" or form in {"10-K", "20-F", "40-F"}:
+            ocf_months = 12
+        elif fp in {"Q1", "Q2", "Q3"}:
+            ocf_months = 3
+        else:
+            ocf_reason = "operating cash flow period unknown"
+    else:
+        ocf_reason = "operating cash flow tag not found"
 
     rev_annual = _annual_points(rev_rows)
     inc_annual = _annual_points(inc_rows)
@@ -195,6 +228,11 @@ def extract_fundamentals(companyfacts: dict[str, Any] | None) -> dict[str, Any]:
         "shares_prior": shares_prior,
         "dilution": dilution,
         "dilution_reason": dilution_reason,
+        "operating_cash_flow_tag": ocf_tag,
+        "operating_cash_flow": ocf_latest.get("val") if ocf_latest else None,
+        "operating_cash_flow_end": ocf_latest.get("end") if ocf_latest else None,
+        "operating_cash_flow_months": ocf_months,
+        "operating_cash_flow_reason": ocf_reason if ocf_latest is None or ocf_months is None else None,
         "source": "SEC XBRL company facts",
         "entity_name": companyfacts.get("entityName"),
     }
