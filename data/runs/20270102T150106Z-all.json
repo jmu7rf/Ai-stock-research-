@@ -1,0 +1,236 @@
+{
+  "mode": "all",
+  "started_at": "2027-01-02T15:00:05.887349Z",
+  "started_at_ct": "Jan 2, 2027 9:00 AM CT",
+  "errors": [],
+  "log": [
+    {
+      "at": "2027-01-02T15:00:05.887510Z",
+      "message": "Starting mode=all"
+    },
+    {
+      "at": "2027-01-02T15:00:08.212845Z",
+      "message": "Universe after filters: 1021 candidates, 291 exclusions recorded"
+    },
+    {
+      "at": "2027-01-02T15:00:10.025843Z",
+      "message": "Deep research on 180 candidates"
+    },
+    {
+      "at": "2027-01-02T15:00:14.236580Z",
+      "message": "Enriched 20/180"
+    },
+    {
+      "at": "2027-01-02T15:00:18.351295Z",
+      "message": "Enriched 40/180"
+    },
+    {
+      "at": "2027-01-02T15:00:23.072578Z",
+      "message": "Enriched 60/180"
+    },
+    {
+      "at": "2027-01-02T15:00:28.188767Z",
+      "message": "Enriched 80/180"
+    },
+    {
+      "at": "2027-01-02T15:00:33.183511Z",
+      "message": "Enriched 100/180"
+    },
+    {
+      "at": "2027-01-02T15:00:37.889469Z",
+      "message": "Enriched 120/180"
+    },
+    {
+      "at": "2027-01-02T15:00:42.894582Z",
+      "message": "Enriched 140/180"
+    },
+    {
+      "at": "2027-01-02T15:00:48.386600Z",
+      "message": "Enriched 160/180"
+    },
+    {
+      "at": "2027-01-02T15:00:53.107542Z",
+      "message": "Enriched 180/180"
+    },
+    {
+      "at": "2027-01-02T15:00:53.419040Z",
+      "message": "Fetching 1-year split-adjusted history for 80 candidates"
+    },
+    {
+      "at": "2027-01-02T15:01:05.852021Z",
+      "message": "Forecast store: {'wrote': False, 'reason': 'forecasts for this date already exist and were left unchanged', 'path': '/workspace/data/forecasts/2026-12-31.json', 'count': 50}"
+    },
+    {
+      "at": "2027-01-02T15:01:05.866988Z",
+      "message": "No forecast horizons newly due"
+    },
+    {
+      "at": "2027-01-02T15:01:05.867526Z",
+      "message": "No trade-plan horizons newly due"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Market weather",
+      "status": "ok",
+      "detail": "Headwind: Most small stocks fall when the market is falling. Be extra selective and use smaller positions.",
+      "fetched_at": null
+    },
+    {
+      "name": "Nasdaq Trader listings",
+      "status": "ok",
+      "detail": "13295 symbols",
+      "fetched_at": "2027-01-02T15:00:06.322921Z"
+    },
+    {
+      "name": "Yahoo Finance screener",
+      "status": "ok",
+      "detail": "2106 quotes under $5 with avg volume > 100k (includes OTC before filter). Delayed.",
+      "fetched_at": "2027-01-02T15:00:08.192130Z"
+    },
+    {
+      "name": "SEC EDGAR ticker map",
+      "status": "ok",
+      "detail": "9390 tickers",
+      "fetched_at": "2027-01-02T15:00:08.220876Z"
+    },
+    {
+      "name": "News RSS",
+      "status": "ok",
+      "detail": "feeds: PR Newswire, MarketWatch, WSJ Markets, NYTimes Business, BBC Business, FDA Press, Benzinga, Motley Fool, Google News Reuters filter, Google News AP filter",
+      "fetched_at": "2027-01-02T15:00:10.025830Z"
+    }
+  ],
+  "market_weather": {
+    "verdict": "Headwind",
+    "sentence": "Most small stocks fall when the market is falling. Be extra selective and use smaller positions.",
+    "bullish_factors": 1,
+    "bearish_factors": 5,
+    "known_factors": 6,
+    "factors": [
+      {
+        "name": "SPY above 50-day",
+        "value": false,
+        "bullish_when_true": true
+      },
+      {
+        "name": "SPY above 200-day",
+        "value": false,
+        "bullish_when_true": true
+      },
+      {
+        "name": "QQQ above 50-day",
+        "value": false,
+        "bullish_when_true": true
+      },
+      {
+        "name": "QQQ above 200-day",
+        "value": false,
+        "bullish_when_true": true
+      },
+      {
+        "name": "IWM above 50-day",
+        "value": false,
+        "bullish_when_true": true
+      },
+      {
+        "name": "VIX below 25",
+        "value": true,
+        "bullish_when_true": true
+      }
+    ],
+    "vix": 17.690000534057617,
+    "vix_reason": null,
+    "spy": {
+      "ticker": "SPY",
+      "price": 723.4099731445312,
+      "asof_date": "2026-12-31",
+      "ma20": {
+        "value": 720.6098846435547,
+        "above": true,
+        "reason": null
+      },
+      "ma50": {
+        "value": 733.7931298828125,
+        "above": false,
+        "reason": null
+      },
+      "ma200": {
+        "value": 734.2945855712891,
+        "above": false,
+        "reason": null
+      },
+      "trend": "mixed",
+      "bars_used": 251,
+      "reason": null
+    },
+    "qqq": {
+      "ticker": "QQQ",
+      "price": 662.52001953125,
+      "asof_date": "2026-12-31",
+      "ma20": {
+        "value": 658.3564575195312,
+        "above": true,
+        "reason": null
+      },
+      "ma50": {
+        "value": 668.0992199707031,
+        "above": false,
+        "reason": null
+      },
+      "ma200": {
+        "value": 688.1445901489258,
+        "above": false,
+        "reason": null
+      },
+      "trend": "mixed",
+      "bars_used": 251,
+      "reason": null
+    },
+    "iwm": {
+      "ticker": "IWM",
+      "price": 259.94000244140625,
+      "asof_date": "2026-12-31",
+      "ma20": {
+        "value": 265.8752044677734,
+        "above": false,
+        "reason": null
+      },
+      "ma50": {
+        "value": 270.7837533569336,
+        "above": false,
+        "reason": null
+      },
+      "ma200": {
+        "value": 278.97263671875,
+        "above": false,
+        "reason": null
+      },
+      "trend": "down",
+      "bars_used": 251,
+      "reason": null
+    },
+    "vix_asof": "2027-01-01",
+    "errors": [],
+    "source": "Yahoo Finance chart",
+    "delayed": true
+  },
+  "trade_plan_validation": {
+    "ready": false,
+    "message": "Not enough data yet. Trade-plan results appear after forecasts that stored an entry, stop, and target have 2 weeks of later prices.",
+    "by_verdict": {}
+  },
+  "finished_at": "2027-01-02T15:01:06.587669Z",
+  "top10": [
+    "WTF",
+    "NNBR",
+    "TTEC",
+    "SFIX",
+    "TMCI",
+    "MNKD",
+    "BGS",
+    "ACDC",
+    "XRX",
+    "MDXG"
+  ]
+}

@@ -88,6 +88,12 @@ def build_forecast(row: dict[str, Any], as_of: str | None = None) -> dict[str, A
         "reference_price_source": row.get("price_source") or "Yahoo Finance",
         "reference_price_delayed": True,
         "reference_adj_close": row.get("adj_close") or price,
+        "verdict": row.get("verdict"),
+        "plan_entry": (row.get("trade_plan") or {}).get("entry"),
+        "plan_stop": (row.get("trade_plan") or {}).get("stop"),
+        "plan_target": (row.get("trade_plan") or {}).get("target"),
+        "plan_risk_reward": (row.get("trade_plan") or {}).get("risk_reward"),
+        "market_weather": ((row.get("market_weather") or {}).get("verdict") if isinstance(row.get("market_weather"), dict) else row.get("market_weather")),
         "disclaimer": (
             "Forecasts are rule-based research scores, not guarantees. "
             "A stock is never certain to rise."

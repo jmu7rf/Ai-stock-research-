@@ -50,6 +50,19 @@ RATING_PENALTIES = {
 }
 # If a cash deal is pending and price is already near the deal price, cap the rating.
 CASH_ACQUISITION_RATING_CAP = 3.5
+# Small, configurable rating nudge from market weather. Applied after the 1-10 blend.
+MARKET_WEATHER_ADJUSTMENT = {
+    "Tailwind": 0.2,
+    "Mixed": 0.0,
+    "Headwind": -0.3,
+}
+VIX_CALM = 20.0
+VIX_ELEVATED = 25.0
+VIX_STRESS = 30.0
+THIN_DOLLAR_VOLUME = 250_000
+EARNINGS_WARN_DAYS = 14
+TRADE_PLAN_ATR_MULT = 2.0
+TRADE_PLAN_HORIZON_DAYS = 10  # about 2 weeks of trading days
 # First ranking date that used the combined rating. Movement versus the prior score-based rank can be large.
 RATING_METHOD_START = "2026-12-31"
 RATING_EVAL_MIN_SAMPLES = 20

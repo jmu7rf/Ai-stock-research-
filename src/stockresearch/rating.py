@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .config import CASH_ACQUISITION_RATING_CAP, RATING_PENALTIES, RATING_WEIGHTS
+from .config import CASH_ACQUISITION_RATING_CAP, MARKET_WEATHER_ADJUSTMENT, RATING_PENALTIES, RATING_WEIGHTS
 
 CASH_DEAL_RE = re.compile(
     r"(?:to be acquired|acquired by|merger agreement|definitive agreement)"
@@ -219,6 +219,11 @@ def compute_rating(row: dict[str, Any]) -> dict[str, Any]:
     # Low coverage pulls the published rating toward the middle and lowers confidence.
     if coverage < 0.7:
         rating = rating * coverage + 5.5 * (1 - coverage)
+    weather = row.get("market_weather") or {}
+    weather_verdict = weather.get("verdict") if isinstance(weather, dict) else None
+    weather_adj = MARKET_WEATHER_ADJUSTMENT.get(weather_verdict, 0.0) if weather_verdict else 0.0
+    if weather_verdict:
+        rating = max(1.0, min(10.0, rating + weather_adj))
     rating = round(rating, 1)
 
     positives = sorted(
@@ -249,8 +254,20 @@ def compute_rating(row: dict[str, Any]) -> dict[str, Any]:
         "confidence": confidence,
         "components": components,
         "penalties": penalties,
-        "why_positive": [c["why"] for c in positives],
-        "why_negative": [n["why"] for n in negatives[:3]],
+        "why_positive": [c["why"] for c in positives]
+        + (
+            [f"Market weather is {weather_verdict}, a small {weather_adj:+.1f} rating adjustment."]
+            if weather_verdict and weather_adj > 0
+            else []
+        ),
+        "why_negative": (
+            ([f"Market weather is {weather_verdict}, a small {weather_adj:+.1f} rating adjustment."] if weather_verdict and weather_adj < 0 else [])
+            + [n["why"] for n in negatives]
+        )[:3]
+        if not (weather_verdict and weather_adj == 0)
+        else ([f"Market weather is {weather_verdict}, so the rating adjustment is 0."] + [n["why"] for n in negatives])[:3],
+        "market_weather": weather_verdict,
+        "market_weather_adjustment": weather_adj if weather_verdict else None,
         "cash_acquisition": deal,
         "note": "10 means the most positive signals are lining up. It is not a guarantee the stock will rise.",
     }

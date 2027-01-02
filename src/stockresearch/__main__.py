@@ -1,8 +1,10 @@
-"""CLI: python -m stockresearch [all|daily|hot|rankings|evaluate]"""
+"""CLI: python -m stockresearch [all|daily|hot|rankings|evaluate|rate]"""
 
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import sys
 from pathlib import Path
 
@@ -22,14 +24,27 @@ def main(argv: list[str] | None = None) -> int:
         "mode",
         nargs="?",
         default="all",
-        choices=["all", "daily", "hot", "rankings", "evaluate"],
+        choices=["all", "daily", "hot", "rankings", "evaluate", "rate"],
     )
     parser.add_argument(
         "--force",
         action="store_true",
         help="Run hot monitor even outside market hours (manual refresh).",
     )
+    parser.add_argument("--tickers", default="", help="Comma-separated tickers for the private rate command.")
+    parser.add_argument("--json", action="store_true", help="Print rate results as JSON.")
     args = parser.parse_args(argv)
+    if args.mode == "rate":
+        os.environ["STOCKRESEARCH_READONLY"] = "1"
+        from stockresearch.rate import rate_tickers
+
+        tickers = [part.strip() for part in (args.tickers or "").split(",") if part.strip()]
+        if not tickers:
+            print("rate requires --tickers, for example --tickers BYDDY,AAPL", file=sys.stderr)
+            return 2
+        payload = rate_tickers(tickers)
+        print(json.dumps(payload, indent=2, default=str))
+        return 0
     problems = verify_forecast_immutability()
     if problems:
         print("Immutability check failed:", *problems, sep="\n")

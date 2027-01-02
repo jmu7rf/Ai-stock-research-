@@ -2,25 +2,44 @@
 
 [Open Robinhood](https://robinhood.com)
 
-**Last refresh:** Jan 2, 2027 8:49 AM CT  
+**Last refresh:** Jan 2, 2027 9:01 AM CT  
 **Data as of:** 2026-12-31  
 
 > Research and monitoring only. This is not financial advice, not a recommendation to buy or sell any security, and not a prediction that any stock will rise. Data may be delayed or incomplete. Missing values are left blank rather than guessed. Past performance and model scores do not guarantee future results.
+
+## Today's Plan
+
+**Market weather: Headwind.** Most small stocks fall when the market is falling. Be extra selective and use smaller positions.
+
+Trade plans are a research guide, not advice.
+
+| Ticker | Rating | Verdict | Entry | Stop | Target | R/R |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| [WTF](https://robinhood.com/stocks/WTF/) | 7.2 | Watch | 3.10 | 2.48 | 4.34 | 2.00 |
+| [NNBR](https://robinhood.com/stocks/NNBR/) | 5.7 | Watch | 3.68 | 3.21 | 4.62 | 2.00 |
+| [TTEC](https://robinhood.com/stocks/TTEC/) | 5.6 | Watch | 3.92 | 3.69 | 4.44 | 2.26 |
+| [SFIX](https://robinhood.com/stocks/SFIX/) | 5.5 | Watch | 3.13 | 2.50 | 4.38 | 1.98 |
+| [TMCI](https://robinhood.com/stocks/TMCI/) | 5.5 | Watch | 4.94 | 3.95 | 6.92 | 2.00 |
+| [MNKD](https://robinhood.com/stocks/MNKD/) | 5.5 | Watch | 4.27 | 4.14 | 4.53 | 2.00 |
+| [BGS](https://robinhood.com/stocks/BGS/) | 5.2 | Watch | 4.16 | 3.71 | 5.04 | 1.96 |
+| [ACDC](https://robinhood.com/stocks/ACDC/) | 5.2 | Watch | 3.40 | 3.04 | 4.13 | 2.03 |
+| [XRX](https://robinhood.com/stocks/XRX/) | 5.1 | Watch | 0.94 | 0.75 | 2.00 | 5.63 |
+| [MDXG](https://robinhood.com/stocks/MDXG/) | 5.1 | Watch | 3.06 | 2.84 | 3.69 | 2.86 |
 
 ## Top 10 ranked stocks
 
 | Rank | Move | Ticker | Name | Rating | Price | 1M | 6M | 1Y | Score | Confidence | 1D outlook |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| 1 | ● 0 | [WTF](https://robinhood.com/stocks/WTF/) | Waton Financial Limited | 7.5 | 3.10 | 133.1% | 13.1% | -4.3% | 72.7 | high | up |
-| 2 | ● 0 | [NNBR](https://robinhood.com/stocks/NNBR/) | NN, Inc. | 6.0 | 3.81 | 14.4% | 9.2% | 184.3% | 54.6 | high | flat |
-| 3 | ● 0 | [TTEC](https://robinhood.com/stocks/TTEC/) | TTEC Holdings, Inc. | 5.9 | 4.05 | 8.3% | 88.4% | 13.4% | 49.3 | high | flat |
-| 4 | ● 0 | [SFIX](https://robinhood.com/stocks/SFIX/) | Stitch Fix, Inc. | 5.8 | 3.43 | 30.9% | -10.7% | -33.0% | 58.3 | high | flat |
-| 5 | ● 0 | [TMCI](https://robinhood.com/stocks/TMCI/) | Treace Medical Concepts, Inc. | 5.8 | 4.94 | 12.0% | 17.3% | 97.6% | 56.9 | high | flat |
-| 6 | ● 0 | [MNKD](https://robinhood.com/stocks/MNKD/) | MannKind Corporation | 5.8 | 4.27 | 3.4% | -5.5% | -23.7% | 48.7 | high | flat |
-| 7 | ● 0 | [BGS](https://robinhood.com/stocks/BGS/) | B&G Foods, Inc. | 5.5 | 4.37 | 13.0% | 12.9% | 16.6% | 46.9 | high | flat |
-| 8 | ● 0 | [ACDC](https://robinhood.com/stocks/ACDC/) | ProFrac Holding Corp. | 5.5 | 3.79 | 8.3% | -26.4% | -6.2% | 40.1 | high | flat |
-| 9 | ● 0 | [XRX](https://robinhood.com/stocks/XRX/) | Xerox Holdings Corporation | 5.4 | 1.20 | 60.0% | -56.8% | -49.5% | 58.0 | high | flat |
-| 10 | ● 0 | [MDXG](https://robinhood.com/stocks/MDXG/) | MiMedx Group, Inc. | 5.4 | 3.42 | 9.3% | -13.4% | -47.2% | 55.8 | high | flat |
+| 1 | ● 0 | [WTF](https://robinhood.com/stocks/WTF/) | Waton Financial Limited | 7.2 | 3.10 | 133.1% | 13.1% | -4.3% | 72.7 | high | up |
+| 2 | ● 0 | [NNBR](https://robinhood.com/stocks/NNBR/) | NN, Inc. | 5.7 | 3.81 | 14.4% | 9.2% | 184.3% | 54.6 | high | flat |
+| 3 | ● 0 | [TTEC](https://robinhood.com/stocks/TTEC/) | TTEC Holdings, Inc. | 5.6 | 4.05 | 8.3% | 88.4% | 13.4% | 49.3 | high | flat |
+| 4 | ● 0 | [SFIX](https://robinhood.com/stocks/SFIX/) | Stitch Fix, Inc. | 5.5 | 3.43 | 30.9% | -10.7% | -33.0% | 58.3 | high | flat |
+| 5 | ● 0 | [TMCI](https://robinhood.com/stocks/TMCI/) | Treace Medical Concepts, Inc. | 5.5 | 4.94 | 12.0% | 17.3% | 97.6% | 56.9 | high | flat |
+| 6 | ● 0 | [MNKD](https://robinhood.com/stocks/MNKD/) | MannKind Corporation | 5.5 | 4.27 | 3.4% | -5.5% | -23.7% | 48.7 | high | flat |
+| 7 | ● 0 | [BGS](https://robinhood.com/stocks/BGS/) | B&G Foods, Inc. | 5.2 | 4.37 | 13.0% | 12.9% | 16.6% | 46.9 | high | flat |
+| 8 | ● 0 | [ACDC](https://robinhood.com/stocks/ACDC/) | ProFrac Holding Corp. | 5.2 | 3.79 | 8.3% | -26.4% | -6.2% | 40.1 | high | flat |
+| 9 | ● 0 | [XRX](https://robinhood.com/stocks/XRX/) | Xerox Holdings Corporation | 5.1 | 1.20 | 60.0% | -56.8% | -49.5% | 58.0 | high | flat |
+| 10 | ● 0 | [MDXG](https://robinhood.com/stocks/MDXG/) | MiMedx Group, Inc. | 5.1 | 3.42 | 9.3% | -13.4% | -47.2% | 55.8 | high | flat |
 
 ## Combined rating
 

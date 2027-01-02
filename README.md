@@ -47,7 +47,7 @@ Each scheduled run is meant to finish in a few minutes. A full daily screen take
 - Builds a universe of NASDAQ / NYSE / AMEX common stocks.
 - Keeps names with **price under $5** and **average daily volume over 100,000 shares**.
 - Drops obviously unsuitable names when the evidence is reliable (not common stock, deficient listing, going-concern language, delisting notice, extreme dilution, very low dollar volume). The reason is saved.
-- Ranks a **top 50** with a combined **1-10 rating**. The dashboard shows the **top 10** by default. The older 0-100 research score is still stored and shown in Details.
+- Ranks a **top 50** with a combined **1-10 rating**. The dashboard opens with **Today's Plan**: market weather, a plain verdict, and a research trade plan for the top 10. The older 0-100 research score is still stored and shown in Details.
 - Rankings switched from the 0-100 score to the 1-10 rating on the first run after 2027-01-02. Movement arrows on that first ranking can be large because the method changed. A 10 means more positive signals lined up. It is not a guarantee.
 - Collects positive catalysts from SEC filings, press-release wires, and established news feeds.
 - Records split-adjusted 1-month, 6-month, and 1-year performance.
@@ -59,7 +59,7 @@ Each scheduled run is meant to finish in a few minutes. A full daily screen take
 
 | Path | What it is |
 | --- | --- |
-| `data/latest/` | Current top 50, hot list, CSVs, Excel |
+| `data/latest/` | Current top 50, `top50_signals.json`, hot list, CSVs, Excel |
 | `data/forecasts/` | One immutable file per forecast date |
 | `data/evaluations/` | Later checks of those forecasts |
 | `data/rankings/` | Daily ranking snapshots |
@@ -113,11 +113,32 @@ Add these under **Settings → Secrets and variables → Actions** if you have t
 
 The requested sample User-Agent `AI-Stock-Research jmu7rf@users.noreply.github.com` is currently **rejected by SEC EDGAR (HTTP 403)** because of the `users.noreply.github.com` address. The default is `AI-Stock-Research contact@example.com`, which EDGAR accepts.
 
+## Private rating command (alerts)
+
+This command rates **any** tickers, including names outside the under-$5 screen. It prints JSON and **does not write or commit files**. The public repo is not updated with those holdings.
+
+```bash
+pip install -r requirements.txt
+python -m stockresearch rate --tickers BYDDY,AAPL --json
+```
+
+Run it from the repository root on Linux with Python 3. Each result includes the rating, verdict, reasons, trend versus the 20- and 50-day averages, RSI, relative volume, stop and target, red flags, latest headlines, and market weather.
+
+## Machine-readable top 50
+
+An external checker can watch rating crossings here:
+
+- Repo file: `data/latest/top50_signals.json`
+- Same file for the website: `dashboard/data/top50_signals.json`
+- Raw GitHub URL: `https://raw.githubusercontent.com/jmu7rf/Ai-stock-research-/cursor/combined-rating-1362/data/latest/top50_signals.json`
+
+Each stock row has `ticker`, `rating`, `previous_rating`, and `verdict`. The fuller ranking remains in `data/latest/top50.json`.
+
 ## For the computer (optional)
 
 ```bash
 pip install -r requirements.txt
-PYTHONPATH=src python -m stockresearch all
+python -m stockresearch all
 PYTHONPATH=src pytest -q
 python -m http.server 8000 --directory dashboard
 ```

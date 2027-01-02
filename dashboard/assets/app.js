@@ -339,9 +339,108 @@ function renderRatingCheck(app) {
     return `<div class="bucket"><div class="bucket-bar" style="height:${pctH}px"></div><div>${n}</div><div class="muted">${(vals[i] * 100).toFixed(1)}%</div></div>`;
   }).join("")}</div>`;
 }
+function positionSize(account, riskPct, entry, stop) {
+  if (![account, riskPct, entry, stop].every((v) => typeof v === "number")) return null;
+  if (account <= 0 || riskPct <= 0 || entry <= stop) return null;
+  const riskDollars = account * (riskPct / 100);
+  const shares = Math.floor(riskDollars / (entry - stop));
+  return { shares, dollars: shares * entry, riskDollars };
+}
+function jargon(label, help) {
+  return `<button type="button" class="jargon" aria-expanded="false">${esc(label)}</button><p class="jargon-help" hidden>${esc(help)}</p>`;
+}
+function verdictClass(verdict) {
+  if (verdict === "Strong setup") return "verdict-strong";
+  if (verdict === "Avoid") return "verdict-avoid";
+  return "verdict-watch";
+}
+function renderTodaysPlan(app) {
+  const weather = app.market_weather || {};
+  const verdict = weather.verdict || "n/a";
+  $("market-weather").innerHTML = `<p class="muted">Market weather</p>
+    <div class="weather-verdict weather-${esc(verdict)}">${esc(verdict)}</div>
+    <p>${esc(weather.sentence || "Market weather was not available.")}</p>
+    <p class="muted">S&P 500 and Nasdaq versus their 50- and 200-day averages, small-cap trend, and the VIX fear gauge.</p>`;
+  const box = $("plan-cards");
+  box.innerHTML = "";
+  (app.top10 || []).forEach((row) => {
+    const plan = row.trade_plan || {};
+    const card = document.createElement("article");
+    card.className = "plan-card";
+    card.dataset.entry = plan.entry ?? "";
+    card.dataset.stop = plan.stop ?? "";
+    const rr = typeof plan.risk_reward === "number" ? `${plan.risk_reward.toFixed(2)} to 1` : "n/a";
+    const earn = row.earnings_warning || {};
+    const liq = row.liquidity_warning || {};
+    card.innerHTML = `<div class="plan-head">
+        <span class="plan-rating">${typeof row.rating === "number" ? row.rating.toFixed(1) : "n/a"}</span>
+        ${tickerLink(row.ticker)}
+        <span>${num(row.price)}</span>
+        <span class="verdict ${verdictClass(row.verdict)}">${esc(row.verdict || "Watch")}</span>
+      </div>
+      <p>${esc(row.verdict_reason || "Reason unavailable.")}</p>
+      <div class="plan-box">
+        <div>${jargon("Entry zone", "A research guide for a price area near the current price, a pullback, or a breakout. Not a buy order.")}<b>${typeof plan.entry_low === "number" ? num(plan.entry_low) + " – " + num(plan.entry_high) : "n/a"}</b><span class="muted">${esc(plan.entry_note || plan.reason || "")}</span></div>
+        <div>${jargon("Stop-loss", "A price below the entry where the research plan says the idea is wrong. Used here only to size risk.")}<b>${typeof plan.stop === "number" ? num(plan.stop) : "n/a"}</b></div>
+        <div>${jargon("Target", "A research level near recent resistance or about twice the planned risk.")}<b>${typeof plan.target === "number" ? num(plan.target) : "n/a"}</b></div>
+        <div>${jargon("Risk/Reward", "How much the plan could gain compared with what it could lose. 2 to 1 or better is labeled good.")}<b>${esc(rr)}</b><span class="muted">${esc(plan.risk_reward_label || "")}</span></div>
+      </div>
+      ${earn.warning ? `<p class="warn">${esc(earn.earnings_reason)}</p>` : `<p class="muted">Earnings: ${esc(earn.earnings_date || earn.earnings_reason || "n/a")}</p>`}
+      ${liq.warning ? `<p class="warn">${esc(liq.reason)}</p>` : ""}
+      <p class="size-out muted">Enter account size to see share count.</p>
+      <p class="muted">${esc(plan.label || "Research guide, not advice")}</p>`;
+    box.appendChild(card);
+  });
+  bindPlanHelpers();
+  updatePositionSizes();
+}
+function bindPlanHelpers() {
+  document.querySelectorAll(".jargon").forEach((btn) => {
+    btn.onclick = () => {
+      const help = btn.parentElement.querySelector(".jargon-help");
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      if (help) help.hidden = open;
+    };
+  });
+  const account = $("calc-account");
+  const risk = $("calc-risk");
+  if (account) account.oninput = updatePositionSizes;
+  if (risk) risk.oninput = updatePositionSizes;
+}
+function updatePositionSizes() {
+  const account = Number(($("calc-account") || {}).value);
+  const risk = Number(($("calc-risk") || {}).value);
+  document.querySelectorAll(".plan-card").forEach((card) => {
+    const out = card.querySelector(".size-out");
+    if (!out) return;
+    const entry = Number(card.dataset.entry);
+    const stop = Number(card.dataset.stop);
+    const sized = positionSize(account, risk, entry, stop);
+    if (!sized) {
+      out.textContent = "Enter account size to see share count. The stop must be below the entry.";
+      return;
+    }
+    out.textContent = `${sized.shares} shares · about $${sized.dollars.toFixed(2)} · risk about $${sized.riskDollars.toFixed(2)}`;
+  });
+}
+function renderTradePlanCheck(app) {
+  const box = $("trade-plan-check");
+  if (!box) return;
+  const info = app.trade_plan_validation || {};
+  if (!info.ready) {
+    box.innerHTML = `<p>${esc(info.message || "Not enough data yet.")}</p>`;
+    return;
+  }
+  const rows = Object.entries(info.by_verdict || {}).map(([verdict, bucket]) =>
+    `<p>${esc(verdict)}: target first ${bucket.target || 0}, stop first ${bucket.stop || 0}, neither ${bucket.neither || 0}.</p>`
+  ).join("");
+  box.innerHTML = `<p>${esc(info.message || "")}</p>${rows}`;
+}
 function render(app) {
   $("stamp").innerHTML = `<strong>Last refresh</strong><br>${esc(app.last_refresh_ct || "unknown")}<br><span>As of ${esc(app.as_of_date || "—")}</span>`;
   $("disclaimer").textContent = app.disclaimer || "Research only. Not financial advice.";
+  renderTodaysPlan(app);
 
   fillRankTable("top10", app.top10 || []);
   fillRankTable("top50", app.top50 || []);
@@ -478,6 +577,7 @@ function render(app) {
   }
 
   renderRatingCheck(app);
+  renderTradePlanCheck(app);
 
   const src = $("sources");
   src.innerHTML = "";

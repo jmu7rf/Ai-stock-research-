@@ -11,7 +11,7 @@
     "exchange_name": "NasdaqCM",
     "price": 3.0999999046325684,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 5819369,
@@ -84,7 +84,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Waton Financial Limited",
-      "fetched_at": "2027-01-02T14:49:15.391089Z",
+      "fetched_at": "2027-01-02T15:01:42.804605Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001987363.json"
     },
     "going_concern": false,
@@ -244,7 +244,7 @@
         "volume": 6184600
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.0999999046325684,
       "ma20": {
@@ -292,7 +292,7 @@
       "max_drawdown_3m": -0.8537906122812939,
       "beta": null,
       "beta_reason": "beta not reported",
-      "market_cap": 149536160,
+      "market_cap": 149536160.0,
       "float_shares": 6348051.0,
       "float_reason": null,
       "short_percent_float": 0.0232,
@@ -1350,9 +1350,10 @@
     "relative_volume": 3.640005571697347,
     "signals_label": "6 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 3.6x and RSI 77 \u2014 an uptrend that looks overbought. Cash runway is about 18 months, so dilution risk looks lower.",
-    "rating": 7.5,
+    "rating": 7.2,
+    "previous_rating": 7.2,
     "rating_info": {
-      "rating": 7.5,
+      "rating": 7.2,
       "scale": "1-10",
       "blend_before_penalties": 7.51,
       "coverage": 1.0,
@@ -1416,8 +1417,11 @@
         "Price versus moving averages"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "RSI 77"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -1427,7 +1431,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 17.637272977064296,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 7.2 is a Watch: price is above its 50-day average; it closed above a recent high; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.1,
+      "entry_low": 2.21,
+      "entry_high": 3.1,
+      "entry_note": "Above the recent breakout level near 2.21",
+      "stop": 2.48,
+      "stop_note": "Stop tightened so the planned loss stays sensible versus the entry",
+      "target": 4.34,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.3844
+    },
+    "earnings_date": null,
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": null,
+      "earnings_reason": "Yahoo calendar has no earnings date",
+      "days_until": null
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 5267096.171298027,
+      "reason": null
+    }
   },
   {
     "rank": 2,
@@ -1441,7 +1475,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.809999942779541,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1074704,
@@ -1514,7 +1548,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "NN, Inc.",
-      "fetched_at": "2027-01-02T14:49:15.894058Z",
+      "fetched_at": "2027-01-02T15:01:42.901188Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000918541.json"
     },
     "going_concern": false,
@@ -1674,7 +1708,7 @@
         "volume": 1074700
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.809999942779541,
       "ma20": {
@@ -1722,7 +1756,7 @@
       "max_drawdown_3m": -0.4478935957495309,
       "beta": 2.802,
       "beta_reason": null,
-      "market_cap": 357165536,
+      "market_cap": 357165536.0,
       "float_shares": 76986523.0,
       "float_reason": null,
       "short_percent_float": 0.0682,
@@ -2780,9 +2814,10 @@
     "relative_volume": 0.4757709641146419,
     "signals_label": "5 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.5x and RSI 56 \u2014 an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 6.0,
+    "rating": 5.7,
+    "previous_rating": 5.7,
     "rating_info": {
-      "rating": 6.0,
+      "rating": 5.7,
       "scale": "1-10",
       "blend_before_penalties": 5.98,
       "coverage": 1.0,
@@ -2846,9 +2881,12 @@
         "Position in the 52-week range"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.5x",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -2858,7 +2896,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.7 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.68,
+      "entry_low": 3.64,
+      "entry_high": 3.72,
+      "entry_note": "On a pullback toward the 20-day average",
+      "stop": 3.21,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.62,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2357
+    },
+    "earnings_date": "2027-03-03",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-03",
+      "earnings_reason": null,
+      "days_until": 62
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 8606256.470746994,
+      "reason": null
+    }
   },
   {
     "rank": 3,
@@ -2872,7 +2940,7 @@
     "exchange_name": "NasdaqGS",
     "price": 4.050000190734863,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 341072,
@@ -2945,7 +3013,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "TTEC Holdings, Inc.",
-      "fetched_at": "2027-01-02T14:49:15.821560Z",
+      "fetched_at": "2027-01-02T15:01:42.974067Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001013880.json"
     },
     "going_concern": false,
@@ -3103,7 +3171,7 @@
         "volume": 341100
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.050000190734863,
       "ma20": {
@@ -3151,7 +3219,7 @@
       "max_drawdown_3m": -0.19753089599394236,
       "beta": 0.415,
       "beta_reason": null,
-      "market_cap": 200001360,
+      "market_cap": 200001360.0,
       "float_shares": 20466310.0,
       "float_reason": null,
       "short_percent_float": 0.15020001,
@@ -4209,9 +4277,10 @@
     "relative_volume": 0.498312661611956,
     "signals_label": "5 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.5x and RSI 61 \u2014 an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 5.9,
+    "rating": 5.6,
+    "previous_rating": 5.6,
     "rating_info": {
-      "rating": 5.9,
+      "rating": 5.6,
       "scale": "1-10",
       "blend_before_penalties": 5.89,
       "coverage": 1.0,
@@ -4275,9 +4344,12 @@
         "Position in the 52-week range"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.5x",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -4287,7 +4359,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.6 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.92,
+      "entry_low": 3.88,
+      "entry_high": 3.96,
+      "entry_note": "On a pullback toward the 20-day average",
+      "stop": 3.69,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.44,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.26,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2857
+    },
+    "earnings_date": "2027-02-25",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-25",
+      "earnings_reason": null,
+      "days_until": 56
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 2772265.6305599213,
+      "reason": null
+    }
   },
   {
     "rank": 4,
@@ -4301,7 +4403,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.430000066757202,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2431484,
@@ -4374,7 +4476,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "STITCH FIX, INC.",
-      "fetched_at": "2027-01-02T14:49:15.691096Z",
+      "fetched_at": "2027-01-02T15:01:43.034758Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001576942.json"
     },
     "going_concern": false,
@@ -4532,7 +4634,7 @@
         "volume": 2431500
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.430000066757202,
       "ma20": {
@@ -4580,7 +4682,7 @@
       "max_drawdown_3m": -0.2448979641486584,
       "beta": 2.397,
       "beta_reason": null,
-      "market_cap": 433962016,
+      "market_cap": 433962016.0,
       "float_shares": 101791291.0,
       "float_reason": null,
       "short_percent_float": 0.169,
@@ -5638,9 +5740,10 @@
     "relative_volume": 0.6098029937987269,
     "signals_label": "5 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.6x and RSI 57 \u2014 an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 5.8,
+    "rating": 5.5,
+    "previous_rating": 5.5,
     "rating_info": {
-      "rating": 5.8,
+      "rating": 5.5,
       "scale": "1-10",
       "blend_before_penalties": 5.81,
       "coverage": 1.0,
@@ -5703,9 +5806,12 @@
         "RSI 57"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.6x",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -5715,7 +5821,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.5 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.13,
+      "entry_low": 3.1,
+      "entry_high": 3.16,
+      "entry_note": "Price is extended above the 20-day average. Do not chase; the guide waits for a pullback.",
+      "stop": 2.5,
+      "stop_note": "Stop tightened so the planned loss stays sensible versus the entry",
+      "target": 4.38,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 1.98,
+      "risk_reward_label": "fair",
+      "reason": null,
+      "atr": 0.3328
+    },
+    "earnings_date": "2027-03-10",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-10",
+      "earnings_reason": null,
+      "days_until": 69
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 13676622.199517887,
+      "reason": null
+    }
   },
   {
     "rank": 5,
@@ -5729,7 +5865,7 @@
     "exchange_name": "NasdaqGS",
     "price": 4.940000057220459,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 724627,
@@ -5802,7 +5938,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Treace Medical Concepts, Inc.",
-      "fetched_at": "2027-01-02T14:49:16.059677Z",
+      "fetched_at": "2027-01-02T15:01:43.083015Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001630627.json"
     },
     "going_concern": false,
@@ -5963,7 +6099,7 @@
         "volume": 724600
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.940000057220459,
       "ma20": {
@@ -6011,7 +6147,7 @@
       "max_drawdown_3m": -0.24344572164569178,
       "beta": 1.551,
       "beta_reason": null,
-      "market_cap": 323864416,
+      "market_cap": 323864416.0,
       "float_shares": 50145880.0,
       "float_reason": null,
       "short_percent_float": 0.0529,
@@ -7069,9 +7205,10 @@
     "relative_volume": 1.3195818713805285,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 1.3x and RSI 50 \u2014 an uptrend that isn't overheated yet. Cash runway is about 97 months, so dilution risk looks lower.",
-    "rating": 5.8,
+    "rating": 5.5,
+    "previous_rating": 5.5,
     "rating_info": {
-      "rating": 5.8,
+      "rating": 5.5,
       "scale": "1-10",
       "blend_before_penalties": 5.79,
       "coverage": 1.0,
@@ -7134,9 +7271,12 @@
         "Position in the 52-week range"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Breakout status",
         "3 of 9 signals present"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -7146,7 +7286,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 97.2992987377279,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.5 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.94,
+      "entry_low": 4.89,
+      "entry_high": 4.99,
+      "entry_note": "Near the current price",
+      "stop": 3.95,
+      "stop_note": "Stop tightened so the planned loss stays sensible versus the entry",
+      "target": 6.92,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.5128
+    },
+    "earnings_date": "2027-02-26",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-26",
+      "earnings_reason": null,
+      "days_until": 57
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 2712619.898087184,
+      "reason": null
+    }
   },
   {
     "rank": 6,
@@ -7160,7 +7330,7 @@
     "exchange_name": "NasdaqGM",
     "price": 4.269999980926514,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2995605,
@@ -7233,7 +7403,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "MannKind Corporation",
-      "fetched_at": "2027-01-02T14:49:16.411422Z",
+      "fetched_at": "2027-01-02T15:01:43.144042Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000899460.json"
     },
     "going_concern": false,
@@ -7393,7 +7563,7 @@
         "volume": 3032200
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.269999980926514,
       "ma20": {
@@ -7441,7 +7611,7 @@
       "max_drawdown_3m": -0.20942407494681925,
       "beta": 1.021,
       "beta_reason": null,
-      "market_cap": 1373403392,
+      "market_cap": 1373403392.0,
       "float_shares": 286250056.0,
       "float_reason": null,
       "short_percent_float": 0.0904,
@@ -8499,9 +8669,10 @@
     "relative_volume": 0.958550888044721,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 1.0x and RSI 57 \u2014 an uptrend that isn't overheated yet. Cash runway is about 6 months, so dilution risk looks moderate.",
-    "rating": 5.8,
+    "rating": 5.5,
+    "previous_rating": 5.5,
     "rating_info": {
-      "rating": 5.8,
+      "rating": 5.5,
       "scale": "1-10",
       "blend_before_penalties": 5.82,
       "coverage": 1.0,
@@ -8564,8 +8735,11 @@
         "RSI 57"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 1.0x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -8575,7 +8749,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 6.331087586857682,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.5 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.27,
+      "entry_low": 4.23,
+      "entry_high": 4.31,
+      "entry_note": "Near the current price",
+      "stop": 4.14,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.53,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1414
+    },
+    "earnings_date": "2027-02-25",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-25",
+      "earnings_reason": null,
+      "days_until": 56
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 13507362.106331188,
+      "reason": null
+    }
   },
   {
     "rank": 7,
@@ -8589,7 +8793,7 @@
     "exchange_name": "NYSE",
     "price": 4.369999885559082,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2445136,
@@ -8662,7 +8866,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "B&G FOODS,\u00a0INC.",
-      "fetched_at": "2027-01-02T14:49:16.281550Z",
+      "fetched_at": "2027-01-02T15:01:43.226622Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001278027.json"
     },
     "going_concern": false,
@@ -8820,7 +9024,7 @@
         "volume": 2445100
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.369999885559082,
       "ma20": {
@@ -8868,7 +9072,7 @@
       "max_drawdown_3m": -0.24163570455789096,
       "beta": 0.356,
       "beta_reason": null,
-      "market_cap": 354585184,
+      "market_cap": 354585184.0,
       "float_shares": 76885752.0,
       "float_reason": null,
       "short_percent_float": 0.1692,
@@ -9926,9 +10130,10 @@
     "relative_volume": 1.0636897140263541,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 1.1x and RSI 66 \u2014 an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 5.5,
+    "rating": 5.2,
+    "previous_rating": 5.2,
     "rating_info": {
-      "rating": 5.5,
+      "rating": 5.2,
       "scale": "1-10",
       "blend_before_penalties": 5.52,
       "coverage": 1.0,
@@ -9991,9 +10196,12 @@
         "Position in the 52-week range"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "RSI 66",
         "Relative volume 1.1x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -10003,7 +10211,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.2 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.16,
+      "entry_low": 4.11,
+      "entry_high": 4.2,
+      "entry_note": "On a pullback toward the 20-day average",
+      "stop": 3.71,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 5.04,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 1.96,
+      "risk_reward_label": "fair",
+      "reason": null,
+      "atr": 0.2209
+    },
+    "earnings_date": "2027-03-02",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-02",
+      "earnings_reason": null,
+      "days_until": 61
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 10045304.170268375,
+      "reason": null
+    }
   },
   {
     "rank": 8,
@@ -10017,7 +10255,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.7899999618530273,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2861792,
@@ -10090,7 +10328,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ProFrac Holding Corp.",
-      "fetched_at": "2027-01-02T14:49:19.723037Z",
+      "fetched_at": "2027-01-02T15:01:43.283204Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001881487.json"
     },
     "going_concern": false,
@@ -10248,7 +10486,7 @@
         "volume": 2863800
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.7899999618530273,
       "ma20": {
@@ -10296,7 +10534,7 @@
       "max_drawdown_3m": -0.4569137951002925,
       "beta": 1.599,
       "beta_reason": null,
-      "market_cap": 690245312,
+      "market_cap": 690245312.0,
       "float_shares": 30756892.0,
       "float_reason": null,
       "short_percent_float": 0.0801,
@@ -11354,9 +11592,10 @@
     "relative_volume": 2.105435991942322,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 2.1x and RSI 59 \u2014 an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 5.5,
+    "rating": 5.2,
+    "previous_rating": 5.2,
     "rating_info": {
-      "rating": 5.5,
+      "rating": 5.2,
       "scale": "1-10",
       "blend_before_penalties": 5.52,
       "coverage": 1.0,
@@ -11419,8 +11658,11 @@
         "RSI 59"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -11430,7 +11672,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.2 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.4,
+      "entry_low": 3.37,
+      "entry_high": 3.44,
+      "entry_note": "Price is extended above the 20-day average. Do not chase; the guide waits for a pullback.",
+      "stop": 3.04,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.13,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.03,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2364
+    },
+    "earnings_date": "2027-03-11",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-11",
+      "earnings_reason": null,
+      "days_until": 70
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 5155132.681446075,
+      "reason": null
+    }
   },
   {
     "rank": 9,
@@ -11444,7 +11716,7 @@
     "exchange_name": "NasdaqGS",
     "price": 1.2000000476837158,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 24268590,
@@ -11517,7 +11789,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Xerox Holdings Corp",
-      "fetched_at": "2027-01-02T14:49:17.105418Z",
+      "fetched_at": "2027-01-02T15:01:43.348170Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001770450.json"
     },
     "going_concern": false,
@@ -11675,7 +11947,7 @@
         "volume": 24436300
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.2000000476837158,
       "ma20": {
@@ -11723,7 +11995,7 @@
       "max_drawdown_3m": -0.8178807896044447,
       "beta": 2.835,
       "beta_reason": null,
-      "market_cap": 169143456,
+      "market_cap": 169143456.0,
       "float_shares": 121346514.0,
       "float_reason": null,
       "short_percent_float": 0.42880002,
@@ -12781,9 +13053,10 @@
     "relative_volume": 1.063828644832336,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 1.1x and RSI 53 \u2014 an uptrend that isn't overheated yet. Cash runway is about 48 months, so dilution risk looks lower.",
-    "rating": 5.4,
+    "rating": 5.1,
+    "previous_rating": 5.1,
     "rating_info": {
-      "rating": 5.4,
+      "rating": 5.1,
       "scale": "1-10",
       "blend_before_penalties": 5.42,
       "coverage": 1.0,
@@ -12845,9 +13118,12 @@
         "RSI 53"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Position in the 52-week range",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -12857,7 +13133,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 47.83480519480519,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.1 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 0.9405,
+      "entry_low": 0.9311,
+      "entry_high": 0.9499,
+      "entry_note": "Price is extended above the 20-day average. Do not chase; the guide waits for a pullback.",
+      "stop": 0.7524,
+      "stop_note": "Stop tightened so the planned loss stays sensible versus the entry",
+      "target": 2.0,
+      "target_note": "Recent resistance",
+      "risk_reward": 5.63,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2671
+    },
+    "earnings_date": "2027-01-28",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-01-28",
+      "earnings_reason": null,
+      "days_until": 28
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 27564177.09530195,
+      "reason": null
+    }
   },
   {
     "rank": 10,
@@ -12871,7 +13177,7 @@
     "exchange_name": "NasdaqCM",
     "price": 3.4200000762939453,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1810039,
@@ -12944,7 +13250,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "MIMEDX GROUP, INC.",
-      "fetched_at": "2027-01-02T14:49:16.016588Z",
+      "fetched_at": "2027-01-02T15:01:43.425283Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001376339.json"
     },
     "going_concern": false,
@@ -13102,7 +13408,7 @@
         "volume": 1810000
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.4200000762939453,
       "ma20": {
@@ -13150,7 +13456,7 @@
       "max_drawdown_3m": -0.4223602472208192,
       "beta": 1.218,
       "beta_reason": null,
-      "market_cap": 499065504,
+      "market_cap": 499065504.0,
       "float_shares": 106680363.0,
       "float_reason": null,
       "short_percent_float": 0.0796,
@@ -14208,9 +14514,10 @@
     "relative_volume": 0.9667064861910518,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 1.0x and RSI 58 \u2014 an uptrend that isn't overheated yet. Cash runway is about 256 months, so dilution risk looks lower.",
-    "rating": 5.4,
+    "rating": 5.1,
+    "previous_rating": 5.1,
     "rating_info": {
-      "rating": 5.4,
+      "rating": 5.1,
       "scale": "1-10",
       "blend_before_penalties": 5.37,
       "coverage": 1.0,
@@ -14272,9 +14579,12 @@
         "RSI 58"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Position in the 52-week range",
         "Relative volume 1.0x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -14284,7 +14594,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 256.07577424709507,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.1 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.06,
+      "entry_low": 3.03,
+      "entry_high": 3.1,
+      "entry_note": "Price is extended above the 20-day average. Do not chase; the guide waits for a pullback.",
+      "stop": 2.84,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 3.69,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.86,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2486
+    },
+    "earnings_date": "2027-02-24",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-24",
+      "earnings_reason": null,
+      "days_until": 55
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 6403391.542847952,
+      "reason": null
+    }
   },
   {
     "rank": 11,
@@ -14298,7 +14638,7 @@
     "exchange_name": "NYSE",
     "price": 2.869999885559082,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 547697,
@@ -14371,7 +14711,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "DIANA SHIPPING INC.",
-      "fetched_at": "2027-01-02T14:49:16.605557Z",
+      "fetched_at": "2027-01-02T15:01:43.468532Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318885.json"
     },
     "going_concern": null,
@@ -14529,7 +14869,7 @@
         "volume": 547800
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.869999885559082,
       "ma20": {
@@ -14577,7 +14917,7 @@
       "max_drawdown_3m": -0.23793111703501602,
       "beta": 0.628,
       "beta_reason": null,
-      "market_cap": 394656448,
+      "market_cap": 394656448.0,
       "float_shares": 57103746.0,
       "float_reason": null,
       "short_percent_float": 0.0056,
@@ -15635,9 +15975,10 @@
     "relative_volume": 0.568386976280894,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.6x and RSI 76 \u2014 an uptrend that looks overbought. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 5.4,
+    "rating": 5.1,
+    "previous_rating": 5.1,
     "rating_info": {
-      "rating": 5.4,
+      "rating": 5.1,
       "scale": "1-10",
       "blend_before_penalties": 5.4,
       "coverage": 1.0,
@@ -15700,9 +16041,12 @@
         "Position in the 52-week range"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.6x",
         "RSI 76"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -15712,7 +16056,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.1 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.5,
+      "entry_low": 2.47,
+      "entry_high": 2.52,
+      "entry_note": "Price is extended above the 20-day average. Do not chase; the guide waits for a pullback.",
+      "stop": 2.38,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 2.94,
+      "target_note": "Recent resistance",
+      "risk_reward": 3.67,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.0964
+    },
+    "earnings_date": "2027-02-25",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-25",
+      "earnings_reason": null,
+      "days_until": 56
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 2766048.489704132,
+      "reason": null
+    }
   },
   {
     "rank": 12,
@@ -15726,7 +16100,7 @@
     "exchange_name": "NasdaqCM",
     "price": 1.6699999570846558,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2922113,
@@ -15799,7 +16173,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "GEVO,\u00a0INC.",
-      "fetched_at": "2027-01-02T14:49:15.951756Z",
+      "fetched_at": "2027-01-02T15:01:43.507971Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001392380.json"
     },
     "going_concern": false,
@@ -15957,7 +16331,7 @@
         "volume": 2934100
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.6699999570846558,
       "ma20": {
@@ -16005,7 +16379,7 @@
       "max_drawdown_3m": -0.22580642680347796,
       "beta": 0.969,
       "beta_reason": null,
-      "market_cap": 413118304,
+      "market_cap": 413118304.0,
       "float_shares": 228178155.0,
       "float_reason": null,
       "short_percent_float": 0.0926,
@@ -17063,9 +17437,10 @@
     "relative_volume": 0.8883333770655923,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.9x and RSI 54 \u2014 an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 5.4,
+    "rating": 5.1,
+    "previous_rating": 5.1,
     "rating_info": {
-      "rating": 5.4,
+      "rating": 5.1,
       "scale": "1-10",
       "blend_before_penalties": 5.38,
       "coverage": 1.0,
@@ -17128,9 +17503,12 @@
         "RSI 54"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.9x",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -17140,7 +17518,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.1 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.67,
+      "entry_low": 1.65,
+      "entry_high": 1.69,
+      "entry_note": "Near the current price",
+      "stop": 1.59,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 1.83,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.0864
+    },
+    "earnings_date": "2027-03-04",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-04",
+      "earnings_reason": null,
+      "days_until": 63
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 5515887.391587098,
+      "reason": null
+    }
   },
   {
     "rank": 13,
@@ -17154,7 +17562,7 @@
     "exchange_name": "NasdaqCM",
     "price": 2.049999952316284,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 910617,
@@ -17227,7 +17635,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Century Therapeutics,\u00a0Inc.",
-      "fetched_at": "2027-01-02T14:49:15.464582Z",
+      "fetched_at": "2027-01-02T15:01:43.559591Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001850119.json"
     },
     "going_concern": false,
@@ -17387,7 +17795,7 @@
         "volume": 910800
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.049999952316284,
       "ma20": {
@@ -17435,7 +17843,7 @@
       "max_drawdown_3m": -0.3563535918879722,
       "beta": 1.695,
       "beta_reason": null,
-      "market_cap": 372273856,
+      "market_cap": 372273856.0,
       "float_shares": 101717929.0,
       "float_reason": null,
       "short_percent_float": 0.1898,
@@ -18493,9 +18901,10 @@
     "relative_volume": 1.0271601225494804,
     "signals_label": "5 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 1.0x and RSI 58 \u2014 an uptrend that isn't overheated yet. Cash runway is about 6 months, so dilution risk looks moderate.",
-    "rating": 5.3,
+    "rating": 5.0,
+    "previous_rating": 5.0,
     "rating_info": {
-      "rating": 5.3,
+      "rating": 5.0,
       "scale": "1-10",
       "blend_before_penalties": 6.35,
       "coverage": 1.0,
@@ -18565,9 +18974,12 @@
         "RSI 58"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Cash runway about 6 months.",
         "Relative volume 1.0x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -18577,7 +18989,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 5.977705424514289,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.0 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.86,
+      "entry_low": 1.84,
+      "entry_high": 1.88,
+      "entry_note": "Price is extended above the 20-day average. Do not chase; the guide waits for a pullback.",
+      "stop": 1.63,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 2.32,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2134
+    },
+    "earnings_date": "2027-03-11",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-11",
+      "earnings_reason": null,
+      "days_until": 70
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 1817769.124384721,
+      "reason": null
+    }
   },
   {
     "rank": 14,
@@ -18591,7 +19033,7 @@
     "exchange_name": "NYSE American",
     "price": 3.5299999713897705,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 802557,
@@ -18664,7 +19106,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "PROTALIX BIOTHERAPEUTICS,\u00a0INC.",
-      "fetched_at": "2027-01-02T14:49:17.724084Z",
+      "fetched_at": "2027-01-02T15:01:43.613068Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001006281.json"
     },
     "going_concern": false,
@@ -18822,7 +19264,7 @@
         "volume": 802600
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.5299999713897705,
       "ma20": {
@@ -18870,7 +19312,7 @@
       "max_drawdown_3m": -0.10791365302292033,
       "beta": -0.084,
       "beta_reason": null,
-      "market_cap": 297645792,
+      "market_cap": 297645792.0,
       "float_shares": 81171298.0,
       "float_reason": null,
       "short_percent_float": 0.0432,
@@ -19928,9 +20370,10 @@
     "relative_volume": 0.6864679317580513,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.7x and RSI 57 \u2014 an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 5.3,
+    "rating": 5.0,
+    "previous_rating": 5.0,
     "rating_info": {
-      "rating": 5.3,
+      "rating": 5.0,
       "scale": "1-10",
       "blend_before_penalties": 5.3,
       "coverage": 1.0,
@@ -19993,9 +20436,12 @@
         "Position in the 52-week range"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.7x",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -20005,7 +20451,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Watch",
+    "verdict_reason": "Rating 5.0 is a Watch: price is above its 50-day average; the market backdrop is a headwind.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.53,
+      "entry_low": 3.49,
+      "entry_high": 3.57,
+      "entry_note": "Near the current price",
+      "stop": 3.42,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 3.78,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.27,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1914
+    },
+    "earnings_date": "2027-03-18",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-18",
+      "earnings_reason": null,
+      "days_until": 77
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 4127181.833216349,
+      "reason": null
+    }
   },
   {
     "rank": 15,
@@ -20019,7 +20495,7 @@
     "exchange_name": "NasdaqGS",
     "price": 0.8320000171661377,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 31471340,
@@ -20092,7 +20568,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "HERTZ GLOBAL HOLDINGS, INC",
-      "fetched_at": "2027-01-02T14:49:18.114807Z",
+      "fetched_at": "2027-01-02T15:01:43.663474Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001657853.json"
     },
     "going_concern": false,
@@ -20252,7 +20728,7 @@
         "volume": 31525800
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 0.8320000171661377,
       "ma20": {
@@ -20300,7 +20776,7 @@
       "max_drawdown_3m": -0.6318583979305268,
       "beta": 2.288,
       "beta_reason": null,
-      "market_cap": 297483040,
+      "market_cap": 297483040.0,
       "float_shares": 171644349.0,
       "float_reason": null,
       "short_percent_float": 0.6916,
@@ -21358,9 +21834,10 @@
     "relative_volume": 2.0271836119840754,
     "signals_label": "5 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 5.1,
+    "rating": 4.8,
+    "previous_rating": 4.8,
     "rating_info": {
-      "rating": 5.1,
+      "rating": 4.8,
       "scale": "1-10",
       "blend_before_penalties": 5.06,
       "coverage": 1.0,
@@ -21422,9 +21899,12 @@
         "Relative volume 2.0x"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -21434,7 +21914,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.8, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 0.832,
+      "entry_low": 0.8237,
+      "entry_high": 0.8403,
+      "entry_note": "Near the current price",
+      "stop": 0.6656,
+      "stop_note": "Stop tightened so the planned loss stays sensible versus the entry",
+      "target": 1.16,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 1.97,
+      "risk_reward_label": "fair",
+      "reason": null,
+      "atr": 0.087
+    },
+    "earnings_date": "2027-02-25",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-25",
+      "earnings_reason": null,
+      "days_until": 56
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 12938870.453626314,
+      "reason": null
+    }
   },
   {
     "rank": 16,
@@ -21448,7 +21958,7 @@
     "exchange_name": "NasdaqGS",
     "price": 4.5,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2588412,
@@ -21521,7 +22031,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Vistance Networks, Inc.",
-      "fetched_at": "2027-01-02T14:49:18.463878Z",
+      "fetched_at": "2027-01-02T15:01:43.734252Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001517228.json"
     },
     "going_concern": false,
@@ -21679,7 +22189,7 @@
         "volume": 2589700
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.5,
       "ma20": {
@@ -21727,7 +22237,7 @@
       "max_drawdown_3m": -0.21460496135534146,
       "beta": 2.17,
       "beta_reason": null,
-      "market_cap": 916130432,
+      "market_cap": 916130432.0,
       "float_shares": 182008652.0,
       "float_reason": null,
       "short_percent_float": 0.2183,
@@ -22785,9 +23295,10 @@
     "relative_volume": 0.4594784167981586,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.5x and RSI 55 \u2014 an uptrend that isn't overheated yet. Cash runway is about 17 months, so dilution risk looks lower.",
-    "rating": 5.0,
+    "rating": 4.7,
+    "previous_rating": 4.7,
     "rating_info": {
-      "rating": 5.0,
+      "rating": 4.7,
       "scale": "1-10",
       "blend_before_penalties": 5.01,
       "coverage": 1.0,
@@ -22849,9 +23360,12 @@
         "RSI 55"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.5x",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -22861,7 +23375,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 17.110994676379935,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.7, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.34,
+      "entry_low": 4.29,
+      "entry_high": 4.38,
+      "entry_note": "On a pullback toward the 20-day average",
+      "stop": 4.19,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.81,
+      "target_note": "Recent resistance",
+      "risk_reward": 3.13,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1679
+    },
+    "earnings_date": "2027-03-01",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-01",
+      "earnings_reason": null,
+      "days_until": 60
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 25362780.0,
+      "reason": null
+    }
   },
   {
     "rank": 17,
@@ -22875,7 +23419,7 @@
     "exchange_name": "NasdaqCM",
     "price": 2.690000057220459,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 534576,
@@ -22948,7 +23492,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Outdoor Holding Company",
-      "fetched_at": "2027-01-02T14:49:16.896691Z",
+      "fetched_at": "2027-01-02T15:01:43.802724Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001015383.json"
     },
     "going_concern": false,
@@ -23106,7 +23650,7 @@
         "volume": 534600
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.690000057220459,
       "ma20": {
@@ -23154,7 +23698,7 @@
       "max_drawdown_3m": -0.08813558856292358,
       "beta": 0.936,
       "beta_reason": null,
-      "market_cap": 302792352,
+      "market_cap": 302792352.0,
       "float_shares": 93273552.0,
       "float_reason": null,
       "short_percent_float": 0.0275,
@@ -24212,9 +24756,10 @@
     "relative_volume": 0.444722970143832,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.4x and RSI 47 \u2014 an uptrend that isn't overheated yet. Cash runway is about 74 months, so dilution risk looks lower.",
-    "rating": 5.0,
+    "rating": 4.7,
+    "previous_rating": 4.7,
     "rating_info": {
-      "rating": 5.0,
+      "rating": 4.7,
       "scale": "1-10",
       "blend_before_penalties": 5.04,
       "coverage": 1.0,
@@ -24278,9 +24823,12 @@
         "Position in the 52-week range"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.4x",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -24290,7 +24838,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 73.50841132945203,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.7, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.69,
+      "entry_low": 2.66,
+      "entry_high": 2.72,
+      "entry_note": "Near the current price",
+      "stop": 2.46,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 3.15,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.115
+    },
+    "earnings_date": "2027-02-15",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-15",
+      "earnings_reason": null,
+      "days_until": 46
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 3233640.1021178565,
+      "reason": null
+    }
   },
   {
     "rank": 18,
@@ -24304,7 +24882,7 @@
     "exchange_name": "NasdaqCM",
     "price": 1.5800000429153442,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 4343971,
@@ -24377,7 +24955,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Lexicon Pharmaceuticals, Inc.",
-      "fetched_at": "2027-01-02T14:49:16.489059Z",
+      "fetched_at": "2027-01-02T15:01:43.863314Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001062822.json"
     },
     "going_concern": false,
@@ -24535,7 +25113,7 @@
         "volume": 4381000
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.5800000429153442,
       "ma20": {
@@ -24583,7 +25161,7 @@
       "max_drawdown_3m": -0.27522936030656686,
       "beta": 0.982,
       "beta_reason": null,
-      "market_cap": 703470592,
+      "market_cap": 703470592.0,
       "float_shares": 219233503.0,
       "float_reason": null,
       "short_percent_float": 0.103999995,
@@ -25641,9 +26219,10 @@
     "relative_volume": 1.9312945242517576,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is about 12 months, so dilution risk looks lower.",
-    "rating": 4.9,
+    "rating": 4.6,
+    "previous_rating": 4.6,
     "rating_info": {
-      "rating": 4.9,
+      "rating": 4.6,
       "scale": "1-10",
       "blend_before_penalties": 4.86,
       "coverage": 1.0,
@@ -25705,9 +26284,12 @@
         "Relative volume 1.9x"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -25717,7 +26299,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 12.31474453923315,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.6, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.58,
+      "entry_low": 1.56,
+      "entry_high": 1.6,
+      "entry_note": "Near the current price",
+      "stop": 1.39,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 2.33,
+      "target_note": "Recent resistance",
+      "risk_reward": 3.95,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.0964
+    },
+    "earnings_date": "2027-03-04",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-04",
+      "earnings_reason": null,
+      "days_until": 63
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 3584114.2306836443,
+      "reason": null
+    }
   },
   {
     "rank": 19,
@@ -25731,7 +26343,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.1600000858306885,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 4390207,
@@ -25804,7 +26416,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ARBUTUS BIOPHARMA CORP",
-      "fetched_at": "2027-01-02T14:49:16.217554Z",
+      "fetched_at": "2027-01-02T15:01:43.911605Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001447028.json"
     },
     "going_concern": false,
@@ -25962,7 +26574,7 @@
         "volume": 4390300
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.1600000858306885,
       "ma20": {
@@ -26010,7 +26622,7 @@
       "max_drawdown_3m": -0.3404711191888663,
       "beta": 0.802,
       "beta_reason": null,
-      "market_cap": 484405376,
+      "market_cap": 484405376.0,
       "float_shares": 113734079.0,
       "float_reason": null,
       "short_percent_float": 0.2079,
@@ -27068,9 +27680,10 @@
     "relative_volume": 1.6499118729166118,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.7,
+    "rating": 4.4,
+    "previous_rating": 4.4,
     "rating_info": {
-      "rating": 4.7,
+      "rating": 4.4,
       "scale": "1-10",
       "blend_before_penalties": 4.68,
       "coverage": 1.0,
@@ -27132,9 +27745,12 @@
         "Relative volume 1.6x"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -27144,7 +27760,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.4, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.16,
+      "entry_low": 3.13,
+      "entry_high": 3.19,
+      "entry_note": "Near the current price",
+      "stop": 2.74,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.39,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.93,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2079
+    },
+    "earnings_date": "2027-03-29",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-29",
+      "earnings_reason": null,
+      "days_until": 88
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 8408539.028389454,
+      "reason": null
+    }
   },
   {
     "rank": 20,
@@ -27158,7 +27804,7 @@
     "exchange_name": "NYSE",
     "price": 4.5,
     "price_timestamp": "2026-12-31T21:00:03Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1388591,
@@ -27231,7 +27877,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ICL GROUP LTD.",
-      "fetched_at": "2027-01-02T14:49:17.168994Z",
+      "fetched_at": "2027-01-02T15:01:43.956865Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000941221.json"
     },
     "going_concern": false,
@@ -27391,7 +28037,7 @@
         "volume": 1388600
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.5,
       "ma20": {
@@ -28497,9 +29143,10 @@
     "relative_volume": 0.7969116755269797,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.8x and RSI 49 \u2014 an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.7,
+    "rating": 4.4,
+    "previous_rating": 4.4,
     "rating_info": {
-      "rating": 4.7,
+      "rating": 4.4,
       "scale": "1-10",
       "blend_before_penalties": 4.67,
       "coverage": 1.0,
@@ -28561,9 +29208,12 @@
         "RSI 49"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Position in the 52-week range",
         "Price versus moving averages"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -28573,7 +29223,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.4, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.5,
+      "entry_low": 4.46,
+      "entry_high": 4.54,
+      "entry_note": "Near the current price",
+      "stop": 4.43,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.66,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.29,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.077
+    },
+    "earnings_date": "2027-02-17",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-17",
+      "earnings_reason": null,
+      "days_until": 48
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 7841145.0,
+      "reason": null
+    }
   },
   {
     "rank": 21,
@@ -28587,7 +29267,7 @@
     "exchange_name": "NYSE",
     "price": 3.990000009536743,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 12306833,
@@ -28660,7 +29340,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "BAYTEX ENERGY CORP.",
-      "fetched_at": "2027-01-02T14:49:18.763754Z",
+      "fetched_at": "2027-01-02T15:01:44.059452Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001279495.json"
     },
     "going_concern": false,
@@ -28820,7 +29500,7 @@
         "volume": 13443400
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.990000009536743,
       "ma20": {
@@ -28868,7 +29548,7 @@
       "max_drawdown_3m": -0.3389288210215833,
       "beta": 0.828,
       "beta_reason": null,
-      "market_cap": 2694048000,
+      "market_cap": 2694048000.0,
       "float_shares": 672161600.0,
       "float_reason": null,
       "short_percent_float": null,
@@ -29926,9 +30606,10 @@
     "relative_volume": 0.8109146601504277,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.7,
+    "rating": 4.4,
+    "previous_rating": 4.4,
     "rating_info": {
-      "rating": 4.7,
+      "rating": 4.4,
       "scale": "1-10",
       "blend_before_penalties": 4.68,
       "coverage": 1.0,
@@ -29990,9 +30671,12 @@
         "RSI 51"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Relative volume 0.8x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -30002,7 +30686,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.4, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.99,
+      "entry_low": 3.95,
+      "entry_high": 4.03,
+      "entry_note": "Near the current price",
+      "stop": 3.76,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.44,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 1.96,
+      "risk_reward_label": "fair",
+      "reason": null,
+      "atr": 0.1131
+    },
+    "earnings_date": "2027-03-03",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-03",
+      "earnings_reason": null,
+      "days_until": 62
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 66146499.458100796,
+      "reason": null
+    }
   },
   {
     "rank": 22,
@@ -30016,7 +30730,7 @@
     "exchange_name": "NasdaqGS",
     "price": 2.819999933242798,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1448065,
@@ -30089,7 +30803,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Alector, Inc.",
-      "fetched_at": "2027-01-02T14:49:17.871146Z",
+      "fetched_at": "2027-01-02T15:01:44.092644Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001653087.json"
     },
     "going_concern": false,
@@ -30249,7 +30963,7 @@
         "volume": 1448100
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.819999933242798,
       "ma20": {
@@ -30297,7 +31011,7 @@
       "max_drawdown_3m": -0.22033897734323038,
       "beta": 0.503,
       "beta_reason": null,
-      "market_cap": 419833344,
+      "market_cap": 419833344.0,
       "float_shares": 101340624.0,
       "float_reason": null,
       "short_percent_float": 0.0746,
@@ -31355,9 +32069,10 @@
     "relative_volume": 0.559233604220223,
     "signals_label": "2 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.6x and RSI 44 \u2014 an uptrend that isn't overheated yet. Cash runway is about 6 months, so dilution risk looks moderate.",
-    "rating": 4.7,
+    "rating": 4.4,
+    "previous_rating": 4.4,
     "rating_info": {
-      "rating": 4.7,
+      "rating": 4.4,
       "scale": "1-10",
       "blend_before_penalties": 4.67,
       "coverage": 1.0,
@@ -31420,9 +32135,12 @@
         "Position in the 52-week range"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.6x",
         "2 of 9 signals present"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -31432,7 +32150,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 6.23677882126747,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.4, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.82,
+      "entry_low": 2.79,
+      "entry_high": 2.85,
+      "entry_note": "Near the current price",
+      "stop": 2.64,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 3.6,
+      "target_note": "Recent resistance",
+      "risk_reward": 4.33,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2626
+    },
+    "earnings_date": "2027-02-25",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-25",
+      "earnings_reason": null,
+      "days_until": 56
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 7302211.227136453,
+      "reason": null
+    }
   },
   {
     "rank": 23,
@@ -31446,7 +32194,7 @@
     "exchange_name": "NasdaqGS",
     "price": 1.4700000286102295,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2039419,
@@ -31518,7 +32266,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "EVgo Inc.",
-      "fetched_at": "2027-01-02T14:49:18.558924Z",
+      "fetched_at": "2027-01-02T15:01:44.148569Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001821159.json"
     },
     "going_concern": false,
@@ -31676,7 +32424,7 @@
         "volume": 2040900
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.4700000286102295,
       "ma20": {
@@ -31724,7 +32472,7 @@
       "max_drawdown_3m": -0.39459459981925293,
       "beta": 2.826,
       "beta_reason": null,
-      "market_cap": 462949056,
+      "market_cap": 462949056.0,
       "float_shares": 140044832.0,
       "float_reason": null,
       "short_percent_float": 0.23719999,
@@ -32782,9 +33530,10 @@
     "relative_volume": 0.5749548549583482,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.6x and RSI 55 \u2014 an uptrend that isn't overheated yet. Cash runway is about 15 months, so dilution risk looks lower.",
-    "rating": 4.7,
+    "rating": 4.4,
+    "previous_rating": 4.4,
     "rating_info": {
-      "rating": 4.7,
+      "rating": 4.4,
       "scale": "1-10",
       "blend_before_penalties": 4.71,
       "coverage": 1.0,
@@ -32846,9 +33595,12 @@
         "RSI 55"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.6x",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -32858,7 +33610,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 15.450958587344964,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.4, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.35,
+      "entry_low": 1.34,
+      "entry_high": 1.36,
+      "entry_note": "Price is extended above the 20-day average. Do not chase; the guide waits for a pullback.",
+      "stop": 1.17,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 1.72,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.06,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.0918
+    },
+    "earnings_date": "2027-03-02",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-02",
+      "earnings_reason": null,
+      "days_until": 61
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 5218015.001556873,
+      "reason": null
+    }
   },
   {
     "rank": 24,
@@ -32872,7 +33654,7 @@
     "exchange_name": "NYSE",
     "price": 3.9800000190734863,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1822112,
@@ -32945,7 +33727,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "TURKCELL ILETISIM HIZMETLERI A S",
-      "fetched_at": "2027-01-02T14:49:16.772124Z",
+      "fetched_at": "2027-01-02T15:01:44.197126Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001071321.json"
     },
     "going_concern": false,
@@ -33105,7 +33887,7 @@
         "volume": 1822100
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.9800000190734863,
       "ma20": {
@@ -33153,7 +33935,7 @@
       "max_drawdown_3m": -0.23359073809976583,
       "beta": 0.729,
       "beta_reason": null,
-      "market_cap": 3464896512,
+      "market_cap": 3464896512.0,
       "float_shares": 187637124.0,
       "float_reason": null,
       "short_percent_float": 0.0095999995,
@@ -34211,9 +34993,10 @@
     "relative_volume": 0.4627375357234766,
     "signals_label": "5 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.6,
+    "rating": 4.3,
+    "previous_rating": 4.3,
     "rating_info": {
-      "rating": 4.6,
+      "rating": 4.3,
       "scale": "1-10",
       "blend_before_penalties": 4.6,
       "coverage": 1.0,
@@ -34275,9 +35058,12 @@
         "RSI 45"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.5x",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -34287,7 +35073,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.3, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.98,
+      "entry_low": 3.94,
+      "entry_high": 4.02,
+      "entry_note": "Near the current price",
+      "stop": 3.92,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.34,
+      "target_note": "Recent resistance",
+      "risk_reward": 6.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1064
+    },
+    "earnings_date": "2027-03-04",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-04",
+      "earnings_reason": null,
+      "days_until": 63
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 15671860.341771444,
+      "reason": null
+    }
   },
   {
     "rank": 25,
@@ -34301,7 +35117,7 @@
     "exchange_name": "NYSE",
     "price": 4.170000076293945,
     "price_timestamp": "2026-12-31T21:00:03Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2230955,
@@ -34374,7 +35190,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ASPEN AEROGELS INC",
-      "fetched_at": "2027-01-02T14:49:17.338571Z",
+      "fetched_at": "2027-01-02T15:01:44.315156Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001145986.json"
     },
     "going_concern": false,
@@ -34534,7 +35350,7 @@
         "volume": 2233500
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.170000076293945,
       "ma20": {
@@ -34582,7 +35398,7 @@
       "max_drawdown_3m": -0.34945395077076524,
       "beta": 3.041,
       "beta_reason": null,
-      "market_cap": 392515616,
+      "market_cap": 392515616.0,
       "float_shares": 71314224.0,
       "float_reason": null,
       "short_percent_float": 0.0877,
@@ -35640,9 +36456,10 @@
     "relative_volume": 1.5441003636430677,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.6,
+    "rating": 4.3,
+    "previous_rating": 4.3,
     "rating_info": {
-      "rating": 4.6,
+      "rating": 4.3,
       "scale": "1-10",
       "blend_before_penalties": 4.64,
       "coverage": 1.0,
@@ -35704,9 +36521,12 @@
         "Relative volume 1.5x"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -35716,7 +36536,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.3, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.17,
+      "entry_low": 4.13,
+      "entry_high": 4.21,
+      "entry_note": "Near the current price",
+      "stop": 4.07,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 5.7,
+      "target_note": "Recent resistance",
+      "risk_reward": 15.3,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2406
+    },
+    "earnings_date": "2027-02-24",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-24",
+      "earnings_reason": null,
+      "days_until": 55
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 6031793.910357157,
+      "reason": null
+    }
   },
   {
     "rank": 26,
@@ -35730,7 +36580,7 @@
     "exchange_name": "NYSE",
     "price": 4.340000152587891,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 725030,
@@ -35803,7 +36653,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ARDAGH METAL PACKAGING S.A.",
-      "fetched_at": "2027-01-02T14:49:17.523822Z",
+      "fetched_at": "2027-01-02T15:01:44.367362Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001845097.json"
     },
     "going_concern": false,
@@ -35963,7 +36813,7 @@
         "volume": 725000
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.340000152587891,
       "ma20": {
@@ -36011,7 +36861,7 @@
       "max_drawdown_3m": -0.09812100181185324,
       "beta": 0.515,
       "beta_reason": null,
-      "market_cap": 2594045440,
+      "market_cap": 2594045440.0,
       "float_shares": 142551450.0,
       "float_reason": null,
       "short_percent_float": 0.061300002,
@@ -37069,9 +37919,10 @@
     "relative_volume": 0.5606883964569649,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.6,
+    "rating": 4.3,
+    "previous_rating": 4.3,
     "rating_info": {
-      "rating": 4.6,
+      "rating": 4.3,
       "scale": "1-10",
       "blend_before_penalties": 4.6,
       "coverage": 1.0,
@@ -37131,9 +37982,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.6x",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -37143,7 +37997,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.3, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.34,
+      "entry_low": 4.3,
+      "entry_high": 4.38,
+      "entry_note": "Near the current price",
+      "stop": 4.07,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.87,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 1.96,
+      "risk_reward_label": "fair",
+      "reason": null,
+      "atr": 0.133
+    },
+    "earnings_date": "2027-02-25",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-25",
+      "earnings_reason": null,
+      "days_until": 56
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 5611851.663970947,
+      "reason": null
+    }
   },
   {
     "rank": 27,
@@ -37157,7 +38041,7 @@
     "exchange_name": "NYSE",
     "price": 4.360000133514404,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 11505398,
@@ -37230,7 +38114,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "GERDAU S.A.",
-      "fetched_at": "2027-01-02T14:49:18.005194Z",
+      "fetched_at": "2027-01-02T15:01:44.435125Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001073404.json"
     },
     "going_concern": false,
@@ -37390,7 +38274,7 @@
         "volume": 11505400
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.360000133514404,
       "ma20": {
@@ -37438,7 +38322,7 @@
       "max_drawdown_3m": -0.2161699159576853,
       "beta": 0.822,
       "beta_reason": null,
-      "market_cap": 8551687168,
+      "market_cap": 8551687168.0,
       "float_shares": 1257846557.0,
       "float_reason": null,
       "short_percent_float": 0.036,
@@ -38496,9 +39380,10 @@
     "relative_volume": 0.7061379596053621,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.6,
+    "rating": 4.3,
+    "previous_rating": 4.3,
     "rating_info": {
-      "rating": 4.6,
+      "rating": 4.3,
       "scale": "1-10",
       "blend_before_penalties": 4.61,
       "coverage": 1.0,
@@ -38560,9 +39445,12 @@
         "RSI 49"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.7x",
         "Price versus moving averages"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -38572,7 +39460,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.3, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.36,
+      "entry_low": 4.32,
+      "entry_high": 4.4,
+      "entry_note": "Near the current price",
+      "stop": 4.12,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.84,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1193
+    },
+    "earnings_date": "2027-02-16",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-16",
+      "earnings_reason": null,
+      "days_until": 47
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 71039298.84207249,
+      "reason": null
+    }
   },
   {
     "rank": 28,
@@ -38586,7 +39504,7 @@
     "exchange_name": "NYSE American",
     "price": 1.9800000190734863,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 26689915,
@@ -38659,7 +39577,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "DENISON MINES CORP.",
-      "fetched_at": "2027-01-02T14:49:18.523257Z",
+      "fetched_at": "2027-01-02T15:01:44.527044Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001063259.json"
     },
     "going_concern": false,
@@ -38819,7 +39737,7 @@
         "volume": 26783400
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.9800000190734863,
       "ma20": {
@@ -38867,7 +39785,7 @@
       "max_drawdown_3m": -0.3800738288193336,
       "beta": 1.789,
       "beta_reason": null,
-      "market_cap": 1792781824,
+      "market_cap": 1792781824.0,
       "float_shares": 902366894.0,
       "float_reason": null,
       "short_percent_float": null,
@@ -39925,9 +40843,10 @@
     "relative_volume": 1.1186219391635457,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is about 82 months, so dilution risk looks lower.",
-    "rating": 4.6,
+    "rating": 4.3,
+    "previous_rating": 4.3,
     "rating_info": {
-      "rating": 4.6,
+      "rating": 4.3,
       "scale": "1-10",
       "blend_before_penalties": 4.61,
       "coverage": 1.0,
@@ -39989,9 +40908,12 @@
         "RSI 49"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Position in the 52-week range",
         "Price versus moving averages"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -40001,7 +40923,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 81.7687867582321,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.3, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.98,
+      "entry_low": 1.96,
+      "entry_high": 2.0,
+      "entry_note": "Near the current price",
+      "stop": 1.91,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 2.12,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1043
+    },
+    "earnings_date": "2027-03-10",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-10",
+      "earnings_reason": null,
+      "days_until": 69
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 47407556.25668049,
+      "reason": null
+    }
   },
   {
     "rank": 29,
@@ -40015,7 +40967,7 @@
     "exchange_name": "NYSE American",
     "price": 4.730000019073486,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 15173143,
@@ -40087,7 +41039,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "B2GOLD CORP",
-      "fetched_at": "2027-01-02T14:49:19.686490Z",
+      "fetched_at": "2027-01-02T15:01:44.558261Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001429937.json"
     },
     "going_concern": false,
@@ -40245,7 +41197,7 @@
         "volume": 15413100
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.730000019073486,
       "ma20": {
@@ -40293,7 +41245,7 @@
       "max_drawdown_3m": -0.2746478499199374,
       "beta": 1.325,
       "beta_reason": null,
-      "market_cap": 6230453248,
+      "market_cap": 6230453248.0,
       "float_shares": 1309343566.0,
       "float_reason": null,
       "short_percent_float": null,
@@ -41351,9 +42303,10 @@
     "relative_volume": 0.6543619103524763,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.6,
+    "rating": 4.3,
+    "previous_rating": 4.3,
     "rating_info": {
-      "rating": 4.6,
+      "rating": 4.3,
       "scale": "1-10",
       "blend_before_penalties": 4.62,
       "coverage": 1.0,
@@ -41413,9 +42366,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.7x",
         "Breakout status"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -41425,7 +42381,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.3, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.73,
+      "entry_low": 4.68,
+      "entry_high": 4.78,
+      "entry_note": "Near the current price",
+      "stop": 4.67,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 5.15,
+      "target_note": "Recent resistance",
+      "risk_reward": 7.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1443
+    },
+    "earnings_date": "2027-02-17",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-17",
+      "earnings_reason": null,
+      "days_until": 48
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 111412296.6825978,
+      "reason": null
+    }
   },
   {
     "rank": 30,
@@ -41439,7 +42425,7 @@
     "exchange_name": "NasdaqCM",
     "price": 1.5700000524520874,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 3986564,
@@ -41512,7 +42498,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "VERRA MOBILITY CORPORATION",
-      "fetched_at": "2027-01-02T14:49:17.670457Z",
+      "fetched_at": "2027-01-02T15:01:44.600442Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001682745.json"
     },
     "going_concern": false,
@@ -41672,7 +42658,7 @@
         "volume": 4042900
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.5700000524520874,
       "ma20": {
@@ -41720,7 +42706,7 @@
       "max_drawdown_3m": -0.6047903933014371,
       "beta": 0.585,
       "beta_reason": null,
-      "market_cap": 238654672,
+      "market_cap": 238654672.0,
       "float_shares": 150378283.0,
       "float_reason": null,
       "short_percent_float": 0.059299998,
@@ -42778,9 +43764,10 @@
     "relative_volume": 0.8840624289321306,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.5,
+    "rating": 4.2,
+    "previous_rating": 4.2,
     "rating_info": {
-      "rating": 4.5,
+      "rating": 4.2,
       "scale": "1-10",
       "blend_before_penalties": 4.55,
       "coverage": 1.0,
@@ -42840,9 +43827,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Position in the 52-week range",
         "Price versus moving averages"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -42852,7 +43842,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.2, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.5,
+      "entry_low": 1.48,
+      "entry_high": 1.51,
+      "entry_note": "On a pullback toward the 20-day average",
+      "stop": 1.33,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 1.82,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 1.88,
+      "risk_reward_label": "fair",
+      "reason": null,
+      "atr": 0.0964
+    },
+    "earnings_date": "2027-02-23",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-23",
+      "earnings_reason": null,
+      "days_until": 54
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 7179756.773201624,
+      "reason": null
+    }
   },
   {
     "rank": 31,
@@ -42866,7 +43886,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.8399999141693115,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 3736551,
@@ -42939,7 +43959,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
-      "fetched_at": "2027-01-02T14:49:18.236621Z",
+      "fetched_at": "2027-01-02T15:01:44.651655Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001801170.json"
     },
     "going_concern": false,
@@ -43097,7 +44117,7 @@
         "volume": 3737200
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.8399999141693115,
       "ma20": {
@@ -43145,7 +44165,7 @@
       "max_drawdown_3m": -0.253521087572539,
       "beta": 2.503,
       "beta_reason": null,
-      "market_cap": 2056015744,
+      "market_cap": 2056015744.0,
       "float_shares": 416514516.0,
       "float_reason": null,
       "short_percent_float": 0.052699998,
@@ -44203,9 +45223,10 @@
     "relative_volume": 0.9344199172227103,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.5,
+    "rating": 4.2,
+    "previous_rating": 4.2,
     "rating_info": {
-      "rating": 4.5,
+      "rating": 4.2,
       "scale": "1-10",
       "blend_before_penalties": 4.47,
       "coverage": 1.0,
@@ -44265,9 +45286,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Relative volume 0.9x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -44277,7 +45301,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.2, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.84,
+      "entry_low": 3.8,
+      "entry_high": 3.88,
+      "entry_note": "Near the current price",
+      "stop": 3.46,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.6,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1906
+    },
+    "earnings_date": "2027-02-25",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-25",
+      "earnings_reason": null,
+      "days_until": 56
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 15358028.456721306,
+      "reason": null
+    }
   },
   {
     "rank": 32,
@@ -44291,7 +45345,7 @@
     "exchange_name": "NYSE",
     "price": 3.880000114440918,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 4387774,
@@ -44364,7 +45418,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "COURSERA, INC.",
-      "fetched_at": "2027-01-02T14:49:17.769007Z",
+      "fetched_at": "2027-01-02T15:01:44.700921Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001651562.json"
     },
     "going_concern": false,
@@ -44522,7 +45576,7 @@
         "volume": 4387800
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.880000114440918,
       "ma20": {
@@ -44570,7 +45624,7 @@
       "max_drawdown_3m": -0.34914609503391747,
       "beta": 1.199,
       "beta_reason": null,
-      "market_cap": 982804032,
+      "market_cap": 982804032.0,
       "float_shares": 194248171.0,
       "float_reason": null,
       "short_percent_float": 0.1234,
@@ -45628,9 +46682,10 @@
     "relative_volume": 0.7099345206024688,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.5,
+    "rating": 4.2,
+    "previous_rating": 4.2,
     "rating_info": {
-      "rating": 4.5,
+      "rating": 4.2,
       "scale": "1-10",
       "blend_before_penalties": 4.49,
       "coverage": 1.0,
@@ -45692,9 +46747,12 @@
         "RSI 50"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Position in the 52-week range",
         "Relative volume 0.7x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -45704,7 +46762,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.2, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.88,
+      "entry_low": 3.84,
+      "entry_high": 3.92,
+      "entry_note": "Near the current price",
+      "stop": 3.65,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.34,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1571
+    },
+    "earnings_date": "2027-02-04",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-04",
+      "earnings_reason": null,
+      "days_until": 35
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 23980612.307310104,
+      "reason": null
+    }
   },
   {
     "rank": 33,
@@ -45718,7 +46806,7 @@
     "exchange_name": "NasdaqGS",
     "price": 2.9100000858306885,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 36488859,
@@ -45791,7 +46879,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "JETBLUE AIRWAYS CORP",
-      "fetched_at": "2027-01-02T14:49:20.158546Z",
+      "fetched_at": "2027-01-02T15:01:44.774447Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001158463.json"
     },
     "going_concern": false,
@@ -45949,7 +47037,7 @@
         "volume": 36791200
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.9100000858306885,
       "ma20": {
@@ -45997,7 +47085,7 @@
       "max_drawdown_3m": -0.4289157033503037,
       "beta": 1.753,
       "beta_reason": null,
-      "market_cap": 1098093824,
+      "market_cap": 1098093824.0,
       "float_shares": 337801606.0,
       "float_reason": null,
       "short_percent_float": 0.3196,
@@ -47055,9 +48143,10 @@
     "relative_volume": 1.9599554926862321,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is about 41 months, so dilution risk looks lower.",
-    "rating": 4.5,
+    "rating": 4.2,
+    "previous_rating": 4.2,
     "rating_info": {
-      "rating": 4.5,
+      "rating": 4.2,
       "scale": "1-10",
       "blend_before_penalties": 4.46,
       "coverage": 1.0,
@@ -47119,9 +48208,12 @@
         "Relative volume 2.0x"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -47131,7 +48223,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 41.19604395604395,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.2, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.91,
+      "entry_low": 2.88,
+      "entry_high": 2.94,
+      "entry_note": "Near the current price",
+      "stop": 2.5,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.08,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.85,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2057
+    },
+    "earnings_date": "2027-01-26",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-01-26",
+      "earnings_reason": null,
+      "days_until": 26
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 54624911.41116619,
+      "reason": null
+    }
   },
   {
     "rank": 34,
@@ -47145,7 +48267,7 @@
     "exchange_name": "NasdaqGM",
     "price": 2.390000104904175,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1024515,
@@ -47218,7 +48340,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "CERUS CORP",
-      "fetched_at": "2027-01-02T14:49:16.542392Z",
+      "fetched_at": "2027-01-02T15:01:44.834646Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001020214.json"
     },
     "going_concern": false,
@@ -47376,7 +48498,7 @@
         "volume": 1024500
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.390000104904175,
       "ma20": {
@@ -47424,7 +48546,7 @@
       "max_drawdown_3m": -0.24180328669774842,
       "beta": 1.848,
       "beta_reason": null,
-      "market_cap": 482670496,
+      "market_cap": 482670496.0,
       "float_shares": 195806699.0,
       "float_reason": null,
       "short_percent_float": 0.060500003,
@@ -48482,9 +49604,10 @@
     "relative_volume": 0.48593730483850317,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.5x and RSI 52 \u2014 an uptrend that isn't overheated yet. Cash runway is about 54 months, so dilution risk looks lower.",
-    "rating": 4.4,
+    "rating": 4.1,
+    "previous_rating": 4.1,
     "rating_info": {
-      "rating": 4.4,
+      "rating": 4.1,
       "scale": "1-10",
       "blend_before_penalties": 4.44,
       "coverage": 1.0,
@@ -48546,9 +49669,12 @@
         "RSI 52"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.5x",
         "Price versus moving averages"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -48558,7 +49684,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 54.07658157602663,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.1, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.39,
+      "entry_low": 2.37,
+      "entry_high": 2.41,
+      "entry_note": "Near the current price",
+      "stop": 2.33,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 2.64,
+      "target_note": "Recent resistance",
+      "risk_reward": 4.17,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1043
+    },
+    "earnings_date": "2027-03-01",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-01",
+      "earnings_reason": null,
+      "days_until": 60
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 5038829.254502455,
+      "reason": null
+    }
   },
   {
     "rank": 35,
@@ -48572,7 +49728,7 @@
     "exchange_name": "NYSE",
     "price": 2.869999885559082,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1751300,
@@ -48645,7 +49801,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Brandywine Realty Trust",
-      "fetched_at": "2027-01-02T14:49:18.395478Z",
+      "fetched_at": "2027-01-02T15:01:44.917991Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000790816.json"
     },
     "going_concern": false,
@@ -48805,7 +49961,7 @@
         "volume": 1751300
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.869999885559082,
       "ma20": {
@@ -48853,7 +50009,7 @@
       "max_drawdown_3m": -0.15384615384615385,
       "beta": 1.283,
       "beta_reason": null,
-      "market_cap": 489510592,
+      "market_cap": 489510592.0,
       "float_shares": 162034737.0,
       "float_reason": null,
       "short_percent_float": 0.0499,
@@ -49911,9 +51067,10 @@
     "relative_volume": 0.6985185116246914,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.4,
+    "rating": 4.1,
+    "previous_rating": 4.1,
     "rating_info": {
-      "rating": 4.4,
+      "rating": 4.1,
       "scale": "1-10",
       "blend_before_penalties": 4.36,
       "coverage": 1.0,
@@ -49975,9 +51132,12 @@
         "Position in the 52-week range"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.7x",
         "Price versus moving averages"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -49987,7 +51147,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.1, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.87,
+      "entry_low": 2.84,
+      "entry_high": 2.9,
+      "entry_note": "Near the current price",
+      "stop": 2.71,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 3.2,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.06,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.0814
+    },
+    "earnings_date": "2027-02-03",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-03",
+      "earnings_reason": null,
+      "days_until": 34
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 7195558.479744594,
+      "reason": null
+    }
   },
   {
     "rank": 36,
@@ -50001,7 +51191,7 @@
     "exchange_name": "NYSE American",
     "price": 2.0799999237060547,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 5550007,
@@ -50074,7 +51264,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "AMERICAS GOLD AND SILVER CORPORATION",
-      "fetched_at": "2027-01-02T14:49:17.063242Z",
+      "fetched_at": "2027-01-02T15:01:44.972687Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001286973.json"
     },
     "going_concern": false,
@@ -50235,7 +51425,7 @@
         "volume": 5588700
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.0799999237060547,
       "ma20": {
@@ -50283,7 +51473,7 @@
       "max_drawdown_3m": -0.6062639657556232,
       "beta": 2.274,
       "beta_reason": null,
-      "market_cap": 711087808,
+      "market_cap": 711087808.0,
       "float_shares": 284161648.0,
       "float_reason": null,
       "short_percent_float": 0.0975,
@@ -51341,9 +52531,10 @@
     "relative_volume": 0.8455650212726469,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is about 9 months, so dilution risk looks moderate.",
-    "rating": 4.3,
+    "rating": 4.0,
+    "previous_rating": 4.0,
     "rating_info": {
-      "rating": 4.3,
+      "rating": 4.0,
       "scale": "1-10",
       "blend_before_penalties": 4.33,
       "coverage": 1.0,
@@ -51405,9 +52596,12 @@
         "RSI 45"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Position in the 52-week range",
         "Price versus moving averages"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -51417,7 +52611,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 8.791888466413182,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 4.0, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.08,
+      "entry_low": 2.06,
+      "entry_high": 2.1,
+      "entry_note": "Near the current price",
+      "stop": 1.87,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 2.5,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1379
+    },
+    "earnings_date": "2027-03-30",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-30",
+      "earnings_reason": null,
+      "days_until": 89
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 13747606.96240743,
+      "reason": null
+    }
   },
   {
     "rank": 37,
@@ -51431,7 +52655,7 @@
     "exchange_name": "NYSE",
     "price": 2.559999942779541,
     "price_timestamp": "2026-12-31T21:00:03Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 10072980,
@@ -51504,7 +52728,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "AMBEV S.A.",
-      "fetched_at": "2027-01-02T14:49:16.692638Z",
+      "fetched_at": "2027-01-02T15:01:45.005150Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001565025.json"
     },
     "going_concern": null,
@@ -51664,7 +52888,7 @@
         "volume": 10074000
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.559999942779541,
       "ma20": {
@@ -51712,7 +52936,7 @@
       "max_drawdown_3m": -0.21621620228804617,
       "beta": 0.203,
       "beta_reason": null,
-      "market_cap": 39459905536,
+      "market_cap": 39459905536.0,
       "float_shares": 4044823694.0,
       "float_reason": null,
       "short_percent_float": null,
@@ -52770,9 +53994,10 @@
     "relative_volume": 0.5442173440781835,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.2,
+    "rating": 3.9,
+    "previous_rating": 3.9,
     "rating_info": {
-      "rating": 4.2,
+      "rating": 3.9,
       "scale": "1-10",
       "blend_before_penalties": 4.17,
       "coverage": 1.0,
@@ -52832,9 +54057,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Relative volume 0.5x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -52844,7 +54072,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.9, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.56,
+      "entry_low": 2.53,
+      "entry_high": 2.59,
+      "entry_note": "Near the current price",
+      "stop": 2.53,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 2.88,
+      "target_note": "Recent resistance",
+      "risk_reward": 10.67,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.0699
+    },
+    "earnings_date": "2027-02-18",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-18",
+      "earnings_reason": null,
+      "days_until": 49
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 47388124.80745952,
+      "reason": null
+    }
   },
   {
     "rank": 38,
@@ -52858,7 +54116,7 @@
     "exchange_name": "NYSE",
     "price": 1.3899999856948853,
     "price_timestamp": "2026-12-31T21:00:03Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 3577673,
@@ -52931,7 +54189,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "3D SYSTEMS CORP",
-      "fetched_at": "2027-01-02T14:49:19.611219Z",
+      "fetched_at": "2027-01-02T15:01:45.052011Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000910638.json"
     },
     "going_concern": false,
@@ -53089,7 +54347,7 @@
         "volume": 3578200
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.3899999856948853,
       "ma20": {
@@ -53137,7 +54395,7 @@
       "max_drawdown_3m": -0.6984126999144531,
       "beta": 2.964,
       "beta_reason": null,
-      "market_cap": 251988736,
+      "market_cap": 251988736.0,
       "float_shares": 160139951.0,
       "float_reason": null,
       "short_percent_float": 0.19409999,
@@ -54195,9 +55453,10 @@
     "relative_volume": 0.9403390252170919,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is about 47 months, so dilution risk looks lower.",
-    "rating": 4.2,
+    "rating": 3.9,
+    "previous_rating": 3.9,
     "rating_info": {
-      "rating": 4.2,
+      "rating": 3.9,
       "scale": "1-10",
       "blend_before_penalties": 4.17,
       "coverage": 1.0,
@@ -54259,9 +55518,12 @@
         "RSI 45"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Position in the 52-week range",
         "Price versus moving averages"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -54271,7 +55533,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 46.65584847446006,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.9, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.32,
+      "entry_low": 1.31,
+      "entry_high": 1.33,
+      "entry_note": "On a pullback toward the 20-day average",
+      "stop": 1.19,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 1.62,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.31,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1221
+    },
+    "earnings_date": "2027-03-08",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-08",
+      "earnings_reason": null,
+      "days_until": 67
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 5289260.378899178,
+      "reason": null
+    }
   },
   {
     "rank": 39,
@@ -54285,7 +55577,7 @@
     "exchange_name": "NasdaqGS",
     "price": 1.090000033378601,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 9186963,
@@ -54358,7 +55650,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Enovix Corporation",
-      "fetched_at": "2027-01-02T14:49:17.010763Z",
+      "fetched_at": "2027-01-02T15:01:45.100220Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001828318.json"
     },
     "going_concern": false,
@@ -54518,7 +55810,7 @@
         "volume": 9207200
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.090000033378601,
       "ma20": {
@@ -54566,7 +55858,7 @@
       "max_drawdown_3m": -0.7017045573847107,
       "beta": 2.565,
       "beta_reason": null,
-      "market_cap": 231602160,
+      "market_cap": 231602160.0,
       "float_shares": 188016961.0,
       "float_reason": null,
       "short_percent_float": 0.2792,
@@ -55624,9 +56916,10 @@
     "relative_volume": 1.304859872686689,
     "signals_label": "2 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is about 7 months, so dilution risk looks moderate.",
-    "rating": 4.1,
+    "rating": 3.8,
+    "previous_rating": 3.8,
     "rating_info": {
-      "rating": 4.1,
+      "rating": 3.8,
       "scale": "1-10",
       "blend_before_penalties": 4.07,
       "coverage": 1.0,
@@ -55686,9 +56979,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -55698,7 +56994,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 6.894757340436918,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.8, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.09,
+      "entry_low": 1.08,
+      "entry_high": 1.1,
+      "entry_note": "Near the current price",
+      "stop": 1.03,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 1.47,
+      "target_note": "Recent resistance",
+      "risk_reward": 6.33,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.125
+    },
+    "earnings_date": "2027-02-24",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-24",
+      "earnings_reason": null,
+      "days_until": 55
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 7691131.068855524,
+      "reason": null
+    }
   },
   {
     "rank": 40,
@@ -55712,7 +57038,7 @@
     "exchange_name": "NYSE",
     "price": 1.840000033378601,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 15573363,
@@ -55785,7 +57111,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "MEDICAL PROPERTIES TRUST INC",
-      "fetched_at": "2027-01-02T14:49:18.653161Z",
+      "fetched_at": "2027-01-02T15:01:45.162681Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001287865.json"
     },
     "going_concern": false,
@@ -55945,7 +57271,7 @@
         "volume": 15586100
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.840000033378601,
       "ma20": {
@@ -55993,7 +57319,7 @@
       "max_drawdown_3m": -0.5468277867278786,
       "beta": 1.561,
       "beta_reason": null,
-      "market_cap": 1083575936,
+      "market_cap": 1083575936.0,
       "float_shares": 481643643.0,
       "float_reason": null,
       "short_percent_float": 0.3655,
@@ -57051,9 +58377,10 @@
     "relative_volume": 0.7605800267936905,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is about 87 months, so dilution risk looks lower.",
-    "rating": 4.1,
+    "rating": 3.8,
+    "previous_rating": 3.8,
     "rating_info": {
-      "rating": 4.1,
+      "rating": 3.8,
       "scale": "1-10",
       "blend_before_penalties": 4.06,
       "coverage": 1.0,
@@ -57113,9 +58440,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -57125,7 +58455,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 87.03295602777193,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.8, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.84,
+      "entry_low": 1.82,
+      "entry_high": 1.86,
+      "entry_note": "Near the current price",
+      "stop": 1.58,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 2.35,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 1.96,
+      "risk_reward_label": "fair",
+      "reason": null,
+      "atr": 0.1279
+    },
+    "earnings_date": "2027-02-18",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-18",
+      "earnings_reason": null,
+      "days_until": 49
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 37705992.150673866,
+      "reason": null
+    }
   },
   {
     "rank": 41,
@@ -57139,7 +58499,7 @@
     "exchange_name": "NasdaqGS",
     "price": 4.059999942779541,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1958849,
@@ -57212,7 +58572,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "LegalZoom.com, Inc.",
-      "fetched_at": "2027-01-02T14:49:18.798935Z",
+      "fetched_at": "2027-01-02T15:01:45.227305Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001286139.json"
     },
     "going_concern": false,
@@ -57372,7 +58732,7 @@
         "volume": 1959700
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.059999942779541,
       "ma20": {
@@ -57420,7 +58780,7 @@
       "max_drawdown_3m": -0.45786517455923703,
       "beta": 1.2,
       "beta_reason": null,
-      "market_cap": 670546240,
+      "market_cap": 670546240.0,
       "float_shares": 110712801.0,
       "float_reason": null,
       "short_percent_float": 0.1099,
@@ -58478,9 +59838,10 @@
     "relative_volume": 0.9458376771303911,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.1,
+    "rating": 3.8,
+    "previous_rating": 3.8,
     "rating_info": {
-      "rating": 4.1,
+      "rating": 3.8,
       "scale": "1-10",
       "blend_before_penalties": 4.12,
       "coverage": 1.0,
@@ -58540,9 +59901,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -58552,7 +59916,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.8, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.06,
+      "entry_low": 4.02,
+      "entry_high": 4.1,
+      "entry_note": "Near the current price",
+      "stop": 3.82,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.74,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.83,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1753
+    },
+    "earnings_date": "2027-02-17",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-17",
+      "earnings_reason": null,
+      "days_until": 48
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 8411995.081443787,
+      "reason": null
+    }
   },
   {
     "rank": 42,
@@ -58566,7 +59960,7 @@
     "exchange_name": "NYSE American",
     "price": 3.880000114440918,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 3476021,
@@ -58639,7 +60033,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Avino Silver & Gold Mines Ltd.",
-      "fetched_at": "2027-01-02T14:49:19.200117Z",
+      "fetched_at": "2027-01-02T15:01:45.272567Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000316888.json"
     },
     "going_concern": false,
@@ -58797,7 +60191,7 @@
         "volume": 3504700
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.880000114440918,
       "ma20": {
@@ -58845,7 +60239,7 @@
       "max_drawdown_3m": -0.3835125261192257,
       "beta": 3.019,
       "beta_reason": null,
-      "market_cap": 658120000,
+      "market_cap": 658120000.0,
       "float_shares": 158580088.0,
       "float_reason": null,
       "short_percent_float": 0.08,
@@ -59903,9 +61297,10 @@
     "relative_volume": 0.8870472423672816,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.0,
+    "rating": 3.7,
+    "previous_rating": 3.7,
     "rating_info": {
-      "rating": 4.0,
+      "rating": 3.7,
       "scale": "1-10",
       "blend_before_penalties": 3.99,
       "coverage": 1.0,
@@ -59967,9 +61362,12 @@
         "RSI 47"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -59979,7 +61377,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.7, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.88,
+      "entry_low": 3.84,
+      "entry_high": 3.92,
+      "entry_note": "Near the current price",
+      "stop": 3.72,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.29,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.56,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1957
+    },
+    "earnings_date": "2027-03-09",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-09",
+      "earnings_reason": null,
+      "days_until": 68
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 15329776.98548635,
+      "reason": null
+    }
   },
   {
     "rank": 43,
@@ -59993,7 +61421,7 @@
     "exchange_name": "NasdaqCM",
     "price": 2.265000104904175,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 2222801,
@@ -60065,7 +61493,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "URANIUM ROYALTY CORP.",
-      "fetched_at": "2027-01-02T14:49:19.653366Z",
+      "fetched_at": "2027-01-02T15:01:45.298723Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002143673.json"
     },
     "going_concern": false,
@@ -60225,7 +61653,7 @@
         "volume": 2224200
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.265000104904175,
       "ma20": {
@@ -60273,7 +61701,7 @@
       "max_drawdown_3m": -0.5495282854419359,
       "beta": 1.561,
       "beta_reason": null,
-      "market_cap": 863125120,
+      "market_cap": 863125120.0,
       "float_shares": 211421820.0,
       "float_reason": null,
       "short_percent_float": null,
@@ -61331,9 +62759,10 @@
     "relative_volume": 0.3249760502693523,
     "signals_label": "5 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 4.0,
+    "rating": 3.7,
+    "previous_rating": 3.7,
     "rating_info": {
-      "rating": 4.0,
+      "rating": 3.7,
       "scale": "1-10",
       "blend_before_penalties": 4.03,
       "coverage": 1.0,
@@ -61393,9 +62822,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Relative volume 0.3x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -61405,7 +62837,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.7, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.27,
+      "entry_low": 2.24,
+      "entry_high": 2.29,
+      "entry_note": "Near the current price",
+      "stop": 2.14,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 2.69,
+      "target_note": "Recent resistance",
+      "risk_reward": 3.23,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1729
+    },
+    "earnings_date": "2027-03-12",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-12",
+      "earnings_reason": null,
+      "days_until": 71
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 15502106.167984804,
+      "reason": null
+    }
   },
   {
     "rank": 44,
@@ -61419,7 +62881,7 @@
     "exchange_name": "NasdaqGM",
     "price": 2.9700000286102295,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 4273666,
@@ -61489,7 +62951,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "XANADU QUANTUM TECHNOLOGIES LIMITED",
-      "fetched_at": "2027-01-02T14:49:19.388196Z",
+      "fetched_at": "2027-01-02T15:01:45.328370Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002097163.json"
     },
     "going_concern": false,
@@ -61647,7 +63109,7 @@
         "volume": 4287400
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.9700000286102295,
       "ma20": {
@@ -61694,7 +63156,7 @@
       "max_drawdown_3m": -0.6640316073304384,
       "beta": null,
       "beta_reason": "beta not reported",
-      "market_cap": 936682048,
+      "market_cap": 936682048.0,
       "float_shares": 136642041.0,
       "float_reason": null,
       "short_percent_float": 0.078,
@@ -62752,9 +64214,10 @@
     "relative_volume": 0.4961554529382924,
     "signals_label": "1 of 9 signals present",
     "setup_summary": "Price is above its 50-day average with relative volume 0.5x and RSI 49 \u2014 an uptrend that isn't overheated yet. Cash runway is about 113 months, so dilution risk looks lower.",
-    "rating": 3.9,
+    "rating": 3.6,
+    "previous_rating": 3.6,
     "rating_info": {
-      "rating": 3.9,
+      "rating": 3.6,
       "scale": "1-10",
       "blend_before_penalties": 3.95,
       "coverage": 1.0,
@@ -62816,9 +64279,12 @@
         "RSI 49"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.5x",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -62828,7 +64294,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 113.09137171286426,
-    "ma50_above": true
+    "ma50_above": true,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.6, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.97,
+      "entry_low": 2.94,
+      "entry_high": 3.0,
+      "entry_note": "Near the current price",
+      "stop": 2.38,
+      "stop_note": "Stop tightened so the planned loss stays sensible versus the entry",
+      "target": 4.16,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.02,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.3379
+    },
+    "earnings_date": "2027-03-03",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-03",
+      "earnings_reason": null,
+      "days_until": 62
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 25664492.947227955,
+      "reason": null
+    }
   },
   {
     "rank": 45,
@@ -62842,7 +64338,7 @@
     "exchange_name": "NasdaqGS",
     "price": 1.6699999570846558,
     "price_timestamp": "2026-12-31T21:00:00Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 6980067,
@@ -62915,7 +64411,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Tilray Brands, Inc.",
-      "fetched_at": "2027-01-02T14:49:18.994646Z",
+      "fetched_at": "2027-01-02T15:01:45.402557Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001731348.json"
     },
     "going_concern": false,
@@ -63073,7 +64569,7 @@
         "volume": 7061700
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.6699999570846558,
       "ma20": {
@@ -63121,7 +64617,7 @@
       "max_drawdown_3m": -0.5582010662104168,
       "beta": 2.097,
       "beta_reason": null,
-      "market_cap": 246805152,
+      "market_cap": 246805152.0,
       "float_shares": 144364450.0,
       "float_reason": null,
       "short_percent_float": 0.1495,
@@ -64179,9 +65675,10 @@
     "relative_volume": 1.4300391174773108,
     "signals_label": "2 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is about 39 months, so dilution risk looks lower.",
-    "rating": 3.9,
+    "rating": 3.6,
+    "previous_rating": 3.6,
     "rating_info": {
-      "rating": 3.9,
+      "rating": 3.6,
       "scale": "1-10",
       "blend_before_penalties": 3.92,
       "coverage": 1.0,
@@ -64243,9 +65740,12 @@
         "Relative volume 1.4x"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -64255,7 +65755,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 38.8568043044556,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.6, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.67,
+      "entry_low": 1.65,
+      "entry_high": 1.69,
+      "entry_note": "Near the current price",
+      "stop": 1.43,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 2.21,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.25,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1186
+    },
+    "earnings_date": "2027-01-07",
+    "earnings_warning": {
+      "warning": true,
+      "earnings_date": "2027-01-07",
+      "earnings_reason": "Earnings around 2027-01-07, within about 2 weeks.",
+      "days_until": 7
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 8246654.621412357,
+      "reason": null
+    }
   },
   {
     "rank": 46,
@@ -64269,7 +65799,7 @@
     "exchange_name": "NYSE",
     "price": 3.7899999618530273,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1228903,
@@ -64342,7 +65872,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Evolent Health, Inc.",
-      "fetched_at": "2027-01-02T14:49:19.537414Z",
+      "fetched_at": "2027-01-02T15:01:45.468212Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001628908.json"
     },
     "going_concern": false,
@@ -64502,7 +66032,7 @@
         "volume": 1228900
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.7899999618530273,
       "ma20": {
@@ -64550,7 +66080,7 @@
       "max_drawdown_3m": -0.312625205594227,
       "beta": 1.025,
       "beta_reason": null,
-      "market_cap": 428669920,
+      "market_cap": 428669920.0,
       "float_shares": 110922582.0,
       "float_reason": null,
       "short_percent_float": 0.0945,
@@ -65608,9 +67138,10 @@
     "relative_volume": 0.6567408254551867,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 3.9,
+    "rating": 3.6,
+    "previous_rating": 3.6,
     "rating_info": {
-      "rating": 3.9,
+      "rating": 3.6,
       "scale": "1-10",
       "blend_before_penalties": 3.87,
       "coverage": 1.0,
@@ -65670,9 +67201,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Relative volume 0.7x",
         "Price versus moving averages"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -65682,7 +67216,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.6, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.79,
+      "entry_low": 3.75,
+      "entry_high": 3.83,
+      "entry_note": "Near the current price",
+      "stop": 3.65,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.26,
+      "target_note": "Recent resistance",
+      "risk_reward": 3.36,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2531
+    },
+    "earnings_date": "2027-02-23",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-23",
+      "earnings_reason": null,
+      "days_until": 54
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 7091885.828619003,
+      "reason": null
+    }
   },
   {
     "rank": 47,
@@ -65696,7 +67260,7 @@
     "exchange_name": "NYSE",
     "price": 1.8700000047683716,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1680238,
@@ -65769,7 +67333,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "ENERGY CO OF MINAS GERAIS",
-      "fetched_at": "2027-01-02T14:49:19.046982Z",
+      "fetched_at": "2027-01-02T15:01:45.518368Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001157557.json"
     },
     "going_concern": false,
@@ -65927,7 +67491,7 @@
         "volume": 1680200
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 1.8700000047683716,
       "ma20": {
@@ -65975,7 +67539,7 @@
       "max_drawdown_3m": -0.2697095347656655,
       "beta": 0.086,
       "beta_reason": null,
-      "market_cap": 5349475328,
+      "market_cap": 5349475328.0,
       "float_shares": 2373078656.0,
       "float_reason": null,
       "short_percent_float": 0.0,
@@ -67033,9 +68597,10 @@
     "relative_volume": 0.3987135109823005,
     "signals_label": "4 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 3.9,
+    "rating": 3.6,
+    "previous_rating": 3.6,
     "rating_info": {
-      "rating": 3.9,
+      "rating": 3.6,
       "scale": "1-10",
       "blend_before_penalties": 3.94,
       "coverage": 1.0,
@@ -67097,9 +68662,12 @@
         "RSI 49"
       ],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Relative volume 0.4x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -67109,7 +68677,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.6, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 1.87,
+      "entry_low": 1.85,
+      "entry_high": 1.89,
+      "entry_note": "Near the current price",
+      "stop": 1.84,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 1.99,
+      "target_note": "Recent resistance",
+      "risk_reward": 4.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.0618
+    },
+    "earnings_date": "2027-03-18",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-18",
+      "earnings_reason": null,
+      "days_until": 77
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 7880279.753427505,
+      "reason": null
+    }
   },
   {
     "rank": 48,
@@ -67123,7 +68721,7 @@
     "exchange_name": "NasdaqCM",
     "price": 2.5999999046325684,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 4529270,
@@ -67196,7 +68794,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "KOPIN CORPORATION",
-      "fetched_at": "2027-01-02T14:49:20.000040Z",
+      "fetched_at": "2027-01-02T15:01:45.676344Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000771266.json"
     },
     "going_concern": false,
@@ -67354,7 +68952,7 @@
         "volume": 4529400
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 2.5999999046325684,
       "ma20": {
@@ -67402,7 +69000,7 @@
       "max_drawdown_3m": -0.5498981452490702,
       "beta": 3.762,
       "beta_reason": null,
-      "market_cap": 483614592,
+      "market_cap": 483614592.0,
       "float_shares": 170752925.0,
       "float_reason": null,
       "short_percent_float": 0.1427,
@@ -68460,9 +70058,10 @@
     "relative_volume": 1.3236970231867624,
     "signals_label": "2 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is about 85 months, so dilution risk looks lower.",
-    "rating": 3.9,
+    "rating": 3.6,
+    "previous_rating": 3.6,
     "rating_info": {
-      "rating": 3.9,
+      "rating": 3.6,
       "scale": "1-10",
       "blend_before_penalties": 3.88,
       "coverage": 1.0,
@@ -68522,9 +70121,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -68534,7 +70136,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": 84.50502168390577,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.6, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 2.6,
+      "entry_low": 2.57,
+      "entry_high": 2.63,
+      "entry_note": "Near the current price",
+      "stop": 2.32,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 3.3,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.5,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.2129
+    },
+    "earnings_date": "2027-03-26",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-03-26",
+      "earnings_reason": null,
+      "days_until": 85
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 8896627.67367363,
+      "reason": null
+    }
   },
   {
     "rank": 49,
@@ -68548,7 +70180,7 @@
     "exchange_name": "NYSE",
     "price": 4.710000038146973,
     "price_timestamp": "2026-12-31T21:00:02Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 16294901,
@@ -68621,7 +70253,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "Lloyds Banking Group plc",
-      "fetched_at": "2027-01-02T14:49:18.612061Z",
+      "fetched_at": "2027-01-02T15:01:45.729109Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001160106.json"
     },
     "going_concern": null,
@@ -68779,7 +70411,7 @@
         "volume": 16295900
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 4.710000038146973,
       "ma20": {
@@ -68827,7 +70459,7 @@
       "max_drawdown_3m": -0.192446076020365,
       "beta": 0.91,
       "beta_reason": null,
-      "market_cap": 66750980096,
+      "market_cap": 66750980096.0,
       "float_shares": 13541634920.0,
       "float_reason": null,
       "short_percent_float": 0.0011999999,
@@ -69885,9 +71517,10 @@
     "relative_volume": 0.6319109218319532,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 3.8,
+    "rating": 3.5,
+    "previous_rating": 3.5,
     "rating_info": {
-      "rating": 3.8,
+      "rating": 3.5,
       "scale": "1-10",
       "blend_before_penalties": 3.79,
       "coverage": 1.0,
@@ -69947,9 +71580,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Relative volume 0.6x"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -69959,7 +71595,37 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.5, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 4.71,
+      "entry_low": 4.66,
+      "entry_high": 4.76,
+      "entry_note": "Near the current price",
+      "stop": 4.55,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 5.03,
+      "target_note": "About 2 times the risk from entry to stop",
+      "risk_reward": 2.0,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.0793
+    },
+    "earnings_date": "2027-02-04",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-04",
+      "earnings_reason": null,
+      "days_until": 35
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 121462831.18374507,
+      "reason": null
+    }
   },
   {
     "rank": 50,
@@ -69973,7 +71639,7 @@
     "exchange_name": "NasdaqGS",
     "price": 3.5,
     "price_timestamp": "2026-12-31T21:00:01Z",
-    "price_source": "Yahoo Finance",
+    "price_source": null,
     "delayed": true,
     "delay_note": "Yahoo Finance delayed quote (typically ~15 minutes).",
     "volume": 1717033,
@@ -70046,7 +71712,7 @@
       "operating_cash_flow_reason": null,
       "source": "SEC XBRL company facts",
       "entity_name": "MELCO RESORTS & ENTERTAINMENT LIMITED",
-      "fetched_at": "2027-01-02T14:49:19.843388Z",
+      "fetched_at": "2027-01-02T15:01:45.761164Z",
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001381640.json"
     },
     "going_concern": false,
@@ -70204,7 +71870,7 @@
         "volume": 1717400
       }
     ],
-    "fetched_at": "2027-01-02T14:49:09.932396Z",
+    "fetched_at": "2027-01-02T15:00:08.192130Z",
     "metrics": {
       "price": 3.5,
       "ma20": {
@@ -70252,7 +71918,7 @@
       "max_drawdown_3m": -0.25690021833269794,
       "beta": 0.425,
       "beta_reason": null,
-      "market_cap": 1252704384,
+      "market_cap": 1252704384.0,
       "float_shares": 117027648.0,
       "float_reason": null,
       "short_percent_float": 0.0523,
@@ -71310,9 +72976,10 @@
     "relative_volume": 0.7490263181232036,
     "signals_label": "3 of 9 signals present",
     "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
-    "rating": 3.7,
+    "rating": 3.4,
+    "previous_rating": 3.4,
     "rating_info": {
-      "rating": 3.7,
+      "rating": 3.4,
       "scale": "1-10",
       "blend_before_penalties": 3.69,
       "coverage": 1.0,
@@ -71372,9 +73039,12 @@
       "penalties": [],
       "why_positive": [],
       "why_negative": [
+        "Market weather is Headwind, a small -0.3 rating adjustment.",
         "Price versus moving averages",
         "Position in the 52-week range"
       ],
+      "market_weather": "Headwind",
+      "market_weather_adjustment": -0.3,
       "cash_acquisition": {
         "pending": false,
         "deal_price": null,
@@ -71384,6 +73054,36 @@
     },
     "rating_coverage": "7 of 7 rating inputs available",
     "cash_runway_months": null,
-    "ma50_above": false
+    "ma50_above": false,
+    "verdict": "Avoid",
+    "verdict_reason": "The rating is 3.4, which is below the Watch range.",
+    "major_red_flags": [],
+    "trade_plan": {
+      "label": "Research guide, not advice",
+      "entry": 3.5,
+      "entry_low": 3.46,
+      "entry_high": 3.54,
+      "entry_note": "Near the current price",
+      "stop": 3.12,
+      "stop_note": "Below the recent swing low or about 2 times the typical daily range, whichever is tighter but still sensible",
+      "target": 4.35,
+      "target_note": "Recent resistance",
+      "risk_reward": 2.24,
+      "risk_reward_label": "good",
+      "reason": null,
+      "atr": 0.1907
+    },
+    "earnings_date": "2027-02-11",
+    "earnings_warning": {
+      "warning": false,
+      "earnings_date": "2027-02-11",
+      "earnings_reason": null,
+      "days_until": 42
+    },
+    "liquidity_warning": {
+      "warning": false,
+      "avg_dollar_volume": 8024951.666666667,
+      "reason": null
+    }
   }
 ]

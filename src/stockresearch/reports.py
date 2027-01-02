@@ -358,6 +358,36 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
         "",
         f"> {DISCLAIMER}",
         "",
+        "## Today's Plan",
+        "",
+    ]
+    weather = app.get("market_weather") or {}
+    lines.append(
+        f"**Market weather: {weather.get('verdict') or 'n/a'}.** {weather.get('sentence') or 'Market weather was not available.'}"
+    )
+    lines += [
+        "",
+        "Trade plans are a research guide, not advice.",
+        "",
+        "| Ticker | Rating | Verdict | Entry | Stop | Target | R/R |",
+        "| --- | ---: | --- | ---: | ---: | ---: | ---: |",
+    ]
+    for row in app.get("top10") or []:
+        plan = row.get("trade_plan") or {}
+        rr = plan.get("risk_reward")
+        lines.append(
+            "| {ticker} | {rating} | {verdict} | {entry} | {stop} | {target} | {rr} |".format(
+                ticker=markdown_ticker(row.get("ticker")),
+                rating=_num(row.get("rating"), 1),
+                verdict=row.get("verdict") or "n/a",
+                entry=_num(plan.get("entry")),
+                stop=_num(plan.get("stop")),
+                target=_num(plan.get("target")),
+                rr=_num(rr) if isinstance(rr, (int, float)) else "n/a",
+            )
+        )
+    lines += [
+        "",
         "## Top 10 ranked stocks",
         "",
         "| Rank | Move | Ticker | Name | Rating | Price | 1M | 6M | 1Y | Score | Confidence | 1D outlook |",

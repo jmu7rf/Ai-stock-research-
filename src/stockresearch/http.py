@@ -11,6 +11,8 @@ from urllib.parse import urlencode
 
 import requests
 
+import os
+
 from .config import CACHE_DIR, CACHE_TTL_SECONDS, HTTP_TIMEOUT, HTTP_USER_AGENT, SEC_USER_AGENT
 from .timeutil import now_utc, to_iso
 
@@ -19,9 +21,14 @@ _LAST_SEC_CALL = 0.0
 _LAST_YAHOO_CALL = 0.0
 
 
+def readonly_mode() -> bool:
+    return os.environ.get("STOCKRESEARCH_READONLY", "").strip() in {"1", "true", "yes"}
+
+
 def _cache_path(key: str) -> Path:
     digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    if not readonly_mode():
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
     return CACHE_DIR / f"{digest}.json"
 
 
@@ -42,6 +49,8 @@ def cache_get(key: str, ttl: int) -> Any | None:
 
 
 def cache_set(key: str, body: Any, url: str, status: int) -> None:
+    if readonly_mode():
+        return
     path = _cache_path(key)
     record = {
         "url": url,
