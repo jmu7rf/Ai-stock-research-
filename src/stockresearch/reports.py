@@ -127,6 +127,7 @@ def write_excel(app: dict[str, Any], path: Path) -> None:
             ("perf_1y", "1Y"),
             ("volume", "Volume"),
             ("avg_volume", "Avg volume"),
+            ("rating", "Rating 1-10"),
             ("score", "Score"),
             ("confidence", "Confidence"),
             ("direction", "Direction"),
@@ -357,18 +358,49 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
         "",
         f"> {DISCLAIMER}",
         "",
+        "## Today's Plan",
+        "",
+    ]
+    weather = app.get("market_weather") or {}
+    lines.append(
+        f"**Market weather: {weather.get('verdict') or 'n/a'}.** {weather.get('sentence') or 'Market weather was not available.'}"
+    )
+    lines += [
+        "",
+        "Trade plans are a research guide, not advice.",
+        "",
+        "| Ticker | Rating | Verdict | Entry | Stop | Target | R/R |",
+        "| --- | ---: | --- | ---: | ---: | ---: | ---: |",
+    ]
+    for row in app.get("top10") or []:
+        plan = row.get("trade_plan") or {}
+        rr = plan.get("risk_reward")
+        lines.append(
+            "| {ticker} | {rating} | {verdict} | {entry} | {stop} | {target} | {rr} |".format(
+                ticker=markdown_ticker(row.get("ticker")),
+                rating=_num(row.get("rating"), 1),
+                verdict=row.get("verdict") or "n/a",
+                entry=_num(plan.get("entry")),
+                stop=_num(plan.get("stop")),
+                target=_num(plan.get("target")),
+                rr=_num(rr) if isinstance(rr, (int, float)) else "n/a",
+            )
+        )
+    lines += [
+        "",
         "## Top 10 ranked stocks",
         "",
-        "| Rank | Move | Ticker | Name | Price | 1M | 6M | 1Y | Score | Confidence | 1D outlook |",
-        "| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |",
+        "| Rank | Move | Ticker | Name | Rating | Price | 1M | 6M | 1Y | Score | Confidence | 1D outlook |",
+        "| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |",
     ]
     for row in app.get("top10") or []:
         lines.append(
-            "| {rank} | {label} | {ticker} | {name} | {price} | {p1} | {p6} | {py} | {score} | {conf} | {outlook} |".format(
+            "| {rank} | {label} | {ticker} | {name} | {rating} | {price} | {p1} | {p6} | {py} | {score} | {conf} | {outlook} |".format(
                 rank=row.get("rank"),
                 label=row.get("label") or "",
                 ticker=markdown_ticker(row.get("ticker")),
                 name=(row.get("name") or "").replace("|", "/"),
+                rating=_num(row.get("rating"), 1),
                 price=_num(row.get("price")),
                 p1=_pct(row.get("perf_1m")),
                 p6=_pct(row.get("perf_6m")),
@@ -379,7 +411,12 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
             )
         )
     if not app.get("top10"):
-        lines.append("|  |  |  | No ranking data yet |  |  |  |  |  |  |  |")
+        lines.append("|  |  |  | No ranking data yet |  |  |  |  |  |  |  |  |")
+
+    lines += ["", "## Combined rating", ""]
+    lines.append(app.get("rating_method_note") or "Rankings use the combined 1-10 rating. This is not a guarantee.")
+    validation = app.get("rating_validation") or {}
+    lines.append(validation.get("message") or "Rating checks appear after enough later prices are recorded.")
 
     lines += ["", "## Beginner metrics for the top 10", ""]
     lines.append("These are research signals, not guarantees. Missing values stay n/a.")

@@ -69,6 +69,13 @@ def build_forecast(row: dict[str, Any], as_of: str | None = None) -> dict[str, A
         "generated_at": generated,
         "generated_at_ct": format_ct(generated),
         "forecast_score": round(score, 2),
+        "combined_rating": row.get("rating"),
+        "rating_coverage": (row.get("rating_info") or {}).get("coverage"),
+        "rating_confidence": (row.get("rating_info") or {}).get("confidence"),
+        "rating_components": (row.get("rating_info") or {}).get("components"),
+        "rating_penalties": (row.get("rating_info") or {}).get("penalties"),
+        "rating_why_positive": (row.get("rating_info") or {}).get("why_positive"),
+        "rating_why_negative": (row.get("rating_info") or {}).get("why_negative"),
         "confidence": conf,
         "direction": direction,
         "expected_short_term_direction": direction,
@@ -81,6 +88,12 @@ def build_forecast(row: dict[str, Any], as_of: str | None = None) -> dict[str, A
         "reference_price_source": row.get("price_source") or "Yahoo Finance",
         "reference_price_delayed": True,
         "reference_adj_close": row.get("adj_close") or price,
+        "verdict": row.get("verdict"),
+        "plan_entry": (row.get("trade_plan") or {}).get("entry"),
+        "plan_stop": (row.get("trade_plan") or {}).get("stop"),
+        "plan_target": (row.get("trade_plan") or {}).get("target"),
+        "plan_risk_reward": (row.get("trade_plan") or {}).get("risk_reward"),
+        "market_weather": ((row.get("market_weather") or {}).get("verdict") if isinstance(row.get("market_weather"), dict) else row.get("market_weather")),
         "disclaimer": (
             "Forecasts are rule-based research scores, not guarantees. "
             "A stock is never certain to rise."

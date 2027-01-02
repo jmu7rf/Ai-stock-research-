@@ -23,9 +23,24 @@
   <main class="wrap">
     <section class="banner" id="disclaimer"></section>
 
+    <section id="todays-plan">
+      <div class="section-head">
+        <h2>Today's Plan</h2>
+        <p>A simple first look. Trade plans are a research guide, not advice and not a trade.</p>
+      </div>
+      <div id="market-weather" class="weather-card"></div>
+      <div class="calc-card">
+        <h3>Position size calculator</h3>
+        <p class="muted">Stays on this phone or computer. Nothing is saved or sent.</p>
+        <label>Account size ($) <input id="calc-account" type="number" min="0" step="100" inputmode="decimal" placeholder="10000" /></label>
+        <label>Risk per trade (%) <input id="calc-risk" type="number" min="0" step="0.1" value="1" inputmode="decimal" /></label>
+      </div>
+      <div id="plan-cards" class="plan-cards"></div>
+    </section>
+
     <section>
       <div class="section-head">
-        <h2>Top 10 ranked stocks</h2>
+        <h2>Top 10 table</h2>
         <p>Tickers open the Robinhood quote page in a new tab. Movement compares with the previous ranking snapshot.</p>
       </div>
       <div class="table-wrap desktop-only">
@@ -35,6 +50,7 @@
               <th>Rank</th>
               <th>Move</th>
               <th>Ticker</th>
+              <th>Rating</th>
               <th>Price</th>
               <th>Trend</th>
               <th>RSI</th>
@@ -48,16 +64,11 @@
         </table>
       </div>
       <div class="mobile-cards" id="top10-cards"></div>
-    </section>
-
-    <section id="detail-section" hidden>
-      <div class="section-head">
-        <h2 id="detail-title">Stock detail</h2>
-        <p id="detail-summary"></p>
+      <div class="news-toolbar">
+        <button type="button" class="news-bulk" id="detail-expand-all">Expand all details</button>
+        <button type="button" class="news-bulk" id="detail-collapse-all">Collapse all details</button>
       </div>
-      <div id="detail-chart" class="chart-box"></div>
-      <div id="detail-metrics" class="metric-grid"></div>
-      <div id="detail-checklist"></div>
+      <div id="top10-details"></div>
     </section>
 
     <section>
@@ -70,6 +81,7 @@
                 <th>Rank</th>
                 <th>Move</th>
                 <th>Ticker</th>
+                <th>Rating</th>
                 <th>Price</th>
                 <th>Trend</th>
                 <th>RSI</th>
@@ -195,12 +207,24 @@
       </div>
       <ul class="sources" id="sources"></ul>
     </section>
+    <section id="rating-check">
+      <div class="section-head">
+        <h2>Is the rating working?</h2>
+        <p>This checks whether higher ratings were followed by better later returns. It needs many samples. A small sample is not proof.</p>
+      </div>
+      <div id="rating-validation" class="eval"></div>
+      <div id="rating-chart" class="chart-box"></div>
+      <div id="trade-plan-check" class="eval"></div>
+    </section>
+
     <section id="learn">
       <div class="section-head">
         <h2>Learn</h2>
         <p>Short explanations for the metrics on this page. Research only — not a promise that any stock will rise.</p>
       </div>
       <div class="learn-grid">
+        <article><h3>Rules the best traders follow</h3><p>Cut losses fast with a stop. Risk only 1-2% of the account on one trade. Do not chase a stock that is already far above the entry. Avoid holding through earnings unless that is the plan. Trade with the market tailwind. Take some profit at the target. Keep a journal of what you did and why.</p></article>
+        <article><h3>The 1-10 rating</h3><p>The rating blends the research score, the bullish-signals checklist, trend, momentum, volume, breakouts, and 52-week position. Red flags such as a cash acquisition, going-concern warning, heavy dilution, or a short cash runway pull it down. 10 means the most positive signals are lining up. It is not a guarantee.</p></article>
         <article><h3>Moving averages</h3><p>A moving average is the average closing price over the last 20, 50, or 200 trading days. Price above a rising average is an uptrend. A golden cross is the 50-day average moving above the 200-day average. A death cross is the opposite.</p></article>
         <article><h3>RSI</h3><p>RSI(14) measures how hard a stock has been rising or falling. Below 30 is often called oversold, 30–70 is normal, and above 70 is overbought. Overbought does not mean it must fall.</p></article>
         <article><h3>MACD</h3><p>MACD compares a fast and slow average of price. A bullish cross is when MACD moves above its signal line. A bearish cross is the reverse.</p></article>

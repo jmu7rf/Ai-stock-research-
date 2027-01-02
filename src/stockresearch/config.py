@@ -28,6 +28,45 @@ DEEP_RESEARCH_N = 180  # SEC + news enrichment budget per daily run
 HOT_VOLUME_MULT = 2.0
 HOT_MOMENTUM_1M = 0.08
 
+# Combined 1-10 rating. Weights are shares of the positive blend and should sum to 1.
+# Tune later without changing the ranking code. Missing inputs are skipped, not invented.
+RATING_WEIGHTS = {
+    "research_score": 0.34,  # existing 0-100 score: fundamentals, catalysts, liquidity, momentum, volume, filings
+    "signal_checklist": 0.22,  # bullish-signals checklist, using known signals only
+    "trend": 0.12,  # price vs 20/50/200-day averages and golden/death cross
+    "momentum": 0.10,  # RSI zone and recent MACD cross
+    "volume": 0.10,  # relative volume and accumulation
+    "breakout": 0.07,  # close versus the prior 20-day high
+    "range": 0.05,  # position in the 52-week range
+}
+RATING_PENALTIES = {
+    "going_concern": 2.4,
+    "delisting": 2.4,
+    "heavy_dilution": 1.2,  # share count up 25% or more
+    "short_runway": 1.0,  # cash runway under 6 months
+    "overbought_fading_volume": 0.8,  # RSI > 75 and volume trend falling
+    "pump_without_news": 1.1,  # huge volume spike and price jump with no positive catalyst
+    "cash_acquisition": 3.2,  # pending cash deal caps upside
+}
+# If a cash deal is pending and price is already near the deal price, cap the rating.
+CASH_ACQUISITION_RATING_CAP = 3.5
+# Small, configurable rating nudge from market weather. Applied after the 1-10 blend.
+MARKET_WEATHER_ADJUSTMENT = {
+    "Tailwind": 0.2,
+    "Mixed": 0.0,
+    "Headwind": -0.3,
+}
+VIX_CALM = 20.0
+VIX_ELEVATED = 25.0
+VIX_STRESS = 30.0
+THIN_DOLLAR_VOLUME = 250_000
+EARNINGS_WARN_DAYS = 14
+TRADE_PLAN_ATR_MULT = 2.0
+TRADE_PLAN_HORIZON_DAYS = 10  # about 2 weeks of trading days
+# First ranking date that used the combined rating. Movement versus the prior score-based rank can be large.
+RATING_METHOD_START = "2026-12-31"
+RATING_EVAL_MIN_SAMPLES = 20
+
 LISTED_EXCHANGES = {
     "NMS",  # Nasdaq Global Select
     "NGM",  # Nasdaq Global Market

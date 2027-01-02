@@ -1,0 +1,408 @@
+{
+  "as_of_date": "2026-12-31",
+  "generated_at": "2027-01-02T15:01:51.348223Z",
+  "market_weather": "Headwind",
+  "research_only": true,
+  "stocks": [
+    {
+      "rank": 1,
+      "ticker": "WTF",
+      "rating": 7.2,
+      "previous_rating": 7.2,
+      "verdict": "Watch",
+      "price": 3.0999999046325684
+    },
+    {
+      "rank": 2,
+      "ticker": "NNBR",
+      "rating": 5.7,
+      "previous_rating": 5.7,
+      "verdict": "Watch",
+      "price": 3.809999942779541
+    },
+    {
+      "rank": 3,
+      "ticker": "TTEC",
+      "rating": 5.6,
+      "previous_rating": 5.6,
+      "verdict": "Watch",
+      "price": 4.050000190734863
+    },
+    {
+      "rank": 4,
+      "ticker": "SFIX",
+      "rating": 5.5,
+      "previous_rating": 5.5,
+      "verdict": "Watch",
+      "price": 3.430000066757202
+    },
+    {
+      "rank": 5,
+      "ticker": "TMCI",
+      "rating": 5.5,
+      "previous_rating": 5.5,
+      "verdict": "Watch",
+      "price": 4.940000057220459
+    },
+    {
+      "rank": 6,
+      "ticker": "MNKD",
+      "rating": 5.5,
+      "previous_rating": 5.5,
+      "verdict": "Watch",
+      "price": 4.269999980926514
+    },
+    {
+      "rank": 7,
+      "ticker": "BGS",
+      "rating": 5.2,
+      "previous_rating": 5.2,
+      "verdict": "Watch",
+      "price": 4.369999885559082
+    },
+    {
+      "rank": 8,
+      "ticker": "ACDC",
+      "rating": 5.2,
+      "previous_rating": 5.2,
+      "verdict": "Watch",
+      "price": 3.7899999618530273
+    },
+    {
+      "rank": 9,
+      "ticker": "XRX",
+      "rating": 5.1,
+      "previous_rating": 5.1,
+      "verdict": "Watch",
+      "price": 1.2000000476837158
+    },
+    {
+      "rank": 10,
+      "ticker": "MDXG",
+      "rating": 5.1,
+      "previous_rating": 5.1,
+      "verdict": "Watch",
+      "price": 3.4200000762939453
+    },
+    {
+      "rank": 11,
+      "ticker": "DSX",
+      "rating": 5.1,
+      "previous_rating": 5.1,
+      "verdict": "Watch",
+      "price": 2.869999885559082
+    },
+    {
+      "rank": 12,
+      "ticker": "GEVO",
+      "rating": 5.1,
+      "previous_rating": 5.1,
+      "verdict": "Watch",
+      "price": 1.6699999570846558
+    },
+    {
+      "rank": 13,
+      "ticker": "IPSC",
+      "rating": 5.0,
+      "previous_rating": 5.0,
+      "verdict": "Watch",
+      "price": 2.049999952316284
+    },
+    {
+      "rank": 14,
+      "ticker": "PLX",
+      "rating": 5.0,
+      "previous_rating": 5.0,
+      "verdict": "Watch",
+      "price": 3.5299999713897705
+    },
+    {
+      "rank": 15,
+      "ticker": "HTZ",
+      "rating": 4.8,
+      "previous_rating": 4.8,
+      "verdict": "Avoid",
+      "price": 0.8320000171661377
+    },
+    {
+      "rank": 16,
+      "ticker": "VISN",
+      "rating": 4.7,
+      "previous_rating": 4.7,
+      "verdict": "Avoid",
+      "price": 4.5
+    },
+    {
+      "rank": 17,
+      "ticker": "POWW",
+      "rating": 4.7,
+      "previous_rating": 4.7,
+      "verdict": "Avoid",
+      "price": 2.690000057220459
+    },
+    {
+      "rank": 18,
+      "ticker": "LXRX",
+      "rating": 4.6,
+      "previous_rating": 4.6,
+      "verdict": "Avoid",
+      "price": 1.5800000429153442
+    },
+    {
+      "rank": 19,
+      "ticker": "ABUS",
+      "rating": 4.4,
+      "previous_rating": 4.4,
+      "verdict": "Avoid",
+      "price": 3.1600000858306885
+    },
+    {
+      "rank": 20,
+      "ticker": "ICL",
+      "rating": 4.4,
+      "previous_rating": 4.4,
+      "verdict": "Avoid",
+      "price": 4.5
+    },
+    {
+      "rank": 21,
+      "ticker": "BTE",
+      "rating": 4.4,
+      "previous_rating": 4.4,
+      "verdict": "Avoid",
+      "price": 3.990000009536743
+    },
+    {
+      "rank": 22,
+      "ticker": "ALEC",
+      "rating": 4.4,
+      "previous_rating": 4.4,
+      "verdict": "Avoid",
+      "price": 2.819999933242798
+    },
+    {
+      "rank": 23,
+      "ticker": "EVGO",
+      "rating": 4.4,
+      "previous_rating": 4.4,
+      "verdict": "Avoid",
+      "price": 1.4700000286102295
+    },
+    {
+      "rank": 24,
+      "ticker": "TKC",
+      "rating": 4.3,
+      "previous_rating": 4.3,
+      "verdict": "Avoid",
+      "price": 3.9800000190734863
+    },
+    {
+      "rank": 25,
+      "ticker": "ASPN",
+      "rating": 4.3,
+      "previous_rating": 4.3,
+      "verdict": "Avoid",
+      "price": 4.170000076293945
+    },
+    {
+      "rank": 26,
+      "ticker": "AMBP",
+      "rating": 4.3,
+      "previous_rating": 4.3,
+      "verdict": "Avoid",
+      "price": 4.340000152587891
+    },
+    {
+      "rank": 27,
+      "ticker": "GGB",
+      "rating": 4.3,
+      "previous_rating": 4.3,
+      "verdict": "Avoid",
+      "price": 4.360000133514404
+    },
+    {
+      "rank": 28,
+      "ticker": "DNN",
+      "rating": 4.3,
+      "previous_rating": 4.3,
+      "verdict": "Avoid",
+      "price": 1.9800000190734863
+    },
+    {
+      "rank": 29,
+      "ticker": "BTG",
+      "rating": 4.3,
+      "previous_rating": 4.3,
+      "verdict": "Avoid",
+      "price": 4.730000019073486
+    },
+    {
+      "rank": 30,
+      "ticker": "VRRM",
+      "rating": 4.2,
+      "previous_rating": 4.2,
+      "verdict": "Avoid",
+      "price": 1.5700000524520874
+    },
+    {
+      "rank": 31,
+      "ticker": "CLOV",
+      "rating": 4.2,
+      "previous_rating": 4.2,
+      "verdict": "Avoid",
+      "price": 3.8399999141693115
+    },
+    {
+      "rank": 32,
+      "ticker": "COUR",
+      "rating": 4.2,
+      "previous_rating": 4.2,
+      "verdict": "Avoid",
+      "price": 3.880000114440918
+    },
+    {
+      "rank": 33,
+      "ticker": "JBLU",
+      "rating": 4.2,
+      "previous_rating": 4.2,
+      "verdict": "Avoid",
+      "price": 2.9100000858306885
+    },
+    {
+      "rank": 34,
+      "ticker": "CERS",
+      "rating": 4.1,
+      "previous_rating": 4.1,
+      "verdict": "Avoid",
+      "price": 2.390000104904175
+    },
+    {
+      "rank": 35,
+      "ticker": "BDN",
+      "rating": 4.1,
+      "previous_rating": 4.1,
+      "verdict": "Avoid",
+      "price": 2.869999885559082
+    },
+    {
+      "rank": 36,
+      "ticker": "USAS",
+      "rating": 4.0,
+      "previous_rating": 4.0,
+      "verdict": "Avoid",
+      "price": 2.0799999237060547
+    },
+    {
+      "rank": 37,
+      "ticker": "ABEV",
+      "rating": 3.9,
+      "previous_rating": 3.9,
+      "verdict": "Avoid",
+      "price": 2.559999942779541
+    },
+    {
+      "rank": 38,
+      "ticker": "DDD",
+      "rating": 3.9,
+      "previous_rating": 3.9,
+      "verdict": "Avoid",
+      "price": 1.3899999856948853
+    },
+    {
+      "rank": 39,
+      "ticker": "ENVX",
+      "rating": 3.8,
+      "previous_rating": 3.8,
+      "verdict": "Avoid",
+      "price": 1.090000033378601
+    },
+    {
+      "rank": 40,
+      "ticker": "MPT",
+      "rating": 3.8,
+      "previous_rating": 3.8,
+      "verdict": "Avoid",
+      "price": 1.840000033378601
+    },
+    {
+      "rank": 41,
+      "ticker": "LZ",
+      "rating": 3.8,
+      "previous_rating": 3.8,
+      "verdict": "Avoid",
+      "price": 4.059999942779541
+    },
+    {
+      "rank": 42,
+      "ticker": "ASM",
+      "rating": 3.7,
+      "previous_rating": 3.7,
+      "verdict": "Avoid",
+      "price": 3.880000114440918
+    },
+    {
+      "rank": 43,
+      "ticker": "UROY",
+      "rating": 3.7,
+      "previous_rating": 3.7,
+      "verdict": "Avoid",
+      "price": 2.265000104904175
+    },
+    {
+      "rank": 44,
+      "ticker": "XNDU",
+      "rating": 3.6,
+      "previous_rating": 3.6,
+      "verdict": "Avoid",
+      "price": 2.9700000286102295
+    },
+    {
+      "rank": 45,
+      "ticker": "TLRY",
+      "rating": 3.6,
+      "previous_rating": 3.6,
+      "verdict": "Avoid",
+      "price": 1.6699999570846558
+    },
+    {
+      "rank": 46,
+      "ticker": "EVH",
+      "rating": 3.6,
+      "previous_rating": 3.6,
+      "verdict": "Avoid",
+      "price": 3.7899999618530273
+    },
+    {
+      "rank": 47,
+      "ticker": "CIG",
+      "rating": 3.6,
+      "previous_rating": 3.6,
+      "verdict": "Avoid",
+      "price": 1.8700000047683716
+    },
+    {
+      "rank": 48,
+      "ticker": "KOPN",
+      "rating": 3.6,
+      "previous_rating": 3.6,
+      "verdict": "Avoid",
+      "price": 2.5999999046325684
+    },
+    {
+      "rank": 49,
+      "ticker": "LYG",
+      "rating": 3.5,
+      "previous_rating": 3.5,
+      "verdict": "Avoid",
+      "price": 4.710000038146973
+    },
+    {
+      "rank": 50,
+      "ticker": "MLCO",
+      "rating": 3.4,
+      "previous_rating": 3.4,
+      "verdict": "Avoid",
+      "price": 3.5
+    }
+  ]
+}

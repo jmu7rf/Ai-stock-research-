@@ -27,6 +27,8 @@ from .news import (
     news_id,
 )
 from .ranking import appearance_stats, apply_movements
+from .rating import compute_rating
+from .rating_eval import summarize_rating_performance
 from .reports import write_all_reports
 from .scoring import exclusion_reason, preliminary_score, score_candidate
 from .storage import (
@@ -43,7 +45,7 @@ from .storage import (
     verify_forecast_immutability,
     write_json,
 )
-from .config import DATA_DIR
+from .config import DASHBOARD_DATA_DIR, DATA_DIR
 from .timeutil import (
     format_ct,
     is_market_hours,
@@ -57,9 +59,12 @@ from .timeutil import (
 )
 from .universe import is_common_stock, load_listings
 from .indicators import compute_metrics
+from .market import assess_market_weather
 from .setup import build_setup, chart_series
+from .tradeplan import attach_plan_fields, first_level_hit, summarize_trade_plan_hits
 from .yahoo import (
     fetch_chart,
+    fetch_earnings_date,
     fetch_key_stats,
     fetch_quotes,
     is_listed_exchange,
@@ -376,6 +381,53 @@ def evaluate_due(run: dict[str, Any], price_lookup: dict[str, dict[str, Any]]) -
     return all_evaluations()
 
 
+def evaluate_trade_plans(run: dict[str, Any]) -> dict[str, Any]:
+    """Check stored entry/stop/target after 2 weeks. Does not edit forecast files."""
+    path = DATA_DIR / "evaluations" / "trade_plans.json"
+    existing = read_json(path, {"records": []}) or {"records": []}
+    done = {rec.get("forecast_id") for rec in existing.get("records") or []}
+    new_rows = []
+    for forecast in all_forecasts():
+        forecast_id = forecast.get("forecast_id")
+        stop = forecast.get("plan_stop")
+        target = forecast.get("plan_target")
+        if not forecast_id or forecast_id in done:
+            continue
+        if not isinstance(stop, (int, float)) or not isinstance(target, (int, float)):
+            continue  # older forecasts were not backfilled
+        ticker = forecast.get("ticker")
+        saved = read_json(DATA_DIR / "prices" / f"{ticker}.json", {}) or {}
+        bars = saved.get("bars") or []
+        if not bars:
+            chart = _safe(run, f"plan-chart:{ticker}", lambda t=ticker: fetch_chart(t, "1y"), {"bars": []})
+            bars = chart.get("bars") or []
+        hit = first_level_hit(bars, forecast.get("as_of_date") or "", float(stop), float(target))
+        if not hit.get("ready"):
+            continue
+        new_rows.append(
+            {
+                "forecast_id": forecast_id,
+                "ticker": ticker,
+                "as_of_date": forecast.get("as_of_date"),
+                "verdict": forecast.get("verdict"),
+                "plan_entry": forecast.get("plan_entry"),
+                "plan_stop": stop,
+                "plan_target": target,
+                "result": hit.get("result"),
+                "hit_date": hit.get("date"),
+                "reason": hit.get("reason"),
+            }
+        )
+    if new_rows:
+        existing.setdefault("records", []).extend(new_rows)
+        existing["updated_at"] = to_iso(now_utc())
+        write_json(path, existing)
+        _log(run, f"Wrote {len(new_rows)} trade-plan evaluations")
+    else:
+        _log(run, "No trade-plan horizons newly due")
+    return summarize_trade_plan_hits(existing.get("records") or [])
+
+
 def build_app_payload(
     run: dict[str, Any],
     ranked: list[dict[str, Any]],
@@ -444,8 +496,19 @@ def build_app_payload(
                 "relative_volume": (row.get("metrics") or {}).get("relative_volume"),
                 "signals_label": ((row.get("setup") or {}).get("checklist") or {}).get("label"),
                 "setup_summary": (row.get("setup") or {}).get("summary"),
+                "rating": row.get("rating"),
+                "previous_rating": row.get("previous_rating"),
+                "rating_info": row.get("rating_info"),
+                "rating_coverage": (row.get("rating_info") or {}).get("coverage_label"),
                 "cash_runway_months": (row.get("metrics") or {}).get("cash_runway_months"),
                 "ma50_above": ((row.get("metrics") or {}).get("ma50") or {}).get("above"),
+                "verdict": row.get("verdict"),
+                "verdict_reason": row.get("verdict_reason"),
+                "major_red_flags": row.get("major_red_flags"),
+                "trade_plan": row.get("trade_plan"),
+                "earnings_date": row.get("earnings_date"),
+                "earnings_warning": row.get("earnings_warning"),
+                "liquidity_warning": row.get("liquidity_warning"),
             }
         )
     return {
@@ -464,12 +527,19 @@ def build_app_payload(
         "forecasts": forecasts,
         "evaluations": evaluations,
         "evaluation_summary": summary,
+        "rating_validation": summarize_rating_performance(evaluations, forecasts),
+        "market_weather": run.get("market_weather"),
+        "trade_plan_validation": run.get("trade_plan_validation") or summarize_trade_plan_hits([]),
+        "rating_method_note": (
+            "Rankings switched to the combined 1-10 rating. "
+            "The first ranking under the new method can show large movement versus the prior score-based order."
+        ),
         "ranking_history": [
             {
                 "as_of_date": snap.get("as_of_date"),
                 "generated_at": snap.get("generated_at"),
                 "rankings": [
-                    {"rank": r.get("rank"), "ticker": r.get("ticker"), "score": r.get("score"), "label": r.get("label")}
+                    {"rank": r.get("rank"), "ticker": r.get("ticker"), "score": r.get("score"), "rating": r.get("rating"), "label": r.get("label")}
                     for r in (snap.get("rankings") or [])
                 ],
             }
@@ -487,6 +557,40 @@ def build_app_payload(
             "Missing data is left empty with a reason rather than filled in.",
         ],
     }
+
+
+def _attach_ratings(run: dict[str, Any], rows: list[dict[str, Any]], weather: dict[str, Any] | None = None) -> None:
+    weather = weather or run.get("market_weather") or {}
+    for row in rows:
+        bars = row.get("bars_full")
+        if not bars:
+            saved = read_json(DATA_DIR / "prices" / f"{row['ticker']}.json", {}) or {}
+            bars = saved.get("bars") or []
+            row["bars_full"] = bars
+        stats = _safe(run, f"stats:{row['ticker']}", lambda t=row["ticker"]: fetch_key_stats(t), {"ok": False})
+        metrics = compute_metrics(
+            bars or [],
+            quote=row,
+            fundamentals=row.get("fundamentals") or {},
+            stats=stats,
+        )
+        row["metrics"] = metrics
+        row["setup"] = build_setup(metrics, row)
+        row["chart"] = chart_series(bars or [])
+        row["key_stats_fetched_at"] = stats.get("fetched_at")
+        row["market_weather"] = weather
+        info = compute_rating(row)
+        row["rating_info"] = info
+        row["rating"] = info.get("rating")
+        earn = _safe(
+            run,
+            f"earnings:{row['ticker']}",
+            lambda t=row["ticker"]: fetch_earnings_date(t),
+            {"earnings_date": None, "earnings_date_reason": "earnings calendar unavailable"},
+        )
+        row["earnings_date"] = earn.get("earnings_date")
+        row["earnings_date_reason"] = earn.get("earnings_date_reason")
+        attach_plan_fields(row, weather)
 
 
 def persist_news(news: list[dict[str, Any]]) -> None:
@@ -531,6 +635,11 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
     _log(run, f"Starting mode={mode}")
 
     latest_top = read_json(DATA_DIR / "latest" / "top50.json", []) or []
+    previous_ratings = {row.get("ticker"): row.get("rating") for row in latest_top if row.get("ticker")}
+    weather = _safe(run, "market_weather", assess_market_weather, {"verdict": "Mixed", "sentence": "Market weather inputs were unavailable, so this stays Mixed rather than guessed."})
+    run["market_weather"] = weather
+    if weather.get("verdict"):
+        _source(run, "Market weather", "ok" if not weather.get("errors") else "partial", f"{weather.get('verdict')}: {weather.get('sentence')}", None)
 
     if mode in {"all", "daily", "rankings"}:
         candidates, exclusions = screen_universe(run)
@@ -573,8 +682,9 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
             else:
                 kept.append(row)
         kept.sort(key=lambda r: r.get("score") or 0, reverse=True)
-        top = kept[:TOP_N]
-        _log(run, f"Fetching 1-year split-adjusted history for top {len(top)}")
+        # Rate a wider shortlist so the top 50 is chosen by the combined rating, not only the old score.
+        top = kept[: max(TOP_N, 80)]
+        _log(run, f"Fetching 1-year split-adjusted history for {len(top)} candidates")
         refreshed = []
         for row in top:
             refreshed.append(
@@ -609,6 +719,8 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
                 if len(refreshed) >= TOP_N:
                     break
             refreshed.sort(key=lambda r: r.get("score") or 0, reverse=True)
+        _attach_ratings(run, refreshed, weather)
+        refreshed.sort(key=lambda r: (r.get("rating") or 0, r.get("score") or 0), reverse=True)
         working = refreshed[:TOP_N]
     elif mode == "rankings":
         # refresh quotes/history for current top 50 and re-rank
@@ -629,6 +741,8 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
                 )
             )
         working.sort(key=lambda r: r.get("score") or 0, reverse=True)
+        _attach_ratings(run, working, weather)
+        working.sort(key=lambda r: (r.get("rating") or 0, r.get("score") or 0), reverse=True)
     else:
         # hot
         tickers = [r.get("ticker") for r in latest_top if r.get("ticker")]
@@ -645,15 +759,15 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
                     run, row, ticker_map, rss_items, fetch_history=True, fetch_news=True, fetch_filing_flags=True
                 )
             )
+        _attach_ratings(run, working, weather)
 
     prev = previous_rank_map()
     # If re-running the same date, compare against the snapshot before today if present
     history = ranking_history()
     today = last_completed_trading_day().isoformat()
-    if history and history[-1].get("as_of_date") == today and len(history) >= 2:
-        prev = {r["ticker"]: r["rank"] for r in history[-2].get("rankings") or [] if r.get("ticker")}
-    elif history and history[-1].get("as_of_date") == today:
-        prev = {}
+    if history and history[-1].get("as_of_date") == today:
+        # Same-day rerun: compare with the ranking that existed before this run.
+        prev = {r["ticker"]: r["rank"] for r in history[-1].get("rankings") or [] if r.get("ticker")}
 
     if mode in {"all", "daily", "rankings"}:
         ranked = apply_movements(working, prev or None)
@@ -665,6 +779,9 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
             old = rank_lookup.get(row["ticker"]) or {}
             ranked.append({**row, "rank": old.get("rank"), "label": old.get("label") or "● 0", "movement": old.get("movement")})
         ranked.sort(key=lambda r: r.get("rank") or 99)
+
+    for row in ranked:
+        row["previous_rating"] = previous_ratings.get(row.get("ticker"))
 
     forecasts = []
     for row in ranked:
@@ -682,12 +799,16 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
             {
                 "as_of_date": as_of_date,
                 "generated_at": to_iso(now_utc()),
+                "methodology": "combined_rating_1_10",
+                "methodology_note": "Ranked by the combined 1-10 rating. Earlier snapshots used the 0-100 research score.",
                 "rankings": [
                     {
                         "rank": r.get("rank"),
                         "ticker": r.get("ticker"),
                         "name": r.get("name"),
                         "score": r.get("score"),
+                        "rating": r.get("rating"),
+                        "verdict": r.get("verdict"),
                         "label": r.get("label"),
                         "price": r.get("price"),
                     }
@@ -707,23 +828,6 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
                 ],
             },
         )
-
-    for row in ranked:
-        bars = row.get("bars_full")
-        if not bars:
-            saved = read_json(DATA_DIR / "prices" / f"{row['ticker']}.json", {}) or {}
-            bars = saved.get("bars") or []
-        stats = _safe(run, f"stats:{row['ticker']}", lambda t=row["ticker"]: fetch_key_stats(t), {"ok": False})
-        metrics = compute_metrics(
-            bars or [],
-            quote=row,
-            fundamentals=row.get("fundamentals") or {},
-            stats=stats,
-        )
-        row["metrics"] = metrics
-        row["setup"] = build_setup(metrics, row)
-        row["chart"] = chart_series(bars or [])
-        row["key_stats_fetched_at"] = stats.get("fetched_at")
 
     hot = detect_hot(ranked)
     news_flat = []
@@ -758,6 +862,7 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
         for r in ranked
     }
     evaluations = evaluate_due(run, price_lookup)
+    run["trade_plan_validation"] = evaluate_trade_plans(run)
 
     # reload forecasts from disk so dashboard shows immutable stored set for the day
     stored_today = read_json(DATA_DIR / "forecasts" / f"{as_of_date}.json", None)
@@ -766,6 +871,25 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
 
     app = build_app_payload(run, ranked, hot, news_flat, forecasts, evaluations, exclusions)
     save_latest("top50.json", app["top50"])
+    signals = {
+        "as_of_date": app.get("as_of_date"),
+        "generated_at": app.get("generated_at"),
+        "market_weather": (app.get("market_weather") or {}).get("verdict"),
+        "research_only": True,
+        "stocks": [
+            {
+                "rank": row.get("rank"),
+                "ticker": row.get("ticker"),
+                "rating": row.get("rating"),
+                "previous_rating": row.get("previous_rating"),
+                "verdict": row.get("verdict"),
+                "price": row.get("price"),
+            }
+            for row in app.get("top50") or []
+        ],
+    }
+    save_latest("top50_signals.json", signals)
+    write_json(DASHBOARD_DATA_DIR / "top50_signals.json", signals)
     save_latest("hot.json", hot)
     save_latest("run.json", run)
     write_json(DATA_DIR / "snapshots" / f"{as_of_date}-{mode}.json", {"run": run, "top50": app["top50"], "hot": hot})

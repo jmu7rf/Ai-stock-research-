@@ -216,6 +216,7 @@ def normalize_quote(q: dict[str, Any], fetched_at: str | None) -> dict[str, Any]
         "fifty_two_week_low": q.get("fiftyTwoWeekLow"),
         "fifty_two_week_change_pct": q.get("fiftyTwoWeekChangePercent"),
         "eps_ttm": q.get("epsTrailingTwelveMonths"),
+        "earnings_timestamp": q.get("earningsTimestamp") or q.get("earningsTimestampStart"),
         "price_to_book": q.get("priceToBook"),
         "book_value": q.get("bookValue"),
         "market_state": q.get("marketState"),
@@ -332,6 +333,7 @@ def fetch_chart(ticker: str, range_: str = "1y") -> dict[str, Any]:
         "splits": splits,
         "currency": meta.get("currency"),
         "exchange_name": meta.get("fullExchangeName") or meta.get("exchangeName"),
+        "name": meta.get("longName") or meta.get("shortName"),
         "instrument_type": meta.get("instrumentType"),
         "regular_market_price": meta.get("regularMarketPrice"),
         "regular_market_time": _ts_iso(meta.get("regularMarketTime")),
@@ -485,6 +487,67 @@ def fetch_key_stats(ticker: str) -> dict[str, Any]:
         "fetched_at": result.get("fetched_at"),
         "source": "Yahoo Finance quoteSummary",
         "delayed": True,
+    }
+
+
+def fetch_earnings_date(ticker: str) -> dict[str, Any]:
+    """Next earnings date from Yahoo calendarEvents. Missing stays missing."""
+    crumb = _ensure_crumb()
+    url = (
+        "https://query2.finance.yahoo.com/v10/finance/quoteSummary/"
+        f"{ticker}?modules=calendarEvents"
+    )
+    if crumb:
+        url += f"&crumb={crumb}"
+    empty = {
+        "ok": False,
+        "earnings_date": None,
+        "earnings_date_reason": "Yahoo earnings calendar unavailable",
+        "source": "Yahoo Finance calendarEvents",
+    }
+    try:
+        resp = _SESSION.get(url, timeout=HTTP_TIMEOUT, headers={"User-Agent": HTTP_USER_AGENT, "Accept": "application/json"})
+        if resp.status_code in {401, 403}:
+            global _CRUMB
+            _CRUMB = None
+            crumb = _ensure_crumb()
+            if crumb:
+                url = (
+                    "https://query2.finance.yahoo.com/v10/finance/quoteSummary/"
+                    f"{ticker}?modules=calendarEvents&crumb={crumb}"
+                )
+                resp = _SESSION.get(url, timeout=HTTP_TIMEOUT, headers={"User-Agent": HTTP_USER_AGENT, "Accept": "application/json"})
+        if not (200 <= resp.status_code < 300):
+            empty["earnings_date_reason"] = f"Yahoo earnings calendar HTTP {resp.status_code}"
+            return empty
+        body = resp.json()
+    except (requests.RequestException, ValueError) as exc:
+        empty["earnings_date_reason"] = str(exc)
+        return empty
+    block = (((body or {}).get("quoteSummary") or {}).get("result") or [None])[0]
+    earnings = ((block or {}).get("calendarEvents") or {}).get("earnings") or {}
+    dates = earnings.get("earningsDate") or []
+    raw = None
+    fmt = None
+    if dates and isinstance(dates[0], dict):
+        raw = dates[0].get("raw")
+        fmt = dates[0].get("fmt")
+    if not fmt and isinstance(raw, (int, float)):
+        fmt = datetime.fromtimestamp(int(raw), tz=timezone.utc).date().isoformat()
+    if not fmt:
+        return {
+            "ok": True,
+            "earnings_date": None,
+            "earnings_date_reason": "Yahoo calendar has no earnings date",
+            "source": "Yahoo Finance calendarEvents",
+            "estimate": earnings.get("isEarningsDateEstimate"),
+        }
+    return {
+        "ok": True,
+        "earnings_date": str(fmt)[:10],
+        "earnings_date_reason": None,
+        "source": "Yahoo Finance calendarEvents",
+        "estimate": earnings.get("isEarningsDateEstimate"),
     }
 
 
