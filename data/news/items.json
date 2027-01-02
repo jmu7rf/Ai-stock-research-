@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T15:01:51.336538Z",
+  "updated_at": "2027-01-02T16:40:23.587691Z",
   "items": [
     {
       "headline": "Commerce to be Acquired by Haveli Investments for $4.15 per Share in Cash",
@@ -16706,6 +16706,27 @@
       "host": "finance.yahoo.com",
       "id": "a9538a285a6e304d",
       "ticker": "MLCO",
+      "company_mentioned": true
+    },
+    {
+      "headline": "JetBlue (JBLU) Stock May Be Below Fair Value As Fuel Costs Rise",
+      "summary": "Simply Wall St.",
+      "source": "Simply Wall St.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/jetblue-jblu-stock-may-below-150733299.html",
+      "published_at": "2027-01-02T15:07:33Z",
+      "related": [
+        "JBLU"
+      ],
+      "fetched_at": "2027-01-02T16:39:21.227334Z",
+      "via": "Yahoo Finance search",
+      "catalyst_types": [],
+      "catalyst_type": null,
+      "sentiment": "neutral",
+      "reputable": true,
+      "social": false,
+      "host": "finance.yahoo.com",
+      "id": "d43bc4ca25667af6",
+      "ticker": "JBLU",
       "company_mentioned": true
     }
   ]

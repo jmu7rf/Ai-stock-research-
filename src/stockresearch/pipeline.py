@@ -37,9 +37,11 @@ from .storage import (
     append_evaluations,
     ensure_dirs,
     previous_rank_map,
+    all_ready_pop_snapshots,
     ranking_history,
     read_json,
     save_latest,
+    store_ready_pop_append_only,
     save_ranking_snapshot,
     store_forecasts_append_only,
     verify_forecast_immutability,
@@ -47,6 +49,7 @@ from .storage import (
 )
 from .config import DASHBOARD_DATA_DIR, DATA_DIR
 from .timeutil import (
+    add_trading_days,
     format_ct,
     is_market_hours,
     is_trading_day,
@@ -62,7 +65,9 @@ from .indicators import compute_metrics
 from .market import assess_market_weather
 from .setup import build_setup, chart_series
 from .tradeplan import attach_plan_fields, first_level_hit, summarize_trade_plan_hits
+from .readypop import select_ready_pop
 from .yahoo import (
+    fetch_analyst_view,
     fetch_chart,
     fetch_earnings_date,
     fetch_key_stats,
@@ -381,6 +386,74 @@ def evaluate_due(run: dict[str, Any], price_lookup: dict[str, dict[str, Any]]) -
     return all_evaluations()
 
 
+def evaluate_ready_pop_history(run: dict[str, Any], price_lookup: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Later check of stored Ready-to-pop picks. Does not edit the spotlight files."""
+    as_of = last_completed_trading_day()
+    path = DATA_DIR / "evaluations" / "ready_to_pop.json"
+    existing = read_json(path, {"records": []}) or {"records": []}
+    done = {(rec.get("as_of_date"), rec.get("ticker"), rec.get("horizon_trading_days")) for rec in existing.get("records") or []}
+    new_rows = []
+    for snap in all_ready_pop_snapshots():
+        raw = snap.get("as_of_date")
+        if not raw:
+            continue
+        start = date.fromisoformat(raw)
+        for pick in snap.get("picks") or []:
+            ticker = pick.get("ticker")
+            ref = pick.get("price")
+            later = price_lookup.get(ticker) or {}
+            later_price = later.get("adj_close") or later.get("price")
+            if later_price is None:
+                saved = read_json(DATA_DIR / "prices" / f"{ticker}.json", {}) or {}
+                bars = saved.get("bars") or []
+                if bars and isinstance(bars[-1].get("adj_close"), (int, float)):
+                    later_price = bars[-1]["adj_close"]
+            for horizon in (5, 10):
+                key = (raw, ticker, horizon)
+                if key in done:
+                    continue
+                due = add_trading_days(start, horizon)
+                if as_of < due:
+                    continue
+                ret = None
+                reason = None
+                if not isinstance(ref, (int, float)) or not ref:
+                    reason = "reference price missing"
+                elif not isinstance(later_price, (int, float)):
+                    reason = "later price unavailable"
+                else:
+                    ret = (later_price / ref) - 1.0
+                new_rows.append(
+                    {
+                        "as_of_date": raw,
+                        "ticker": ticker,
+                        "horizon_trading_days": horizon,
+                        "reference_price": ref,
+                        "later_price": later_price,
+                        "actual_return": ret,
+                        "reason": reason,
+                    }
+                )
+    if new_rows:
+        existing.setdefault("records", []).extend(new_rows)
+        existing["updated_at"] = to_iso(now_utc())
+        write_json(path, existing)
+        _log(run, f"Wrote {len(new_rows)} Ready-to-pop evaluations")
+    records = existing.get("records") or []
+    if not records:
+        return {
+            "ready": False,
+            "message": "Not enough data yet. Ready-to-pop results appear after stored spotlight picks have later prices.",
+        }
+    rets = [r["actual_return"] for r in records if isinstance(r.get("actual_return"), (int, float))]
+    return {
+        "ready": True,
+        "count": len(records),
+        "average_actual_return": (sum(rets) / len(rets)) if rets else None,
+        "message": "Average later return of stored Ready-to-pop picks. A small sample is not proof.",
+    }
+
+
 def evaluate_trade_plans(run: dict[str, Any]) -> dict[str, Any]:
     """Check stored entry/stop/target after 2 weeks. Does not edit forecast files."""
     path = DATA_DIR / "evaluations" / "trade_plans.json"
@@ -509,6 +582,7 @@ def build_app_payload(
                 "earnings_date": row.get("earnings_date"),
                 "earnings_warning": row.get("earnings_warning"),
                 "liquidity_warning": row.get("liquidity_warning"),
+                "analyst": row.get("analyst"),
             }
         )
     return {
@@ -530,6 +604,8 @@ def build_app_payload(
         "rating_validation": summarize_rating_performance(evaluations, forecasts),
         "market_weather": run.get("market_weather"),
         "trade_plan_validation": run.get("trade_plan_validation") or summarize_trade_plan_hits([]),
+        "ready_to_pop": run.get("ready_to_pop"),
+        "ready_to_pop_validation": run.get("ready_to_pop_validation"),
         "rating_method_note": (
             "Rankings switched to the combined 1-10 rating. "
             "The first ranking under the new method can show large movement versus the prior score-based order."
@@ -579,6 +655,13 @@ def _attach_ratings(run: dict[str, Any], rows: list[dict[str, Any]], weather: di
         row["chart"] = chart_series(bars or [])
         row["key_stats_fetched_at"] = stats.get("fetched_at")
         row["market_weather"] = weather
+        analyst = _safe(
+            run,
+            f"analyst:{row['ticker']}",
+            lambda t=row["ticker"]: fetch_analyst_view(t),
+            {"covered": False, "reason": "No analyst coverage", "source": "Yahoo Finance quoteSummary"},
+        )
+        row["analyst"] = analyst
         info = compute_rating(row)
         row["rating_info"] = info
         row["rating"] = info.get("rating")
@@ -662,6 +745,7 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
     rss_items = rss.get("items") or []
 
     working: list[dict[str, Any]] = []
+    research_pool: list[dict[str, Any]] = []
     if mode in {"all", "daily"}:
         deep = candidates[:DEEP_RESEARCH_N]
         _log(run, f"Deep research on {len(deep)} candidates")
@@ -722,6 +806,7 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
         _attach_ratings(run, refreshed, weather)
         refreshed.sort(key=lambda r: (r.get("rating") or 0, r.get("score") or 0), reverse=True)
         working = refreshed[:TOP_N]
+        research_pool = list(kept)
     elif mode == "rankings":
         # refresh quotes/history for current top 50 and re-rank
         tickers = [r.get("ticker") for r in latest_top if r.get("ticker")]
@@ -783,6 +868,24 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
     for row in ranked:
         row["previous_rating"] = previous_ratings.get(row.get("ticker"))
 
+    spotlight_rows = list(ranked)
+    if research_pool:
+        rated = {r.get("ticker") for r in ranked}
+        extras = []
+        for row in research_pool:
+            if row.get("ticker") in rated:
+                continue
+            filled = row if row.get("bars_full") else enrich_candidate(
+                run, dict(row), ticker_map, rss_items, fetch_history=True, fetch_news=False, fetch_filing_flags=False
+            )
+            extras.append(filled)
+        if extras:
+            _log(run, f"Rating {len(extras)} additional researched names for the Ready-to-pop scan")
+            _attach_ratings(run, extras, weather)
+            spotlight_rows.extend(extras)
+    run["ready_to_pop"] = select_ready_pop(spotlight_rows, last_completed_trading_day().isoformat())
+    _log(run, f"Ready-to-pop scan: {run['ready_to_pop'].get('qualified_count')} qualified of {run['ready_to_pop'].get('scanned')}")
+
     forecasts = []
     for row in ranked:
         fc = build_forecast(row)
@@ -794,6 +897,17 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
     if mode in {"all", "daily"}:
         stored = store_forecasts_append_only(as_of_date, forecasts)
         _log(run, f"Forecast store: {stored}")
+        pop_store = store_ready_pop_append_only(as_of_date, run.get("ready_to_pop") or {})
+        _log(run, f"Ready-to-pop store: wrote={pop_store.get('wrote')}")
+        if not pop_store.get("wrote") and pop_store.get("payload"):
+            # Keep the dashboard aligned with the immutable stored spotlight for the day.
+            stored_pop = pop_store["payload"]
+            run["ready_to_pop"] = {
+                **(run.get("ready_to_pop") or {}),
+                "picks": stored_pop.get("picks") or [],
+                "empty": not (stored_pop.get("picks") or []),
+                "stored_immutable": True,
+            }
         save_ranking_snapshot(
             as_of_date,
             {
@@ -863,6 +977,7 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
     }
     evaluations = evaluate_due(run, price_lookup)
     run["trade_plan_validation"] = evaluate_trade_plans(run)
+    run["ready_to_pop_validation"] = evaluate_ready_pop_history(run, price_lookup)
 
     # reload forecasts from disk so dashboard shows immutable stored set for the day
     stored_today = read_json(DATA_DIR / "forecasts" / f"{as_of_date}.json", None)
