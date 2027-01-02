@@ -169,13 +169,21 @@ function render(app) {
           <div class="meta">${esc(item.source || "source unknown")} · ${esc(item.catalyst_type || "filing/news")} · ${esc(formatCtDate(item.published_at))} · ${esc(item.sentiment || "")}</div>
         </li>`;
       }).join("");
+      const safeTicker = String(group.ticker || "unknown").replace(/[^A-Za-z0-9_-]/g, "") || "unknown";
+      const listId = `news-list-${safeTicker}`;
+      const newestDate = formatCtDate(group.items[0] && group.items[0].published_at);
+      art.classList.add("collapsed");
       art.innerHTML = `<header class="news-card-head">
-          <div>${tickerLink(group.ticker)}${group.name ? ` <span class="muted">${esc(group.name)}</span>` : ""}</div>
-          <span class="count">${esc(countLabel)}</span>
+          <button type="button" class="news-toggle" aria-expanded="false" aria-controls="${listId}" aria-label="Expand headlines for ${esc(group.ticker)}">+</button>
+          <div class="news-card-title">
+            <div>${tickerLink(group.ticker)}${group.name ? ` <span class="muted">${esc(group.name)}</span>` : ""}</div>
+            <div class="meta">Newest ${esc(newestDate)} · ${esc(countLabel)}</div>
+          </div>
         </header>
-        <ul class="news-list">${headlines}</ul>`;
+        <ul class="news-list" id="${listId}" hidden>${headlines}</ul>`;
       news.appendChild(art);
     });
+    bindNewsToggles();
   }
 
   const forecastBody = $("forecasts").querySelector("tbody");
@@ -249,6 +257,38 @@ function render(app) {
     li.textContent = `${s.name}: ${s.status} — ${s.detail || ""}`;
     src.appendChild(li);
   });
+}
+
+function setNewsCardExpanded(card, expanded) {
+  const button = card.querySelector(".news-toggle");
+  const list = card.querySelector(".news-list");
+  if (!button || !list) return;
+  button.setAttribute("aria-expanded", expanded ? "true" : "false");
+  button.textContent = expanded ? "−" : "+";
+  const ticker = (card.querySelector(".ticker-link") || {}).textContent || "company";
+  button.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} headlines for ${ticker}`);
+  list.hidden = !expanded;
+  card.classList.toggle("collapsed", !expanded);
+}
+
+function bindNewsToggles() {
+  document.querySelectorAll(".news-card").forEach((card) => {
+    const button = card.querySelector(".news-toggle");
+    if (!button) return;
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      setNewsCardExpanded(card, !expanded);
+    });
+  });
+  const expandAll = $("news-expand-all");
+  const collapseAll = $("news-collapse-all");
+  if (expandAll) {
+    expandAll.onclick = () => document.querySelectorAll(".news-card").forEach((card) => setNewsCardExpanded(card, true));
+  }
+  if (collapseAll) {
+    collapseAll.onclick = () => document.querySelectorAll(".news-card").forEach((card) => setNewsCardExpanded(card, false));
+  }
 }
 
 load().then(render).catch((err) => {
