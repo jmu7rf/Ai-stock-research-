@@ -1,0 +1,1072 @@
+{
+  "research_only": true,
+  "rating_label": "backtest rating (no news/analyst inputs)",
+  "bias_note": "Survivorship bias: the universe is today's listed symbols. Older Nasdaq Trader symbol files were not available from the free endpoint, so delisted losers are mostly missing. That flatters results, especially under $5.",
+  "input_note": "Backtest rating (no news/analyst inputs). Free historical news and analyst data are not reliably available, so those inputs are excluded. Catalysts use only SEC filings filed on or before the as-of date. Fundamentals use only facts filed on or before that date.",
+  "sample": "weekly",
+  "years_requested": 2.0,
+  "start": "2024-12-31",
+  "end": "2026-12-15",
+  "sample_dates": 99,
+  "universe_symbols": 5250,
+  "symbols_with_tier_history": 4810,
+  "elapsed_seconds": 3185.0,
+  "tiers": {
+    "under5": {
+      "observations": 63610,
+      "horizons": {
+        "1": {
+          "count": 63609,
+          "average_return": 0.008794457078506799,
+          "median_return": 0.0,
+          "hot_pct": 0.3746167995095034,
+          "flat_pct": 0.2249996069738559,
+          "not_hot_pct": 0.4003835935166407,
+          "tier_baseline_average": 0.008794457078506799,
+          "spy_average": 0.0009825465325629104,
+          "rating_7plus_average": 0.012395021475487551,
+          "rating_7plus_count": 312,
+          "rating_7plus_minus_baseline": 0.0036005643969807526,
+          "spearman": -0.0112918005291884,
+          "spearman_count": 63609,
+          "by_rating_bucket": {
+            "1-3": {
+              "count": 27118,
+              "average_return": 0.014560956001744401,
+              "median_return": 0.0,
+              "hot_pct": 0.39342871893207465,
+              "flat_pct": 0.1976546942989896,
+              "not_hot_pct": 0.4089165867689358
+            },
+            "4-6": {
+              "count": 34786,
+              "average_return": 0.004535419336880514,
+              "median_return": 0.0,
+              "hot_pct": 0.36046110504225837,
+              "flat_pct": 0.2471684010808946,
+              "not_hot_pct": 0.392370493876847
+            },
+            "7-8": {
+              "count": 1691,
+              "average_return": 0.003884756938839565,
+              "median_return": -0.0036363601684570312,
+              "hot_pct": 0.3636901241868717,
+              "flat_pct": 0.20816085156712005,
+              "not_hot_pct": 0.42814902424600826
+            },
+            "9-10": {
+              "count": 14,
+              "average_return": 0.0145996010807876,
+              "median_return": -0.000590383418746232,
+              "hot_pct": 0.42857142857142855,
+              "flat_pct": 0.14285714285714285,
+              "not_hot_pct": 0.42857142857142855
+            }
+          },
+          "by_verdict": {
+            "Avoid": {
+              "count": 54868,
+              "average_return": 0.009494850181476793,
+              "median_return": 0.0,
+              "hot_pct": 0.37830793905372895,
+              "flat_pct": 0.2225705329153605,
+              "not_hot_pct": 0.39912152803091056
+            },
+            "Watch": {
+              "count": 8454,
+              "average_return": 0.004077178469173888,
+              "median_return": -0.0022598878209049156,
+              "hot_pct": 0.3488289567068843,
+              "flat_pct": 0.2428436243198486,
+              "not_hot_pct": 0.4083274189732671
+            },
+            "Strong setup": {
+              "count": 287,
+              "average_return": 0.013849176902697474,
+              "median_return": 0.0019194064560816848,
+              "hot_pct": 0.42857142857142855,
+              "flat_pct": 0.16376306620209058,
+              "not_hot_pct": 0.4076655052264808
+            }
+          },
+          "by_weather": {
+            "Headwind": {
+              "count": 18448,
+              "average_return": 0.003897938446626658,
+              "median_return": 0.0,
+              "hot_pct": 0.40784908933217695,
+              "flat_pct": 0.2073937554206418,
+              "not_hot_pct": 0.3847571552471813
+            },
+            "Tailwind": {
+              "count": 28647,
+              "average_return": 0.0037872368960374446,
+              "median_return": 0.0,
+              "hot_pct": 0.3640171745732537,
+              "flat_pct": 0.23419555276294202,
+              "not_hot_pct": 0.40178727266380426
+            },
+            "Mixed": {
+              "count": 16514,
+              "average_return": 0.022950495124293674,
+              "median_return": -0.002453980612260487,
+              "hot_pct": 0.3558798595131404,
+              "flat_pct": 0.22871502967179363,
+              "not_hot_pct": 0.415405110815066
+            }
+          }
+        },
+        "5": {
+          "count": 63607,
+          "average_return": 0.0172166150820753,
+          "median_return": -0.0066889568102751484,
+          "hot_pct": 0.4182401308032135,
+          "flat_pct": 0.09854261323439244,
+          "not_hot_pct": 0.48321725596239407,
+          "tier_baseline_average": 0.0172166150820753,
+          "spy_average": 0.0025992544888143905,
+          "rating_7plus_average": 0.022004120084045866,
+          "rating_7plus_count": 312,
+          "rating_7plus_minus_baseline": 0.004787505001970567,
+          "spearman": 0.03869477624123476,
+          "spearman_count": 63607,
+          "by_rating_bucket": {
+            "1-3": {
+              "count": 27116,
+              "average_return": 0.025762581235779788,
+              "median_return": -0.010989033062138776,
+              "hot_pct": 0.41064316270836404,
+              "flat_pct": 0.08629591385160053,
+              "not_hot_pct": 0.5030609234400354
+            },
+            "4-6": {
+              "count": 34786,
+              "average_return": 0.010581207670390506,
+              "median_return": -0.004338411169231227,
+              "hot_pct": 0.4225837980796872,
+              "flat_pct": 0.10797447248893233,
+              "not_hot_pct": 0.46944172943138046
+            },
+            "7-8": {
+              "count": 1691,
+              "average_return": 0.016915455918115448,
+              "median_return": 0.0,
+              "hot_pct": 0.4512123004139562,
+              "flat_pct": 0.10112359550561797,
+              "not_hot_pct": 0.4476641040804258
+            },
+            "9-10": {
+              "count": 14,
+              "average_return": -0.011631660255611322,
+              "median_return": -0.01821142170842166,
+              "hot_pct": 0.35714285714285715,
+              "flat_pct": 0.07142857142857142,
+              "not_hot_pct": 0.5714285714285714
+            }
+          },
+          "by_verdict": {
+            "Avoid": {
+              "count": 54866,
+              "average_return": 0.017530926583122084,
+              "median_return": -0.0074626792643007756,
+              "hot_pct": 0.41564903583275614,
+              "flat_pct": 0.09714577333867969,
+              "not_hot_pct": 0.4872051908285641
+            },
+            "Watch": {
+              "count": 8454,
+              "average_return": 0.015007095435127807,
+              "median_return": -0.0024723710930411036,
+              "hot_pct": 0.43222143364088006,
+              "flat_pct": 0.10882422521883132,
+              "not_hot_pct": 0.4589543411402886
+            },
+            "Strong setup": {
+              "count": 287,
+              "average_return": 0.022214051593786668,
+              "median_return": 0.012422348291186713,
+              "hot_pct": 0.5017421602787456,
+              "flat_pct": 0.0627177700348432,
+              "not_hot_pct": 0.4355400696864111
+            }
+          },
+          "by_weather": {
+            "Headwind": {
+              "count": 18448,
+              "average_return": 0.004212592488402487,
+              "median_return": -0.008136693916774018,
+              "hot_pct": 0.4229726799653079,
+              "flat_pct": 0.08591717259323504,
+              "not_hot_pct": 0.4911101474414571
+            },
+            "Tailwind": {
+              "count": 28647,
+              "average_return": 0.021758789952629927,
+              "median_return": -0.0015290140830283017,
+              "hot_pct": 0.4359618808252173,
+              "flat_pct": 0.10479282298320941,
+              "not_hot_pct": 0.4592452961915733
+            },
+            "Mixed": {
+              "count": 16512,
+              "average_return": 0.02386502383275951,
+              "median_return": -0.013385378966981998,
+              "hot_pct": 0.38220687984496127,
+              "flat_pct": 0.1018047480620155,
+              "not_hot_pct": 0.5159883720930233
+            }
+          }
+        },
+        "10": {
+          "count": 63607,
+          "average_return": 0.03270377729299279,
+          "median_return": -0.009950127817464627,
+          "hot_pct": 0.4328139984592891,
+          "flat_pct": 0.06750829311239329,
+          "not_hot_pct": 0.49967770842831766,
+          "tier_baseline_average": 0.03270377729299279,
+          "spy_average": 0.005067995457448447,
+          "rating_7plus_average": 0.030285302760705617,
+          "rating_7plus_count": 312,
+          "rating_7plus_minus_baseline": -0.0024184745322871765,
+          "spearman": 0.04335071528745875,
+          "spearman_count": 63607,
+          "by_rating_bucket": {
+            "1-3": {
+              "count": 27117,
+              "average_return": 0.046458771885466515,
+              "median_return": -0.016129016752173708,
+              "hot_pct": 0.42467824611867094,
+              "flat_pct": 0.05970424456982704,
+              "not_hot_pct": 0.515617509311502
+            },
+            "4-6": {
+              "count": 34785,
+              "average_return": 0.02224516455355809,
+              "median_return": -0.007168555111767949,
+              "hot_pct": 0.4367687221503522,
+              "flat_pct": 0.07396866465430502,
+              "not_hot_pct": 0.4892626131953428
+            },
+            "7-8": {
+              "count": 1691,
+              "average_return": 0.027789570493246738,
+              "median_return": 0.005291000285156278,
+              "hot_pct": 0.48196333530455354,
+              "flat_pct": 0.05972797161442933,
+              "not_hot_pct": 0.4583086930810171
+            },
+            "9-10": {
+              "count": 14,
+              "average_return": -0.030254831600095795,
+              "median_return": -0.007630823055623903,
+              "hot_pct": 0.42857142857142855,
+              "flat_pct": 0.07142857142857142,
+              "not_hot_pct": 0.5
+            }
+          },
+          "by_verdict": {
+            "Avoid": {
+              "count": 54866,
+              "average_return": 0.03361116418061824,
+              "median_return": -0.010989065691980104,
+              "hot_pct": 0.43024824116939453,
+              "flat_pct": 0.06679911056027413,
+              "not_hot_pct": 0.5029526482703314
+            },
+            "Watch": {
+              "count": 8454,
+              "average_return": 0.026936515897355868,
+              "median_return": -0.004848487348516506,
+              "hot_pct": 0.44830849302105513,
+              "flat_pct": 0.07180033120416371,
+              "not_hot_pct": 0.4798911757747812
+            },
+            "Strong setup": {
+              "count": 287,
+              "average_return": 0.029120985872284396,
+              "median_return": 0.0019256165260557179,
+              "hot_pct": 0.46689895470383275,
+              "flat_pct": 0.07665505226480836,
+              "not_hot_pct": 0.4564459930313589
+            }
+          },
+          "by_weather": {
+            "Headwind": {
+              "count": 18446,
+              "average_return": 0.014172100913295783,
+              "median_return": -0.006741654153806287,
+              "hot_pct": 0.4499078390979074,
+              "flat_pct": 0.060555133904369514,
+              "not_hot_pct": 0.48953702699772306
+            },
+            "Tailwind": {
+              "count": 28647,
+              "average_return": 0.05109898849212548,
+              "median_return": -0.00409835665112579,
+              "hot_pct": 0.44852864174259083,
+              "flat_pct": 0.07424861242014871,
+              "not_hot_pct": 0.47722274583726043
+            },
+            "Mixed": {
+              "count": 16514,
+              "average_return": 0.021493149176142673,
+              "median_return": -0.025575388470898186,
+              "hot_pct": 0.3864599733559404,
+              "flat_pct": 0.06358241492067337,
+              "not_hot_pct": 0.5499576117233862
+            }
+          }
+        }
+      },
+      "ready_pop": {
+        "count": 233,
+        "forward_10_count": 233,
+        "average_return_10": 0.015886108186067102,
+        "median_return_10": -0.009345896432088385
+      },
+      "trade_plan": {
+        "count": 63591,
+        "target_first_pct": 0.16546366624207828,
+        "stop_first_pct": 0.3756191913950087,
+        "neither_pct": 0.458917142362913
+      },
+      "components": {
+        "research_score": {
+          "spearman": 0.0217993476968891,
+          "count": 63607
+        },
+        "signal_checklist": {
+          "spearman": 0.018261864534004836,
+          "count": 63607
+        },
+        "trend": {
+          "spearman": 0.013877260349707727,
+          "count": 63607
+        },
+        "momentum": {
+          "spearman": -0.004411021120525256,
+          "count": 63607
+        },
+        "volume": {
+          "spearman": 0.023406977775202304,
+          "count": 63601
+        },
+        "breakout": {
+          "spearman": 0.012232406408089725,
+          "count": 63607
+        },
+        "range": {
+          "spearman": 0.04585395251941281,
+          "count": 63607
+        }
+      },
+      "label": "Under $5",
+      "plain_verdict": "In the backtest window, stocks rated 7+ did about the same as the average Under $5 stock over 2 weeks (rated 7+ samples: 312; tier samples: 63607). Past results do not guarantee future results."
+    },
+    "mid": {
+      "observations": 173856,
+      "horizons": {
+        "1": {
+          "count": 173856,
+          "average_return": 0.0010732635729828295,
+          "median_return": 0.0,
+          "hot_pct": 0.3163825234676974,
+          "flat_pct": 0.36635491441192714,
+          "not_hot_pct": 0.31726256212037546,
+          "tier_baseline_average": 0.0010732635729828295,
+          "spy_average": 0.0009372429861936857,
+          "rating_7plus_average": 0.0012976662285492824,
+          "rating_7plus_count": 2031,
+          "rating_7plus_minus_baseline": 0.00022440265556645297,
+          "spearman": -0.01848966835503295,
+          "spearman_count": 173856,
+          "by_rating_bucket": {
+            "4-6": {
+              "count": 136393,
+              "average_return": 0.0008543288119514269,
+              "median_return": 0.0,
+              "hot_pct": 0.3074571275651976,
+              "flat_pct": 0.38424992484951576,
+              "not_hot_pct": 0.30829294758528664
+            },
+            "1-3": {
+              "count": 25414,
+              "average_return": 0.002605391689614672,
+              "median_return": 0.0,
+              "hot_pct": 0.36558589753679077,
+              "flat_pct": 0.2772487605256945,
+              "not_hot_pct": 0.35716534193751476
+            },
+            "7-8": {
+              "count": 11976,
+              "average_return": 0.0003349793878263741,
+              "median_return": -0.0008428349027496673,
+              "hot_pct": 0.31279225116900466,
+              "flat_pct": 0.3527054108216433,
+              "not_hot_pct": 0.33450233800935203
+            },
+            "9-10": {
+              "count": 73,
+              "average_return": -0.002141033595398918,
+              "median_return": 0.006214871237476771,
+              "hot_pct": 0.4520547945205479,
+              "flat_pct": 0.1917808219178082,
+              "not_hot_pct": 0.3561643835616438
+            }
+          },
+          "by_verdict": {
+            "Avoid": {
+              "count": 116709,
+              "average_return": 0.001557223491002148,
+              "median_return": 0.0,
+              "hot_pct": 0.32815806835805295,
+              "flat_pct": 0.35362311389867107,
+              "not_hot_pct": 0.31821881774327604
+            },
+            "Watch": {
+              "count": 55235,
+              "average_return": 3.0113960709002973e-05,
+              "median_return": -0.0008184076472492752,
+              "hot_pct": 0.29001538879333755,
+              "flat_pct": 0.39607133158323526,
+              "not_hot_pct": 0.3139132796234272
+            },
+            "Strong setup": {
+              "count": 1912,
+              "average_return": 0.0016673486994619909,
+              "median_return": 0.0,
+              "hot_pct": 0.35930962343096234,
+              "flat_pct": 0.2850418410041841,
+              "not_hot_pct": 0.35564853556485354
+            }
+          },
+          "by_weather": {
+            "Mixed": {
+              "count": 43811,
+              "average_return": -0.0006117572887461306,
+              "median_return": -0.0008247001955268285,
+              "hot_pct": 0.3017735271963662,
+              "flat_pct": 0.36602679692314716,
+              "not_hot_pct": 0.33219967588048666
+            },
+            "Headwind": {
+              "count": 44763,
+              "average_return": 0.003384357096181124,
+              "median_return": 0.001707508780421918,
+              "hot_pct": 0.3572146638965217,
+              "flat_pct": 0.3479659540245292,
+              "not_hot_pct": 0.29481938207894914
+            },
+            "Tailwind": {
+              "count": 85282,
+              "average_return": 0.000725839375547054,
+              "median_return": -0.0006443399983032116,
+              "hot_pct": 0.3024553833165263,
+              "flat_pct": 0.376175511831336,
+              "not_hot_pct": 0.3213691048521376
+            }
+          }
+        },
+        "5": {
+          "count": 173855,
+          "average_return": 0.0016899731568835409,
+          "median_return": 0.0,
+          "hot_pct": 0.4157775157458802,
+          "flat_pct": 0.16567254321129676,
+          "not_hot_pct": 0.41854994104282306,
+          "tier_baseline_average": 0.0016899731568835409,
+          "spy_average": 0.0027007105159645014,
+          "rating_7plus_average": -0.0006341354945349675,
+          "rating_7plus_count": 2031,
+          "rating_7plus_minus_baseline": -0.0023241086514185086,
+          "spearman": 0.01604551362248217,
+          "spearman_count": 173855,
+          "by_rating_bucket": {
+            "4-6": {
+              "count": 136392,
+              "average_return": 0.0018481859436687864,
+              "median_return": 6.545789347545128e-05,
+              "hot_pct": 0.4161607718927796,
+              "flat_pct": 0.1736832072262303,
+              "not_hot_pct": 0.41015602088099007
+            },
+            "1-3": {
+              "count": 25414,
+              "average_return": 0.0004504362483531047,
+              "median_return": -0.00338078871536146,
+              "hot_pct": 0.4135122373494924,
+              "flat_pct": 0.12355394664358228,
+              "not_hot_pct": 0.4629338160069253
+            },
+            "7-8": {
+              "count": 11976,
+              "average_return": 0.00265090141900011,
+              "median_return": 0.0,
+              "hot_pct": 0.4163326653306613,
+              "flat_pct": 0.16407815631262526,
+              "not_hot_pct": 0.41958917835671344
+            },
+            "9-10": {
+              "count": 73,
+              "average_return": -0.020028441759947866,
+              "median_return": -0.007346181926900175,
+              "hot_pct": 0.3972602739726027,
+              "flat_pct": 0.1232876712328767,
+              "not_hot_pct": 0.4794520547945205
+            }
+          },
+          "by_verdict": {
+            "Avoid": {
+              "count": 116708,
+              "average_return": 0.0015942203471178546,
+              "median_return": 0.0,
+              "hot_pct": 0.4178719539363197,
+              "flat_pct": 0.15940638173904104,
+              "not_hot_pct": 0.42272166432463926
+            },
+            "Watch": {
+              "count": 55235,
+              "average_return": 0.00197304630022125,
+              "median_return": 0.0,
+              "hot_pct": 0.41107993120304154,
+              "flat_pct": 0.18013940436317552,
+              "not_hot_pct": 0.4087806644337829
+            },
+            "Strong setup": {
+              "count": 1912,
+              "average_return": -0.0006428857082443962,
+              "median_return": -0.0026085454231438154,
+              "hot_pct": 0.4236401673640167,
+              "flat_pct": 0.13023012552301255,
+              "not_hot_pct": 0.44612970711297073
+            }
+          },
+          "by_weather": {
+            "Mixed": {
+              "count": 43811,
+              "average_return": -0.0018179043218552655,
+              "median_return": -0.0033865357796732942,
+              "hot_pct": 0.38684348679555364,
+              "flat_pct": 0.16632809111866884,
+              "not_hot_pct": 0.44682842208577755
+            },
+            "Headwind": {
+              "count": 44762,
+              "average_return": 0.0035438358579418737,
+              "median_return": 0.0029382696238104966,
+              "hot_pct": 0.4481479826638667,
+              "flat_pct": 0.14892095974263886,
+              "not_hot_pct": 0.40293105759349446
+            },
+            "Tailwind": {
+              "count": 85282,
+              "average_return": 0.002518999422640122,
+              "median_return": 0.0,
+              "hot_pct": 0.41365118078844304,
+              "flat_pct": 0.1741281864871837,
+              "not_hot_pct": 0.41222063272437326
+            }
+          }
+        },
+        "10": {
+          "count": 173855,
+          "average_return": 0.0032149838753828494,
+          "median_return": 0.0,
+          "hot_pct": 0.44200051767277326,
+          "flat_pct": 0.11514192861867649,
+          "not_hot_pct": 0.44285755370855023,
+          "tier_baseline_average": 0.0032149838753828494,
+          "spy_average": 0.005248858670971031,
+          "rating_7plus_average": 0.004055322333505462,
+          "rating_7plus_count": 2031,
+          "rating_7plus_minus_baseline": 0.0008403384581226127,
+          "spearman": 0.01782965326109131,
+          "spearman_count": 173855,
+          "by_rating_bucket": {
+            "4-6": {
+              "count": 136393,
+              "average_return": 0.0035250609651029273,
+              "median_return": 0.000869585120159666,
+              "hot_pct": 0.4432045632840395,
+              "flat_pct": 0.12093729150322964,
+              "not_hot_pct": 0.43585814521273086
+            },
+            "1-3": {
+              "count": 25413,
+              "average_return": 0.0006761684041331452,
+              "median_return": -0.005970073954459032,
+              "hot_pct": 0.430606382560107,
+              "flat_pct": 0.08409081965922953,
+              "not_hot_pct": 0.48530279778066343
+            },
+            "7-8": {
+              "count": 11976,
+              "average_return": 0.005147864852135924,
+              "median_return": 0.0017585573263511067,
+              "hot_pct": 0.4519873079492318,
+              "flat_pct": 0.11531396125584502,
+              "not_hot_pct": 0.43269873079492316
+            },
+            "9-10": {
+              "count": 73,
+              "average_return": -0.009409803863200995,
+              "median_return": 0.023437492952146144,
+              "hot_pct": 0.5205479452054794,
+              "flat_pct": 0.0684931506849315,
+              "not_hot_pct": 0.410958904109589
+            }
+          },
+          "by_verdict": {
+            "Avoid": {
+              "count": 116708,
+              "average_return": 0.0028798824906715995,
+              "median_return": 0.0,
+              "hot_pct": 0.4430973026699112,
+              "flat_pct": 0.1107207732117764,
+              "not_hot_pct": 0.44618192411831237
+            },
+            "Watch": {
+              "count": 55235,
+              "average_return": 0.003913125910954755,
+              "median_return": 0.00038107913169360685,
+              "hot_pct": 0.4396306689598986,
+              "flat_pct": 0.12470353942246763,
+              "not_hot_pct": 0.43566579161763375
+            },
+            "Strong setup": {
+              "count": 1912,
+              "average_return": 0.003501143431902892,
+              "median_return": -0.0010706239983269694,
+              "hot_pct": 0.4435146443514644,
+              "flat_pct": 0.1087866108786611,
+              "not_hot_pct": 0.4476987447698745
+            }
+          },
+          "by_weather": {
+            "Mixed": {
+              "count": 43811,
+              "average_return": -0.004224193974364409,
+              "median_return": -0.008274180128554076,
+              "hot_pct": 0.3995115381981694,
+              "flat_pct": 0.10892241674465317,
+              "not_hot_pct": 0.49156604505717744
+            },
+            "Headwind": {
+              "count": 44762,
+              "average_return": 0.008993200730740829,
+              "median_return": 0.006811541806832633,
+              "hot_pct": 0.48465216031455255,
+              "flat_pct": 0.10314552522228676,
+              "not_hot_pct": 0.4122023144631607
+            },
+            "Tailwind": {
+              "count": 85282,
+              "average_return": 0.004003817133230264,
+              "median_return": 0.0006276449644726512,
+              "hot_pct": 0.4414413358035693,
+              "flat_pct": 0.12463356863112966,
+              "not_hot_pct": 0.433925095565301
+            }
+          }
+        }
+      },
+      "ready_pop": {
+        "count": 1623,
+        "forward_10_count": 1623,
+        "average_return_10": 0.0004562104574772322,
+        "median_return_10": -0.003578093918707448
+      },
+      "trade_plan": {
+        "count": 173845,
+        "target_first_pct": 0.15496563030285598,
+        "stop_first_pct": 0.2883085507204694,
+        "neither_pct": 0.5567258189766746
+      },
+      "components": {
+        "research_score": {
+          "spearman": 0.002716375847039289,
+          "count": 173855
+        },
+        "signal_checklist": {
+          "spearman": 0.01599665944681092,
+          "count": 173855
+        },
+        "trend": {
+          "spearman": -0.0077632113176234595,
+          "count": 173855
+        },
+        "momentum": {
+          "spearman": -0.011376528705258957,
+          "count": 173855
+        },
+        "volume": {
+          "spearman": 0.019176272712628183,
+          "count": 173850
+        },
+        "breakout": {
+          "spearman": 0.00039027394612558555,
+          "count": 173855
+        },
+        "range": {
+          "spearman": 0.013459130329672693,
+          "count": 173855
+        }
+      },
+      "label": "$5-$50",
+      "plain_verdict": "In the backtest window, stocks rated 7+ did about the same as the average $5-$50 stock over 2 weeks (rated 7+ samples: 2031; tier samples: 173855). Past results do not guarantee future results."
+    },
+    "high": {
+      "observations": 50400,
+      "horizons": {
+        "1": {
+          "count": 50400,
+          "average_return": 0.0009014383058929196,
+          "median_return": 0.0001362951388074185,
+          "hot_pct": 0.2878373015873016,
+          "flat_pct": 0.4305952380952381,
+          "not_hot_pct": 0.2815674603174603,
+          "tier_baseline_average": 0.0009014383058929196,
+          "spy_average": 0.0009625487566834536,
+          "rating_7plus_average": 0.0022681271212372936,
+          "rating_7plus_count": 759,
+          "rating_7plus_minus_baseline": 0.001366688815344374,
+          "spearman": -0.0362111237628349,
+          "spearman_count": 50400,
+          "by_rating_bucket": {
+            "4-6": {
+              "count": 43418,
+              "average_return": 0.0009353984486140243,
+              "median_return": 0.00015675459494479682,
+              "hot_pct": 0.2852042931503063,
+              "flat_pct": 0.43790593762955454,
+              "not_hot_pct": 0.27688976922013914
+            },
+            "7-8": {
+              "count": 4770,
+              "average_return": -8.259889557134981e-05,
+              "median_return": -0.0005047499104162689,
+              "hot_pct": 0.2849056603773585,
+              "flat_pct": 0.40985324947589097,
+              "not_hot_pct": 0.30524109014675055
+            },
+            "1-3": {
+              "count": 2166,
+              "average_return": 0.0021782111870971557,
+              "median_return": 0.0009627589866343378,
+              "hot_pct": 0.34579870729455214,
+              "flat_pct": 0.33240997229916897,
+              "not_hot_pct": 0.32179132040627884
+            },
+            "9-10": {
+              "count": 46,
+              "average_return": 0.010768523384833546,
+              "median_return": 0.004370848022733909,
+              "hot_pct": 0.34782608695652173,
+              "flat_pct": 0.30434782608695654,
+              "not_hot_pct": 0.34782608695652173
+            }
+          },
+          "by_verdict": {
+            "Avoid": {
+              "count": 28466,
+              "average_return": 0.0013401030807111555,
+              "median_return": 0.0005678832313404936,
+              "hot_pct": 0.3039064146701328,
+              "flat_pct": 0.4173751141712921,
+              "not_hot_pct": 0.2787184711585751
+            },
+            "Watch": {
+              "count": 21201,
+              "average_return": 0.0002523407012305604,
+              "median_return": -0.0005193972736877717,
+              "hot_pct": 0.26446865713881423,
+              "flat_pct": 0.4513938021791425,
+              "not_hot_pct": 0.2841375406820433
+            },
+            "Strong setup": {
+              "count": 733,
+              "average_return": 0.0026401652315010704,
+              "median_return": 0.0016329917109647596,
+              "hot_pct": 0.339699863574352,
+              "flat_pct": 0.3424283765347885,
+              "not_hot_pct": 0.3178717598908595
+            }
+          },
+          "by_weather": {
+            "Tailwind": {
+              "count": 24411,
+              "average_return": 0.0007281329483302976,
+              "median_return": -0.0002424912700325077,
+              "hot_pct": 0.27274589324484866,
+              "flat_pct": 0.44496333620089307,
+              "not_hot_pct": 0.28229077055425833
+            },
+            "Mixed": {
+              "count": 13038,
+              "average_return": -0.0006376791304651098,
+              "median_return": -0.0005311883637488246,
+              "hot_pct": 0.2769596563890167,
+              "flat_pct": 0.4262923761313085,
+              "not_hot_pct": 0.2967479674796748
+            },
+            "Headwind": {
+              "count": 12951,
+              "average_return": 0.0027775536806668487,
+              "median_return": 0.0016440325448370263,
+              "hot_pct": 0.32723341826885954,
+              "flat_pct": 0.40784495405760174,
+              "not_hot_pct": 0.2649216276735387
+            }
+          }
+        },
+        "5": {
+          "count": 50399,
+          "average_return": 0.0016064075757931666,
+          "median_return": 0.0013712502951208627,
+          "hot_pct": 0.4172701839322209,
+          "flat_pct": 0.19264271116490406,
+          "not_hot_pct": 0.39008710490287507,
+          "tier_baseline_average": 0.0016064075757931666,
+          "spy_average": 0.0025900414500500046,
+          "rating_7plus_average": -0.002313438027112815,
+          "rating_7plus_count": 759,
+          "rating_7plus_minus_baseline": -0.003919845602905982,
+          "spearman": -0.026232966467615727,
+          "spearman_count": 50399,
+          "by_rating_bucket": {
+            "4-6": {
+              "count": 43418,
+              "average_return": 0.0019054348477844933,
+              "median_return": 0.0016731890694136053,
+              "hot_pct": 0.41945736791192595,
+              "flat_pct": 0.1945736791192593,
+              "not_hot_pct": 0.3859689529688148
+            },
+            "7-8": {
+              "count": 4769,
+              "average_return": 0.0007433797418032953,
+              "median_return": -0.0013803296133750864,
+              "hot_pct": 0.3956804361501363,
+              "flat_pct": 0.19605787376808556,
+              "not_hot_pct": 0.40826169008177815
+            },
+            "1-3": {
+              "count": 2166,
+              "average_return": -0.0023334377715587395,
+              "median_return": -0.000642695143591665,
+              "hot_pct": 0.4224376731301939,
+              "flat_pct": 0.14542936288088643,
+              "not_hot_pct": 0.43213296398891965
+            },
+            "9-10": {
+              "count": 46,
+              "average_return": -0.005647534438500166,
+              "median_return": -0.004820016861258658,
+              "hot_pct": 0.34782608695652173,
+              "flat_pct": 0.2391304347826087,
+              "not_hot_pct": 0.41304347826086957
+            }
+          },
+          "by_verdict": {
+            "Avoid": {
+              "count": 28466,
+              "average_return": 0.00229250029815355,
+              "median_return": 0.002494173849851622,
+              "hot_pct": 0.430373076652849,
+              "flat_pct": 0.18372795615822385,
+              "not_hot_pct": 0.38589896718892713
+            },
+            "Watch": {
+              "count": 21200,
+              "average_return": 0.0007856565016651,
+              "median_return": 9.958892126282759e-05,
+              "hot_pct": 0.40099056603773586,
+              "flat_pct": 0.20462264150943396,
+              "not_hot_pct": 0.3943867924528302
+            },
+            "Strong setup": {
+              "count": 733,
+              "average_return": -0.0012999944203809966,
+              "median_return": -0.001957710210907515,
+              "hot_pct": 0.3792633015006821,
+              "flat_pct": 0.19236016371077763,
+              "not_hot_pct": 0.42837653478854026
+            }
+          },
+          "by_weather": {
+            "Tailwind": {
+              "count": 24411,
+              "average_return": 0.002357043061712504,
+              "median_return": 0.0009954450387941183,
+              "hot_pct": 0.4130105280406374,
+              "flat_pct": 0.20052435377493752,
+              "not_hot_pct": 0.386465118184425
+            },
+            "Mixed": {
+              "count": 13037,
+              "average_return": 0.00038780451240210973,
+              "median_return": -0.0004273145525748312,
+              "hot_pct": 0.39533635038735904,
+              "flat_pct": 0.19897215617089822,
+              "not_hot_pct": 0.4056914934417427
+            },
+            "Headwind": {
+              "count": 12951,
+              "average_return": 0.0014182495409427501,
+              "median_return": 0.003962060089877317,
+              "hot_pct": 0.4473785808045711,
+              "flat_pct": 0.1714153347231874,
+              "not_hot_pct": 0.3812060844722415
+            }
+          }
+        },
+        "10": {
+          "count": 50399,
+          "average_return": 0.0033127312375525572,
+          "median_return": 0.0020375972996382608,
+          "hot_pct": 0.4466953709398996,
+          "flat_pct": 0.13226452905811623,
+          "not_hot_pct": 0.42104010000198416,
+          "tier_baseline_average": 0.0033127312375525572,
+          "spy_average": 0.005113551385913312,
+          "rating_7plus_average": -0.002802820609709529,
+          "rating_7plus_count": 759,
+          "rating_7plus_minus_baseline": -0.006115551847262086,
+          "spearman": -0.0328601878612236,
+          "spearman_count": 50399,
+          "by_rating_bucket": {
+            "4-6": {
+              "count": 43417,
+              "average_return": 0.0037365008909731458,
+              "median_return": 0.002483405842769626,
+              "hot_pct": 0.4483727572149158,
+              "flat_pct": 0.13358822581016652,
+              "not_hot_pct": 0.41803901697491763
+            },
+            "7-8": {
+              "count": 4770,
+              "average_return": 0.00048199433310353485,
+              "median_return": -0.0007848484962627023,
+              "hot_pct": 0.4249475890985325,
+              "flat_pct": 0.1381551362683438,
+              "not_hot_pct": 0.43689727463312367
+            },
+            "1-3": {
+              "count": 2166,
+              "average_return": 0.0011727980003545444,
+              "median_return": 6.606759832894493e-05,
+              "hot_pct": 0.4621421975992613,
+              "flat_pct": 0.09279778393351801,
+              "not_hot_pct": 0.4450600184672207
+            },
+            "9-10": {
+              "count": 46,
+              "average_return": -0.0023632821661206537,
+              "median_return": -0.006503688763070392,
+              "hot_pct": 0.391304347826087,
+              "flat_pct": 0.13043478260869565,
+              "not_hot_pct": 0.4782608695652174
+            }
+          },
+          "by_verdict": {
+            "Avoid": {
+              "count": 28466,
+              "average_return": 0.004889428121904293,
+              "median_return": 0.0038492386700135217,
+              "hot_pct": 0.46054942738705823,
+              "flat_pct": 0.12579919904447412,
+              "not_hot_pct": 0.41365137356846765
+            },
+            "Watch": {
+              "count": 21200,
+              "average_return": 0.001358782459624712,
+              "median_return": 0.00012060957053450228,
+              "hot_pct": 0.4288679245283019,
+              "flat_pct": 0.14117924528301887,
+              "not_hot_pct": 0.42995283018867925
+            },
+            "Strong setup": {
+              "count": 733,
+              "average_return": -0.0014056035753890043,
+              "median_return": -0.001556356933363312,
+              "hot_pct": 0.4242837653478854,
+              "flat_pct": 0.12551159618008187,
+              "not_hot_pct": 0.45020463847203274
+            }
+          },
+          "by_weather": {
+            "Tailwind": {
+              "count": 24411,
+              "average_return": 0.004724629806076851,
+              "median_return": 0.002753633684605683,
+              "hot_pct": 0.44762607021424766,
+              "flat_pct": 0.14436114866248823,
+              "not_hot_pct": 0.4080127811232641
+            },
+            "Mixed": {
+              "count": 13038,
+              "average_return": -0.0018324826407747701,
+              "median_return": -0.003444725347083677,
+              "hot_pct": 0.4172419082681393,
+              "flat_pct": 0.12517257248044178,
+              "not_hot_pct": 0.45758551925141894
+            },
+            "Headwind": {
+              "count": 12950,
+              "average_return": 0.005831452673026314,
+              "median_return": 0.006091386525285403,
+              "hot_pct": 0.4745945945945946,
+              "flat_pct": 0.1166023166023166,
+              "not_hot_pct": 0.4088030888030888
+            }
+          }
+        }
+      },
+      "ready_pop": {
+        "count": 629,
+        "forward_10_count": 629,
+        "average_return_10": -0.0033917286243478743,
+        "median_return_10": -0.0067859697045614675
+      },
+      "trade_plan": {
+        "count": 50400,
+        "target_first_pct": 0.15410714285714286,
+        "stop_first_pct": 0.26787698412698413,
+        "neither_pct": 0.578015873015873
+      },
+      "components": {
+        "research_score": {
+          "spearman": -0.026843427988503,
+          "count": 50399
+        },
+        "signal_checklist": {
+          "spearman": -0.026058009079110305,
+          "count": 50399
+        },
+        "trend": {
+          "spearman": -0.03529632290453512,
+          "count": 50399
+        },
+        "momentum": {
+          "spearman": -0.018423245312193096,
+          "count": 50399
+        },
+        "volume": {
+          "spearman": 0.00538954172164134,
+          "count": 50399
+        },
+        "breakout": {
+          "spearman": -0.02362243999028723,
+          "count": 50399
+        },
+        "range": {
+          "spearman": -0.025657046190133224,
+          "count": 50399
+        }
+      },
+      "label": "$50-$100",
+      "plain_verdict": "In the backtest window, stocks rated 7+ did worse than the average $50-$100 stock by 0.6 percentage points over 2 weeks (rated 7+ samples: 759; tier samples: 50399). Past results do not guarantee future results."
+    }
+  }
+}

@@ -24,7 +24,7 @@ def main(argv: list[str] | None = None) -> int:
         "mode",
         nargs="?",
         default="all",
-        choices=["all", "daily", "hot", "rankings", "evaluate", "rate"],
+        choices=["all", "daily", "hot", "rankings", "evaluate", "rate", "backtest"],
     )
     parser.add_argument(
         "--force",
@@ -33,7 +33,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--tickers", default="", help="Comma-separated tickers for the private rate command.")
     parser.add_argument("--json", action="store_true", help="Print rate results as JSON.")
+    parser.add_argument("--sample", choices=["daily", "weekly"], default="weekly", help="Backtest sample frequency.")
     args = parser.parse_args(argv)
+    if args.mode == "backtest":
+        from stockresearch.backtest import run_backtest
+
+        run_backtest(sample=args.sample)
+        return 0
     if args.mode == "rate":
         os.environ["STOCKRESEARCH_READONLY"] = "1"
         from stockresearch.rate import rate_tickers

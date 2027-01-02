@@ -243,6 +243,11 @@ footer p + p { margin-top: 8px; font-size: 12px; }
 .bucket-chart { display: flex; gap: 16px; align-items: flex-end; min-height: 120px; }
 .bucket { text-align: center; }
 .bucket-bar { width: 36px; margin: 0 auto 6px; background: #3dd6c6; border-radius: 6px 6px 0 0; }
+.bucket-pos, .bucket-neg { height: 84px; display: flex; }
+.bucket-pos { align-items: flex-end; }
+.bucket-neg { align-items: flex-start; }
+.bucket-bar.down { background: #ff6b7a; border-radius: 0 0 6px 6px; margin-top: 0; }
+.bucket-zero { height: 1px; background: #9aabc4; width: 48px; margin: 0 auto; }
 .detail-panel, .detail-sub { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
 .detail-sub { background: var(--card); }
 .detail-body, .detail-sub-body { margin-top: 8px; }
