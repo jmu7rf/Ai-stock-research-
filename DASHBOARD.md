@@ -40,21 +40,170 @@
 
 ## Positive news summaries
 
-- **[CMRC](https://robinhood.com/stocks/CMRC/)** · [Commerce to be Acquired by Haveli Investments for $4.15 per Share in Cash](https://finance.yahoo.com/markets/stocks/articles/commerce-acquired-haveli-investments-4-221500808.html) · GlobeNewswire · acquisition · 2026-12-23T22:15:00Z
-- **[CMRC](https://robinhood.com/stocks/CMRC/)** · [Commerce Introduces New AI Tools That Help Merchants Run Their BigCommerce Stores Faster, Smarter and More Efficiently](https://finance.yahoo.com/technology/ai/articles/commerce-introduces-ai-tools-help-130000379.html) · GlobeNewswire · product_launch · 2026-12-16T13:00:00Z
-- **[WTF](https://robinhood.com/stocks/WTF/)** · [Waton Financial Limited Announces Release of MoTA 3.1, with Upgrades to the Investor Platform and Creator Center](https://finance.yahoo.com/technology/ai/articles/waton-financial-limited-announces-release-133900987.html) · GlobeNewswire · analyst_upgrade · 2026-12-16T13:39:00Z
-- **[IPSC](https://robinhood.com/stocks/IPSC/)** · [Cantor Fitzgerald Initiates Century Therapeutics at Overweight](https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-initiates-century-therapeutics-112439914.html) · MT Newswires · analyst_upgrade · 2026-12-01T11:24:39Z
-- **[SERV](https://robinhood.com/stocks/SERV/)** · [How to Play Serve Robotics Stock on News of a T-Mobile 5G Partnership](https://finance.yahoo.com/markets/stocks/articles/play-serve-robotics-stock-news-183947529.html) · Barchart · partnership · 2026-12-14T18:39:47Z
-- **[SERV](https://robinhood.com/stocks/SERV/)** · [Serve Robotics stock rises on T-Mobile 5G partnership](https://finance.yahoo.com/markets/stocks/articles/serve-robotics-stock-rises-t-142801073.html) · Investing.com · partnership · 2026-12-11T14:28:01Z
-- **[SERV](https://robinhood.com/stocks/SERV/)** · [Serve Robotics and T-Mobile Announce Strategic Partnership to Advance Physical AI with 5G-Advanced Connectivity](https://finance.yahoo.com/technology/ai/articles/serve-robotics-t-mobile-announce-130000712.html) · GlobeNewswire · partnership · 2026-12-11T13:00:00Z
-- **[TMCI](https://robinhood.com/stocks/TMCI/)** · [Treace Medical Concepts Shares Rise After Stifel Upgrade](https://finance.yahoo.com/markets/stocks/articles/treace-medical-concepts-shares-rise-200445436.html) · MT Newswires · analyst_upgrade · 2026-11-09T20:04:45Z
-- **[TMCI](https://robinhood.com/stocks/TMCI/)** · [Stifel Upgrades Treace Medical Concepts to Buy From Hold, Price Target is $6.50](https://finance.yahoo.com/markets/stocks/articles/stifel-upgrades-treace-medical-concepts-121237522.html) · MT Newswires · analyst_upgrade · 2026-11-09T12:12:37Z
-- **[NNBR](https://robinhood.com/stocks/NNBR/)** · [NN (NNBR) Upgraded to Strong Buy: What Does It Mean for the Stock?](https://finance.yahoo.com/markets/stocks/articles/nn-nnbr-upgraded-strong-buy-160002745.html) · Zacks · analyst_upgrade · 2026-12-25T16:00:02Z
-- **[AMBP](https://robinhood.com/stocks/AMBP/)** · [Ardagh Metal Packaging Launches $1.37 Billion in Debt Notes](https://finance.yahoo.com/markets/stocks/articles/ardagh-metal-packaging-launches-1-100301421.html) · MT Newswires · product_launch · 2026-11-18T10:03:01Z
-- **[AMBP](https://robinhood.com/stocks/AMBP/)** · [Ardagh Metal Packaging S.A. Launches €1,250 Million Senior Secured Floating Rate Green Notes Offering](https://finance.yahoo.com/markets/stocks/articles/ardagh-metal-packaging-launches-1-093200539.html) · PR Newswire · product_launch · 2026-11-18T09:32:00Z
-- **[VRRM](https://robinhood.com/stocks/VRRM/)** · [Verra Mobility Wins Contract to Deploy Speed Safety Cameras in San Jose, California](https://finance.yahoo.com/markets/stocks/articles/verra-mobility-wins-contract-deploy-150022579.html) · MT Newswires · new_contract · 2026-11-19T15:00:22Z
-- **[ABEV](https://robinhood.com/stocks/ABEV/)** · [Ambev SA (ABEV) (Q3 2026) Earnings Call Highlights: Revenue Up 7. ...](https://finance.yahoo.com/markets/stocks/articles/ambev-sa-abev-q3-2026-170049686.html) · GuruFocus.com · revenue_growth · 2026-11-19T17:00:49Z
-- **[TKC](https://robinhood.com/stocks/TKC/)** · [Turkcell Iletisim Hizmetleri AS (TKC) (Q3 2026) Earnings Call Highlights: Revenue Up 6. ...](https://finance.yahoo.com/markets/stocks/articles/turkcell-iletisim-hizmetleri-tkc-q3-050327200.html) · GuruFocus.com · revenue_growth · 2026-11-10T05:03:27Z
+
+### [CMRC](https://robinhood.com/stocks/CMRC/) · Commerce.com, Inc. · 10 items
+
+- [Commerce to be Acquired by Haveli Investments for $4.15 per Share in Cash](https://finance.yahoo.com/markets/stocks/articles/commerce-acquired-haveli-investments-4-221500808.html) · GlobeNewswire · acquisition · Dec 23, 2026 · positive
+- [CMRC filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1626450/000119312526508832/d213038d8k.htm) · SEC EDGAR · sec_filing · Dec 23, 2026 · neutral
+- [Commerce Introduces New AI Tools That Help Merchants Run Their BigCommerce Stores Faster, Smarter and More Efficiently](https://finance.yahoo.com/technology/ai/articles/commerce-introduces-ai-tools-help-130000379.html) · GlobeNewswire · product_launch · Dec 16, 2026 · positive
+- [CMRC filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1626450/000119312526448555/bigc-20260930.htm) · SEC EDGAR · sec_filing · Nov 5, 2026 · neutral
+- [CMRC filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1626450/000119312526448533/bigc-20261105.htm) · SEC EDGAR · sec_filing · Nov 5, 2026 · neutral
+- [CMRC filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1626450/000119312526387279/bigc-20250515.htm) · SEC EDGAR · sec_filing · Sep 10, 2026 · neutral
+- [CMRC filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1626450/000119312526336710/bigc-20260630.htm) · SEC EDGAR · sec_filing · Aug 6, 2026 · neutral
+- [CMRC filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1626450/000119312526336701/bigc-20260806.htm) · SEC EDGAR · sec_filing · Aug 6, 2026 · neutral
+- [CMRC filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1626450/000119312526224115/bigc-20250515.htm) · SEC EDGAR · sec_filing · May 14, 2026 · neutral
+- [CMRC filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1626450/000119312526210321/bigc-20260331.htm) · SEC EDGAR · sec_filing · May 7, 2026 · neutral
+
+### [WTF](https://robinhood.com/stocks/WTF/) · Waton Financial Limited · 9 items
+
+- [WTF filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/1987363/000114036126049306/ef20088407_6k.htm) · SEC EDGAR · sec_filing · Dec 23, 2026 · neutral
+- [Waton Financial Limited Announces Release of MoTA 3.1, with Upgrades to the Investor Platform and Creator Center](https://finance.yahoo.com/technology/ai/articles/waton-financial-limited-announces-release-133900987.html) · GlobeNewswire · analyst_upgrade · Dec 16, 2026 · positive
+- [WTF filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/1987363/000114036126044539/ef20085205_6k.htm) · SEC EDGAR · sec_filing · Nov 17, 2026 · neutral
+- [WTF filed 20-F: 20F](https://www.sec.gov/Archives/edgar/data/1987363/000114036126030310/ef20060841_20f.htm) · SEC EDGAR · sec_filing · Jul 31, 2026 · neutral
+- [WTF filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/1987363/000114036126015934/ef20071031_6k.htm) · SEC EDGAR · sec_filing · Apr 21, 2026 · neutral
+- [WTF filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/1987363/000114036126002704/ef20064142_6k.htm) · SEC EDGAR · sec_filing · Jan 29, 2026 · neutral
+- [WTF filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/1987363/000114036125030795/ef20053563_6k.htm) · SEC EDGAR · sec_filing · Aug 13, 2025 · neutral
+- [WTF filed 20-F: 20F](https://www.sec.gov/Archives/edgar/data/1987363/000114036125027147/ef20052125_20f.htm) · SEC EDGAR · sec_filing · Jul 24, 2025 · neutral
+- [WTF filed 6-K: FORM 6-K](https://www.sec.gov/Archives/edgar/data/1987363/000114036125011860/ny20017183x18_6k.htm) · SEC EDGAR · sec_filing · Apr 2, 2025 · neutral
+
+### [IPSC](https://robinhood.com/stocks/IPSC/) · Century Therapeutics, Inc. · 9 items
+
+- [IPSC filed 8-K/A: FORM 8-K/A](https://www.sec.gov/Archives/edgar/data/1850119/000110465926138545/tm2632244d1_8ka.htm) · SEC EDGAR · sec_filing · Dec 17, 2026 · neutral
+- [IPSC filed 8-K: FORM 8-K](https://www.sec.gov/Archives/edgar/data/1850119/000110465926138072/tm2632085d1_8k.htm) · SEC EDGAR · sec_filing · Dec 17, 2026 · neutral
+- [Cantor Fitzgerald Initiates Century Therapeutics at Overweight](https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-initiates-century-therapeutics-112439914.html) · MT Newswires · analyst_upgrade · Dec 1, 2026 · positive
+- [IPSC filed 8-K: FORM 8-K](https://www.sec.gov/Archives/edgar/data/1850119/000110465926133096/tm2630904d1_8k.htm) · SEC EDGAR · sec_filing · Dec 1, 2026 · neutral
+- [IPSC filed 8-K: FORM 8-K](https://www.sec.gov/Archives/edgar/data/1850119/000110465926125830/tm2629581d1_8k.htm) · SEC EDGAR · sec_filing · Nov 12, 2026 · neutral
+- [IPSC filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1850119/000110465926125813/ipsc-20260930x10q.htm) · SEC EDGAR · sec_filing · Nov 12, 2026 · neutral
+- [IPSC filed 8-K: FORM 8-K](https://www.sec.gov/Archives/edgar/data/1850119/000110465926113055/tm2626840d1_8k.htm) · SEC EDGAR · sec_filing · Oct 2, 2026 · neutral
+- [IPSC filed 8-K: FORM 8-K](https://www.sec.gov/Archives/edgar/data/1850119/000110465926106312/tm2625030d1_8k.htm) · SEC EDGAR · sec_filing · Sep 9, 2026 · neutral
+- [IPSC filed 8-K: FORM 8-K](https://www.sec.gov/Archives/edgar/data/1850119/000110465926094533/tm2622911d1_8k.htm) · SEC EDGAR · sec_filing · Aug 12, 2026 · neutral
+
+### [SERV](https://robinhood.com/stocks/SERV/) · Serve Robotics Inc. · 11 items
+
+- [How to Play Serve Robotics Stock on News of a T-Mobile 5G Partnership](https://finance.yahoo.com/markets/stocks/articles/play-serve-robotics-stock-news-183947529.html) · Barchart · partnership · Dec 14, 2026 · positive
+- [Serve Robotics stock rises on T-Mobile 5G partnership](https://finance.yahoo.com/markets/stocks/articles/serve-robotics-stock-rises-t-142801073.html) · Investing.com · partnership · Dec 11, 2026 · positive
+- [Serve Robotics and T-Mobile Announce Strategic Partnership to Advance Physical AI with 5G-Advanced Connectivity](https://finance.yahoo.com/technology/ai/articles/serve-robotics-t-mobile-announce-130000712.html) · GlobeNewswire · partnership · Dec 11, 2026 · positive
+- [SERV filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1832483/000183248326000051/serv-20260930.htm) · SEC EDGAR · sec_filing · Nov 5, 2026 · neutral
+- [SERV filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1832483/000183248326000048/serv-20261105.htm) · SEC EDGAR · sec_filing · Nov 5, 2026 · neutral
+- [SERV filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1832483/000183248326000040/serv-20261005.htm) · SEC EDGAR · sec_filing · Oct 5, 2026 · neutral
+- [SERV filed 8-K: CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1832483/000121390026090504/ea0302122-8k_serve.htm) · SEC EDGAR · sec_filing · Aug 17, 2026 · neutral
+- [SERV filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1832483/000183248326000035/serv-20260630.htm) · SEC EDGAR · sec_filing · Aug 6, 2026 · neutral
+- [SERV filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1832483/000183248326000034/serv-20260806.htm) · SEC EDGAR · sec_filing · Aug 6, 2026 · neutral
+- [SERV filed 8-K: CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1832483/000121390026071318/ea0295519-8k_serve.htm) · SEC EDGAR · sec_filing · Jun 24, 2026 · neutral
+- [SERV filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1832483/000183248326000025/serv-20260617.htm) · SEC EDGAR · sec_filing · Jun 18, 2026 · neutral
+
+### [TMDE](https://robinhood.com/stocks/TMDE/) · TMD Energy Limited · 8 items
+
+- [TMDE filed 20-F: 20-F](https://www.sec.gov/Archives/edgar/data/2009714/000149315226049262/form20-f.htm) · SEC EDGAR · sec_filing · Oct 29, 2026 · neutral
+- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226049261/form6-k.htm) · SEC EDGAR · sec_filing · Oct 29, 2026 · neutral
+- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226049260/form6-k.htm) · SEC EDGAR · sec_filing · Oct 29, 2026 · neutral
+- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226046130/form6-k.htm) · SEC EDGAR · sec_filing · Oct 7, 2026 · neutral
+- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226042044/form6-k.htm) · SEC EDGAR · sec_filing · Sep 10, 2026 · neutral
+- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226037106/form6-k.htm) · SEC EDGAR · sec_filing · Aug 11, 2026 · neutral
+- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226031084/form6-k.htm) · SEC EDGAR · sec_filing · Jun 29, 2026 · neutral
+- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226027627/form6-k.htm) · SEC EDGAR · sec_filing · Jun 8, 2026 · neutral
+
+### [SFIX](https://robinhood.com/stocks/SFIX/) · Stitch Fix, Inc. · 8 items
+
+- [SFIX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1576942/000162828026079691/sfix-20261215.htm) · SEC EDGAR · sec_filing · Dec 16, 2026 · neutral
+- [SFIX filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1576942/000162828026078436/sfix-20261031.htm) · SEC EDGAR · sec_filing · Dec 10, 2026 · neutral
+- [SFIX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1576942/000162828026078398/sfix-20261210.htm) · SEC EDGAR · sec_filing · Dec 10, 2026 · neutral
+- [SFIX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1576942/000162828026063556/sfix-20260921.htm) · SEC EDGAR · sec_filing · Sep 25, 2026 · neutral
+- [SFIX filed 10-K: 10-K](https://www.sec.gov/Archives/edgar/data/1576942/000162828026063365/sfix-20260801.htm) · SEC EDGAR · sec_filing · Sep 24, 2026 · neutral
+- [SFIX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1576942/000162828026063208/sfix-20260923.htm) · SEC EDGAR · sec_filing · Sep 23, 2026 · neutral
+- [SFIX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1576942/000162828026050133/sfix-20260722.htm) · SEC EDGAR · sec_filing · Jul 28, 2026 · neutral
+- [SFIX filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1576942/000162828026042504/sfix-20260502.htm) · SEC EDGAR · sec_filing · Jun 11, 2026 · neutral
+
+### [XRX](https://robinhood.com/stocks/XRX/) · Xerox Holdings Corporation · 1 item
+
+- [XRX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1770450/000119312526460692/d134827d8k.htm) · SEC EDGAR · sec_filing · Nov 13, 2026 · neutral
+
+### [TMCI](https://robinhood.com/stocks/TMCI/) · Treace Medical Concepts, Inc. · 2 items
+
+- [Treace Medical Concepts Shares Rise After Stifel Upgrade](https://finance.yahoo.com/markets/stocks/articles/treace-medical-concepts-shares-rise-200445436.html) · MT Newswires · analyst_upgrade · Nov 9, 2026 · positive
+- [Stifel Upgrades Treace Medical Concepts to Buy From Hold, Price Target is $6.50](https://finance.yahoo.com/markets/stocks/articles/stifel-upgrades-treace-medical-concepts-121237522.html) · MT Newswires · analyst_upgrade · Nov 9, 2026 · positive
+
+### [NNBR](https://robinhood.com/stocks/NNBR/) · NN, Inc. · 1 item
+
+- [NN (NNBR) Upgraded to Strong Buy: What Does It Mean for the Stock?](https://finance.yahoo.com/markets/stocks/articles/nn-nnbr-upgraded-strong-buy-160002745.html) · Zacks · analyst_upgrade · Dec 25, 2026 · positive
+
+### [AMBP](https://robinhood.com/stocks/AMBP/) · Ardagh Metal Packaging S.A. · 2 items
+
+- [Ardagh Metal Packaging Launches $1.37 Billion in Debt Notes](https://finance.yahoo.com/markets/stocks/articles/ardagh-metal-packaging-launches-1-100301421.html) · MT Newswires · product_launch · Nov 18, 2026 · positive
+- [Ardagh Metal Packaging S.A. Launches €1,250 Million Senior Secured Floating Rate Green Notes Offering](https://finance.yahoo.com/markets/stocks/articles/ardagh-metal-packaging-launches-1-093200539.html) · PR Newswire · product_launch · Nov 18, 2026 · positive
+
+### [VRRM](https://robinhood.com/stocks/VRRM/) · Verra Mobility Corporation · 1 item
+
+- [Verra Mobility Wins Contract to Deploy Speed Safety Cameras in San Jose, California](https://finance.yahoo.com/markets/stocks/articles/verra-mobility-wins-contract-deploy-150022579.html) · MT Newswires · new_contract · Nov 19, 2026 · positive
+
+### [ABEV](https://robinhood.com/stocks/ABEV/) · Ambev S.A. · 1 item
+
+- [Ambev SA (ABEV) (Q3 2026) Earnings Call Highlights: Revenue Up 7. ...](https://finance.yahoo.com/markets/stocks/articles/ambev-sa-abev-q3-2026-170049686.html) · GuruFocus.com · revenue_growth · Nov 19, 2026 · positive
+
+### [TKC](https://robinhood.com/stocks/TKC/) · Turkcell Iletisim Hizmetleri A.S. · 1 item
+
+- [Turkcell Iletisim Hizmetleri AS (TKC) (Q3 2026) Earnings Call Highlights: Revenue Up 6. ...](https://finance.yahoo.com/markets/stocks/articles/turkcell-iletisim-hizmetleri-tkc-q3-050327200.html) · GuruFocus.com · revenue_growth · Nov 9, 2026 · positive
+
+### [MNKD](https://robinhood.com/stocks/MNKD/) · MannKind Corporation · 1 item
+
+- [MannKind Sees Q4 Profit and Record Revenue as Drug Launches Gain Traction](https://finance.yahoo.com/healthcare/articles/mannkind-sees-q4-profit-record-121314617.html) · MarketBeat · positive_earnings · Nov 18, 2026 · positive
+
+### [ENVX](https://robinhood.com/stocks/ENVX/) · Enovix Corporation · 1 item
+
+- [Enovix Launches a Multi-Year Delivery Assurance Support Program (MYDAS) for Long Life Cycle Projects, Backed by Wholly Owned Factories](https://finance.yahoo.com/technology/articles/enovix-launches-multi-delivery-assurance-123000053.html) · GlobeNewswire · product_launch · Dec 9, 2026 · positive
+
+### [USAS](https://robinhood.com/stocks/USAS/) · Americas Gold and Silver Corporation · 2 items
+
+- [Americas Gold And Silver (TSX:USA) Is Down 62% Even Though Sales Rose](https://finance.yahoo.com/markets/stocks/articles/americas-gold-silver-tsx-usa-041202978.html) · Simply Wall St. · revenue_growth · Dec 19, 2026 · positive
+- [Why Americas Gold And Silver Fell 54% Even As Sales Rose](https://finance.yahoo.com/markets/stocks/articles/why-americas-gold-silver-fell-190757884.html) · Simply Wall St. · revenue_growth · Dec 5, 2026 · positive
+
+### [ICL](https://robinhood.com/stocks/ICL/) · ICL Group Ltd · 1 item
+
+- [ICL Group Ltd (ICL) Q3 2026 Earnings Call Highlights: Margin Expansion and ELEVATE Savings ...](https://finance.yahoo.com/markets/stocks/articles/icl-group-ltd-icl-q3-010923581.html) · GuruFocus.com · improving_financials · Nov 12, 2026 · positive
+
+### [ASPN](https://robinhood.com/stocks/ASPN/) · Aspen Aerogels, Inc. · 1 item
+
+- [B. Riley Cuts Price Target on Aspen Aerogels to $8 From $9, Keeps Buy Rating](https://finance.yahoo.com/markets/stocks/articles/b-riley-cuts-price-target-125525959.html) · MT Newswires · analyst_upgrade · Dec 23, 2026 · positive
+
+### [GILT](https://robinhood.com/stocks/GILT/) · Gilat Satellite Networks Ltd. · 1 item
+
+- [Gilat Satellite Networks Wins Multi-Million-Dollar Orders for US Army SATCOM Upgrades](https://finance.yahoo.com/technology/articles/gilat-satellite-networks-wins-multi-124152686.html) · MT Newswires · analyst_upgrade · Dec 14, 2026 · positive
+
+### [LAR](https://robinhood.com/stocks/LAR/) · Lithium Argentina AG · 1 item
+
+- [Deutsche Bank Adjusts Lithium Argentina AG Price Target to $6.90 From $8.75, Maintains Buy Rating](https://finance.yahoo.com/markets/stocks/articles/deutsche-bank-adjusts-lithium-argentina-111702788.html) · MT Newswires · analyst_upgrade · Oct 27, 2026 · positive
+
+### [BDN](https://robinhood.com/stocks/BDN/) · Brandywine Realty Trust · 1 item
+
+- [Brandywine Realty Trust (BDN) Q3 Earnings Lean On Debt Reduction](https://finance.yahoo.com/markets/stocks/articles/brandywine-realty-trust-bdn-q3-211311206.html) · Simply Wall St. · improving_financials · Oct 23, 2026 · positive
+
+### [HTZ](https://robinhood.com/stocks/HTZ/) · Hertz Global Holdings, Inc. · 1 item
+
+- [Hertz Global (HTZ) Fell 82% While Sales Rose](https://finance.yahoo.com/markets/stocks/articles/hertz-global-htz-fell-82-200710669.html) · Simply Wall St. · revenue_growth · Dec 18, 2026 · positive
+
+### [BTE](https://robinhood.com/stocks/BTE/) · Baytex Energy Corp. · 1 item
+
+- [Baytex Energy Upgrades 3-Year Outlook After Closing Viking Assets Sale For CA$253 Million Cash](https://finance.yahoo.com/energy/articles/baytex-energy-upgrades-3-outlook-211933212.html) · MT Newswires · analyst_upgrade · Dec 21, 2026 · positive
+
+### [GGB](https://robinhood.com/stocks/GGB/) · Gerdau S.A. · 1 item
+
+- [UBS Adjusts Gerdau S.A. Price Target to $6.50 From $6.40, Maintains Buy Rating](https://finance.yahoo.com/markets/stocks/articles/ubs-adjusts-gerdau-price-target-144354888.html) · MT Newswires · analyst_upgrade · Dec 11, 2026 · positive
+
+### [ALEC](https://robinhood.com/stocks/ALEC/) · Alector, Inc. · 1 item
+
+- [Alector (ALEC) Upgraded to Buy: Here's Why](https://finance.yahoo.com/markets/stocks/articles/alector-alec-upgraded-buy-heres-160004907.html) · Zacks · analyst_upgrade · Dec 22, 2026 · positive
+
+### [DNN](https://robinhood.com/stocks/DNN/) · Denison Mines Corp. · 1 item
+
+- [RBC Raises Price Target on Denison Mines to CA$6 From CA$5, Keeps Outperform, Speculative Risk](https://finance.yahoo.com/markets/stocks/articles/rbc-raises-price-target-denison-121251328.html) · MT Newswires · analyst_upgrade · Dec 14, 2026 · positive
+
+### [MPT](https://robinhood.com/stocks/MPT/) · Medical Properties Trust, Inc. · 1 item
+
+- [Medical Properties (MPT) Upgraded to Buy: Here's Why](https://finance.yahoo.com/markets/stocks/articles/medical-properties-mpt-upgraded-buy-160002550.html) · Zacks · analyst_upgrade · Dec 17, 2026 · positive
+
+### [LZ](https://robinhood.com/stocks/LZ/) · LegalZoom.com, Inc. · 1 item
+
+- [LegalZoom Introduces a New Way to Start and Run a Business](https://finance.yahoo.com/small-business/articles/legalzoom-introduces-way-start-run-140000008.html) · GlobeNewswire · product_launch · Dec 17, 2026 · positive
 
 ## Forecasts
 

@@ -20,6 +20,76 @@ function tickerLink(ticker) {
   const href = `https://robinhood.com/stocks/${encodeURIComponent(symbol)}/`;
   return `<a class="ticker-link" href="${href}" target="_blank" rel="noopener noreferrer">${esc(symbol)}</a>`;
 }
+function formatCtDate(value) {
+  if (!value) return "date unknown";
+  const text = String(value);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    const [y, m, d] = text.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+      timeZone: "UTC",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  }
+  const dt = new Date(text);
+  if (Number.isNaN(dt.getTime())) return text;
+  return dt.toLocaleDateString("en-US", {
+    timeZone: "America/Chicago",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+function newsSortKey(value) {
+  if (!value) return "";
+  const text = String(value);
+  return text.length === 10 ? `${text}T00:00:00Z` : text;
+}
+function groupNews(app) {
+  const news = app.news || [];
+  const positive = news.filter((n) => n.sentiment === "positive");
+  const filings = news.filter((n) => n.source === "SEC EDGAR");
+  const chosen = [];
+  const seen = new Set();
+  (positive.length ? positive.concat(filings) : filings).forEach((item) => {
+    const key = item.id || `${item.url || ""}|${item.headline || ""}|${item.ticker || ""}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    chosen.push(item);
+  });
+  const names = {};
+  const ranks = {};
+  (app.top50 || []).forEach((row) => {
+    if (!row.ticker) return;
+    names[row.ticker] = row.name;
+    if (row.rank != null) ranks[row.ticker] = row.rank;
+  });
+  const buckets = {};
+  chosen.forEach((item) => {
+    const ticker = item.ticker || "—";
+    (buckets[ticker] || (buckets[ticker] = [])).push(item);
+  });
+  const groups = Object.keys(buckets).map((ticker) => {
+    const items = buckets[ticker].slice().sort((a, b) => newsSortKey(b.published_at).localeCompare(newsSortKey(a.published_at)));
+    return {
+      ticker,
+      name: names[ticker] || "",
+      rank: ranks[ticker],
+      count: items.length,
+      newest: newsSortKey(items[0] && items[0].published_at),
+      items,
+    };
+  });
+  groups.sort((a, b) => {
+    const ar = a.rank == null ? 1 : 0;
+    const br = b.rank == null ? 1 : 0;
+    if (ar !== br) return ar - br;
+    if (a.rank != null && b.rank != null && a.rank !== b.rank) return a.rank - b.rank;
+    return String(b.newest).localeCompare(String(a.newest));
+  });
+  return groups;
+}
 function moveClass(label) {
   if (!label) return "move-flat";
   if (label.startsWith("NEW")) return "move-new";
@@ -82,21 +152,38 @@ function render(app) {
 
   const news = $("news");
   news.innerHTML = "";
-  const positive = (app.news || []).filter((n) => n.sentiment === "positive");
-  const filings = (app.news || []).filter((n) => n.source === "SEC EDGAR");
-  const items = (positive.length ? positive.concat(filings) : filings).slice(0, 20);
-  if (!items.length) {
+  const groups = groupNews(app);
+  if (!groups.length) {
     news.innerHTML = `<p class="empty">No positive catalyst headlines stored for this refresh.</p>`;
   } else {
-    items.forEach((item) => {
+    groups.forEach((group) => {
       const art = document.createElement("article");
-      const title = item.url
-        ? `<a class="source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.headline || "Source")}</a>`
-        : esc(item.headline || "Untitled");
-      art.innerHTML = `<div>${tickerLink(item.ticker)} · ${title}</div>
-        <div class="meta">${esc(item.source || "")} · ${esc(item.catalyst_type || "filing/news")} · ${esc(item.published_at || "date unknown")} · ${esc(item.sentiment || "")}</div>`;
+      art.className = "news-card";
+      const countLabel = `${group.count} item${group.count === 1 ? "" : "s"}`;
+      const headlines = group.items.map((item) => {
+        const title = item.url
+          ? `<a class="source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.headline || "Source")}</a>`
+          : esc(item.headline || "Untitled");
+        return `<li>
+          <div class="headline">${title}</div>
+          <div class="meta">${esc(item.source || "source unknown")} · ${esc(item.catalyst_type || "filing/news")} · ${esc(formatCtDate(item.published_at))} · ${esc(item.sentiment || "")}</div>
+        </li>`;
+      }).join("");
+      const safeTicker = String(group.ticker || "unknown").replace(/[^A-Za-z0-9_-]/g, "") || "unknown";
+      const listId = `news-list-${safeTicker}`;
+      const newestDate = formatCtDate(group.items[0] && group.items[0].published_at);
+      art.classList.add("collapsed");
+      art.innerHTML = `<header class="news-card-head">
+          <button type="button" class="news-toggle" aria-expanded="false" aria-controls="${listId}" aria-label="Expand headlines for ${esc(group.ticker)}">+</button>
+          <div class="news-card-title">
+            <div>${tickerLink(group.ticker)}${group.name ? ` <span class="muted">${esc(group.name)}</span>` : ""}</div>
+            <div class="meta">Newest ${esc(newestDate)} · ${esc(countLabel)}</div>
+          </div>
+        </header>
+        <ul class="news-list" id="${listId}" hidden>${headlines}</ul>`;
       news.appendChild(art);
     });
+    bindNewsToggles();
   }
 
   const forecastBody = $("forecasts").querySelector("tbody");
@@ -170,6 +257,38 @@ function render(app) {
     li.textContent = `${s.name}: ${s.status} — ${s.detail || ""}`;
     src.appendChild(li);
   });
+}
+
+function setNewsCardExpanded(card, expanded) {
+  const button = card.querySelector(".news-toggle");
+  const list = card.querySelector(".news-list");
+  if (!button || !list) return;
+  button.setAttribute("aria-expanded", expanded ? "true" : "false");
+  button.textContent = expanded ? "−" : "+";
+  const ticker = (card.querySelector(".ticker-link") || {}).textContent || "company";
+  button.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} headlines for ${ticker}`);
+  list.hidden = !expanded;
+  card.classList.toggle("collapsed", !expanded);
+}
+
+function bindNewsToggles() {
+  document.querySelectorAll(".news-card").forEach((card) => {
+    const button = card.querySelector(".news-toggle");
+    if (!button) return;
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      setNewsCardExpanded(card, !expanded);
+    });
+  });
+  const expandAll = $("news-expand-all");
+  const collapseAll = $("news-collapse-all");
+  if (expandAll) {
+    expandAll.onclick = () => document.querySelectorAll(".news-card").forEach((card) => setNewsCardExpanded(card, true));
+  }
+  if (collapseAll) {
+    collapseAll.onclick = () => document.querySelectorAll(".news-card").forEach((card) => setNewsCardExpanded(card, false));
+  }
 }
 
 load().then(render).catch((err) => {

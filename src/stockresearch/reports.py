@@ -12,6 +12,7 @@ from openpyxl.utils import get_column_letter
 
 from .config import DASHBOARD_DATA_DIR, DATA_DIR, DISCLAIMER, DISPLAY_N, ROOT
 from .links import markdown_ticker, robinhood_stock_url
+from .newsgroup import format_news_date, group_news_by_company, select_dashboard_news
 from .storage import write_csv, write_json
 from .timeutil import format_ct
 
@@ -145,17 +146,44 @@ def write_excel(app: dict[str, Any], path: Path) -> None:
             ("flag", "Flag"),
         ],
     )
+    news_rows = []
+    for group in group_news_by_company(select_dashboard_news(app.get("news") or []), app.get("top50") or []):
+        news_rows.append(
+            {
+                "ticker": group.get("ticker"),
+                "company": group.get("name") or "",
+                "headline": f"{group.get('count')} item(s)",
+                "source": "",
+                "url": "",
+                "published_at": "",
+                "catalyst_type": "",
+                "sentiment": "",
+            }
+        )
+        for item in group.get("items") or []:
+            news_rows.append(
+                {
+                    "ticker": item.get("ticker"),
+                    "company": group.get("name") or "",
+                    "headline": item.get("headline"),
+                    "source": item.get("source"),
+                    "url": item.get("url"),
+                    "published_at": format_news_date(item.get("published_at")),
+                    "catalyst_type": item.get("catalyst_type"),
+                    "sentiment": item.get("sentiment"),
+                }
+            )
     _sheet(
         wb,
         "News",
-        app.get("news") or [],
+        news_rows,
         [
             ("ticker", "Ticker"),
+            ("company", "Company"),
             ("headline", "Headline"),
-            ("summary", "Summary"),
             ("source", "Source"),
             ("url", "URL"),
-            ("published_at", "Published"),
+            ("published_at", "Date (CT)"),
             ("catalyst_type", "Catalyst"),
             ("sentiment", "Sentiment"),
         ],
@@ -313,20 +341,27 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
             )
 
     lines += ["", "## Positive news summaries", ""]
-    news = [n for n in (app.get("news") or []) if n.get("sentiment") == "positive"][:15]
-    if not news:
-        news = [n for n in (app.get("news") or []) if n.get("source") == "SEC EDGAR"][:10]
-    if not news:
+    groups = group_news_by_company(select_dashboard_news(app.get("news") or []), app.get("top50") or [])
+    if not groups:
         lines.append("No positive catalyst headlines stored for this refresh.")
     else:
-        for item in news:
-            url = item.get("url") or ""
-            title = item.get("headline") or "Untitled"
-            link = f"[{title}]({url})" if url else title
-            lines.append(
-                f"- **{markdown_ticker(item.get('ticker'))}** · {link} · {item.get('source')} · "
-                f"{item.get('catalyst_type') or 'n/a'} · {item.get('published_at') or 'date unknown'}"
-            )
+        for group in groups:
+            name = group.get("name") or ""
+            count = group.get("count") or 0
+            header = f"### {markdown_ticker(group.get('ticker'))}"
+            if name:
+                header += f" · {name}"
+            header += f" · {count} item{'s' if count != 1 else ''}"
+            lines += ["", header, ""]
+            for item in group.get("items") or []:
+                url = item.get("url") or ""
+                title = item.get("headline") or "Untitled"
+                link = f"[{title}]({url})" if url else title
+                lines.append(
+                    f"- {link} · {item.get('source') or 'source unknown'} · "
+                    f"{item.get('catalyst_type') or 'n/a'} · {format_news_date(item.get('published_at'))} · "
+                    f"{item.get('sentiment') or 'n/a'}"
+                )
 
     lines += ["", "## Forecasts", ""]
     forecasts = app.get("forecasts") or []
