@@ -2,7 +2,7 @@
 
 [Open Robinhood](https://robinhood.com)
 
-**Last refresh:** Jan 2, 2027 10:40 AM CT  
+**Last refresh:** Jan 2, 2027 10:55 AM CT  
 **Data as of:** 2026-12-31  
 
 > Research and monitoring only. This is not financial advice, not a recommendation to buy or sell any security, and not a prediction that any stock will rise. Data may be delayed or incomplete. Missing values are left blank rather than guessed. Past performance and model scores do not guarantee future results.
@@ -32,14 +32,14 @@ Trade plans are a research guide, not advice.
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | 1 | ● 0 | [WTF](https://robinhood.com/stocks/WTF/) | Waton Financial Limited | 7.2 | 3.10 | 133.1% | 13.1% | -4.3% | 72.7 | high | up |
 | 2 | ● 0 | [NNBR](https://robinhood.com/stocks/NNBR/) | NN, Inc. | 5.7 | 3.81 | 14.4% | 9.2% | 184.3% | 54.6 | high | flat |
-| 3 | ▲ +2 | [TMCI](https://robinhood.com/stocks/TMCI/) | Treace Medical Concepts, Inc. | 5.6 | 4.94 | 12.0% | 17.3% | 97.6% | 56.9 | high | flat |
-| 4 | ▼ -1 | [TTEC](https://robinhood.com/stocks/TTEC/) | TTEC Holdings, Inc. | 5.6 | 4.05 | 8.3% | 88.4% | 13.4% | 49.3 | high | flat |
-| 5 | ▼ -1 | [SFIX](https://robinhood.com/stocks/SFIX/) | Stitch Fix, Inc. | 5.5 | 3.43 | 30.9% | -10.7% | -33.0% | 58.3 | high | flat |
+| 3 | ● 0 | [TMCI](https://robinhood.com/stocks/TMCI/) | Treace Medical Concepts, Inc. | 5.6 | 4.94 | 12.0% | 17.3% | 97.6% | 56.9 | high | flat |
+| 4 | ● 0 | [TTEC](https://robinhood.com/stocks/TTEC/) | TTEC Holdings, Inc. | 5.6 | 4.05 | 8.3% | 88.4% | 13.4% | 49.3 | high | flat |
+| 5 | ● 0 | [SFIX](https://robinhood.com/stocks/SFIX/) | Stitch Fix, Inc. | 5.5 | 3.43 | 30.9% | -10.7% | -33.0% | 58.3 | high | flat |
 | 6 | ● 0 | [MNKD](https://robinhood.com/stocks/MNKD/) | MannKind Corporation | 5.5 | 4.27 | 3.4% | -5.5% | -23.7% | 48.7 | high | flat |
-| 7 | ▲ +3 | [MDXG](https://robinhood.com/stocks/MDXG/) | MiMedx Group, Inc. | 5.3 | 3.42 | 9.3% | -13.4% | -47.2% | 55.8 | high | flat |
-| 8 | ▼ -1 | [BGS](https://robinhood.com/stocks/BGS/) | B&G Foods, Inc. | 5.2 | 4.37 | 13.0% | 12.9% | 16.6% | 46.9 | high | flat |
-| 9 | ▼ -1 | [ACDC](https://robinhood.com/stocks/ACDC/) | ProFrac Holding Corp. | 5.2 | 3.79 | 8.3% | -26.4% | -6.2% | 40.1 | high | flat |
-| 10 | ▼ -1 | [XRX](https://robinhood.com/stocks/XRX/) | Xerox Holdings Corporation | 5.1 | 1.20 | 60.0% | -56.8% | -49.5% | 58.0 | high | flat |
+| 7 | ● 0 | [MDXG](https://robinhood.com/stocks/MDXG/) | MiMedx Group, Inc. | 5.3 | 3.42 | 9.3% | -13.4% | -47.2% | 55.8 | high | flat |
+| 8 | ● 0 | [BGS](https://robinhood.com/stocks/BGS/) | B&G Foods, Inc. | 5.2 | 4.37 | 13.0% | 12.9% | 16.6% | 46.9 | high | flat |
+| 9 | ● 0 | [ACDC](https://robinhood.com/stocks/ACDC/) | ProFrac Holding Corp. | 5.2 | 3.79 | 8.3% | -26.4% | -6.2% | 40.1 | high | flat |
+| 10 | ● 0 | [XRX](https://robinhood.com/stocks/XRX/) | Xerox Holdings Corporation | 5.1 | 1.20 | 60.0% | -56.8% | -49.5% | 58.0 | high | flat |
 
 ## Combined rating
 
@@ -378,6 +378,40 @@ Latest snapshot: 2026-12-31
 | [ABUS](https://robinhood.com/stocks/ABUS/) | 1 | 18 | 18 |
 | [LXRX](https://robinhood.com/stocks/LXRX/) | 1 | 19 | 19 |
 | [BTE](https://robinhood.com/stocks/BTE/) | 1 | 20 | 20 |
+
+## $5-$50
+
+| Rank | Ticker | Rating | Verdict | Price |
+| ---: | --- | ---: | --- | ---: |
+| 1 | [CLMB](https://robinhood.com/stocks/CLMB/) | 6.8 | Watch | 48.02 |
+| 2 | [AVPT](https://robinhood.com/stocks/AVPT/) | 6.8 | Watch | 22.17 |
+| 3 | [IOT](https://robinhood.com/stocks/IOT/) | 6.6 | Watch | 44.67 |
+| 4 | [SGHT](https://robinhood.com/stocks/SGHT/) | 6.6 | Watch | 15.50 |
+| 5 | [FNKO](https://robinhood.com/stocks/FNKO/) | 6.5 | Watch | 7.16 |
+| 6 | [DHC](https://robinhood.com/stocks/DHC/) | 6.4 | Watch | 8.06 |
+| 7 | [TLS](https://robinhood.com/stocks/TLS/) | 6.3 | Watch | 12.25 |
+| 8 | [APEI](https://robinhood.com/stocks/APEI/) | 6.3 | Watch | 48.59 |
+| 9 | [PD](https://robinhood.com/stocks/PD/) | 6.2 | Watch | 17.10 |
+| 10 | [RELY](https://robinhood.com/stocks/RELY/) | 6.2 | Watch | 26.98 |
+
+No stocks meet the bar today.
+
+## $50-$100
+
+| Rank | Ticker | Rating | Verdict | Price |
+| ---: | --- | ---: | --- | ---: |
+| 1 | [FCX](https://robinhood.com/stocks/FCX/) | 6.6 | Watch | 56.30 |
+| 2 | [FOX](https://robinhood.com/stocks/FOX/) | 6.5 | Watch | 65.56 |
+| 3 | [APPN](https://robinhood.com/stocks/APPN/) | 6.4 | Watch | 58.13 |
+| 4 | [OKE](https://robinhood.com/stocks/OKE/) | 6.3 | Watch | 92.98 |
+| 5 | [PBF](https://robinhood.com/stocks/PBF/) | 6.2 | Watch | 65.07 |
+| 6 | [NATL](https://robinhood.com/stocks/NATL/) | 6.2 | Watch | 50.01 |
+| 7 | [FOXA](https://robinhood.com/stocks/FOXA/) | 6.2 | Watch | 73.55 |
+| 8 | [KNSA](https://robinhood.com/stocks/KNSA/) | 6.1 | Watch | 99.65 |
+| 9 | [LPG](https://robinhood.com/stocks/LPG/) | 6.0 | Watch | 50.84 |
+| 10 | [IBEX](https://robinhood.com/stocks/IBEX/) | 6.0 | Watch | 62.22 |
+
+No stocks meet the bar today.
 
 ## Where to look
 

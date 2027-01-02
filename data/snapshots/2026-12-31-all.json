@@ -1,84 +1,84 @@
 {
   "run": {
     "mode": "all",
-    "started_at": "2027-01-02T16:38:46.346514Z",
-    "started_at_ct": "Jan 2, 2027 10:38 AM CT",
+    "started_at": "2027-01-02T16:54:22.945785Z",
+    "started_at_ct": "Jan 2, 2027 10:54 AM CT",
     "errors": [],
     "log": [
       {
-        "at": "2027-01-02T16:38:46.346688Z",
+        "at": "2027-01-02T16:54:22.945959Z",
         "message": "Starting mode=all"
       },
       {
-        "at": "2027-01-02T16:38:48.751388Z",
+        "at": "2027-01-02T16:54:24.682496Z",
         "message": "Universe after filters: 1021 candidates, 291 exclusions recorded"
       },
       {
-        "at": "2027-01-02T16:38:50.779191Z",
+        "at": "2027-01-02T16:54:24.719569Z",
         "message": "Deep research on 180 candidates"
       },
       {
-        "at": "2027-01-02T16:38:55.331449Z",
+        "at": "2027-01-02T16:54:25.308387Z",
         "message": "Enriched 20/180"
       },
       {
-        "at": "2027-01-02T16:39:00.274131Z",
+        "at": "2027-01-02T16:54:25.967773Z",
         "message": "Enriched 40/180"
       },
       {
-        "at": "2027-01-02T16:39:05.099357Z",
+        "at": "2027-01-02T16:54:26.512505Z",
         "message": "Enriched 60/180"
       },
       {
-        "at": "2027-01-02T16:39:09.670539Z",
+        "at": "2027-01-02T16:54:27.074811Z",
         "message": "Enriched 80/180"
       },
       {
-        "at": "2027-01-02T16:39:14.718538Z",
+        "at": "2027-01-02T16:54:27.667850Z",
         "message": "Enriched 100/180"
       },
       {
-        "at": "2027-01-02T16:39:20.130566Z",
+        "at": "2027-01-02T16:54:28.284771Z",
         "message": "Enriched 120/180"
       },
       {
-        "at": "2027-01-02T16:39:24.589921Z",
+        "at": "2027-01-02T16:54:28.871438Z",
         "message": "Enriched 140/180"
       },
       {
-        "at": "2027-01-02T16:39:29.665599Z",
+        "at": "2027-01-02T16:54:29.408929Z",
         "message": "Enriched 160/180"
       },
       {
-        "at": "2027-01-02T16:39:34.660821Z",
+        "at": "2027-01-02T16:54:30.041603Z",
         "message": "Enriched 180/180"
       },
       {
-        "at": "2027-01-02T16:39:34.875750Z",
+        "at": "2027-01-02T16:54:30.063187Z",
         "message": "Fetching 1-year split-adjusted history for 80 candidates"
       },
       {
-        "at": "2027-01-02T16:40:06.933843Z",
+        "at": "2027-01-02T16:54:48.300060Z",
         "message": "Rating 92 additional researched names for the Ready-to-pop scan"
       },
       {
-        "at": "2027-01-02T16:40:23.580127Z",
+        "at": "2027-01-02T16:55:02.918406Z",
         "message": "Ready-to-pop scan: 0 qualified of 142"
       },
       {
-        "at": "2027-01-02T16:40:23.582687Z",
+        "at": "2027-01-02T16:55:02.920743Z",
         "message": "Forecast store: {'wrote': False, 'reason': 'forecasts for this date already exist and were left unchanged', 'path': '/workspace/data/forecasts/2026-12-31.json', 'count': 50}"
       },
       {
-        "at": "2027-01-02T16:40:23.583022Z",
-        "message": "Ready-to-pop store: wrote=True"
+        "at": "2027-01-02T16:55:02.920874Z",
+        "message": "Ready-to-pop store: wrote=False"
       },
       {
-        "at": "2027-01-02T16:40:23.598964Z",
+        "at": "2027-01-02T16:55:02.935517Z",
         "message": "No forecast horizons newly due"
       },
       {
-        "at": "2027-01-02T16:40:23.599477Z",
+        "at": "2027-01-02T16:55:02.936055Z",
         "message": "No trade-plan horizons newly due"
       }
     ],
@@ -93,25 +93,25 @@
         "name": "Nasdaq Trader listings",
         "status": "ok",
         "detail": "13295 symbols",
-        "fetched_at": "2027-01-02T16:38:46.895159Z"
+        "fetched_at": "2027-01-02T16:54:22.969048Z"
       },
       {
         "name": "Yahoo Finance screener",
         "status": "ok",
-        "detail": "2106 quotes under $5 with avg volume > 100k (includes OTC before filter). Delayed.",
-        "fetched_at": "2027-01-02T16:38:48.733290Z"
+        "detail": "2106 quotes in Under $5 with avg volume > 100k (includes OTC before filter). Delayed.",
+        "fetched_at": "2027-01-02T16:54:24.664146Z"
       },
       {
         "name": "SEC EDGAR ticker map",
         "status": "ok",
         "detail": "9390 tickers",
-        "fetched_at": "2027-01-02T16:38:48.848354Z"
+        "fetched_at": "2027-01-02T16:54:24.690063Z"
       },
       {
         "name": "News RSS",
         "status": "ok",
         "detail": "feeds: PR Newswire, MarketWatch, WSJ Markets, NYTimes Business, BBC Business, FDA Press, Benzinga, Motley Fool, Google News Reuters filter, Google News AP filter",
-        "fetched_at": "2027-01-02T16:38:50.779179Z"
+        "fetched_at": "2027-01-02T16:54:24.719560Z"
       }
     ],
     "market_weather": {
@@ -235,7 +235,8 @@
       "empty_message": "No stocks meet the bar today.",
       "scanned": 142,
       "qualified_count": 0,
-      "picks": []
+      "picks": [],
+      "stored_immutable": true
     },
     "trade_plan_validation": {
       "ready": false,
@@ -333,7 +334,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Waton Financial Limited",
-        "fetched_at": "2027-01-02T16:39:35.082358Z",
+        "fetched_at": "2027-01-02T16:54:30.128254Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001987363.json"
       },
       "going_concern": false,
@@ -493,7 +494,7 @@
           "volume": 6184600
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.0999999046325684,
         "ma20": {
@@ -1726,7 +1727,7 @@
         "reason": "No analyst coverage",
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/WTF/analysis",
-        "fetched_at": "2027-01-02T16:39:47.231258Z",
+        "fetched_at": "2027-01-02T16:54:35.156795Z",
         "delayed": true
       }
     },
@@ -1815,7 +1816,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "NN, Inc.",
-        "fetched_at": "2027-01-02T16:39:36.377410Z",
+        "fetched_at": "2027-01-02T16:54:30.630042Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000918541.json"
       },
       "going_concern": false,
@@ -1975,7 +1976,7 @@
           "volume": 1074700
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.809999942779541,
         "ma20": {
@@ -3273,16 +3274,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/NNBR/analysis",
-        "fetched_at": "2027-01-02T16:39:48.405407Z",
+        "fetched_at": "2027-01-02T16:54:36.270331Z",
         "delayed": true
       }
     },
     {
       "rank": 3,
-      "label": "\u25b2 +2",
-      "movement": "up",
-      "delta": 2,
-      "previous_rank": 5,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 3,
       "ticker": "TMCI",
       "name": "Treace Medical Concepts, Inc.",
       "exchange": "NMS",
@@ -3362,7 +3363,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Treace Medical Concepts, Inc.",
-        "fetched_at": "2027-01-02T16:39:36.883595Z",
+        "fetched_at": "2027-01-02T16:54:30.813099Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001630627.json"
       },
       "going_concern": false,
@@ -3523,7 +3524,7 @@
           "volume": 724600
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.940000057220459,
         "ma20": {
@@ -4630,7 +4631,7 @@
       "signals_label": "3 of 9 signals present",
       "setup_summary": "Price is above its 50-day average with relative volume 1.3x and RSI 50 \u2014 an uptrend that isn't overheated yet. Cash runway is about 97 months, so dilution risk looks lower.",
       "rating": 5.6,
-      "previous_rating": 5.5,
+      "previous_rating": 5.6,
       "rating_info": {
         "rating": 5.6,
         "scale": "1-10",
@@ -4821,16 +4822,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/TMCI/analysis",
-        "fetched_at": "2027-01-02T16:39:48.109133Z",
+        "fetched_at": "2027-01-02T16:54:35.942216Z",
         "delayed": true
       }
     },
     {
       "rank": 4,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 3,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 4,
       "ticker": "TTEC",
       "name": "TTEC Holdings, Inc.",
       "exchange": "NMS",
@@ -4910,7 +4911,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "TTEC Holdings, Inc.",
-        "fetched_at": "2027-01-02T16:39:36.159188Z",
+        "fetched_at": "2027-01-02T16:54:30.557353Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001013880.json"
       },
       "going_concern": false,
@@ -5068,7 +5069,7 @@
           "volume": 341100
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.050000190734863,
         "ma20": {
@@ -6366,16 +6367,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/TTEC/analysis",
-        "fetched_at": "2027-01-02T16:39:50.457484Z",
+        "fetched_at": "2027-01-02T16:54:37.714607Z",
         "delayed": true
       }
     },
     {
       "rank": 5,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 4,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 5,
       "ticker": "SFIX",
       "name": "Stitch Fix, Inc.",
       "exchange": "NMS",
@@ -6455,7 +6456,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "STITCH FIX, INC.",
-        "fetched_at": "2027-01-02T16:39:35.825957Z",
+        "fetched_at": "2027-01-02T16:54:30.427492Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001576942.json"
       },
       "going_concern": false,
@@ -6613,7 +6614,7 @@
           "volume": 2431500
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.430000066757202,
         "ma20": {
@@ -7910,7 +7911,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/SFIX/analysis",
-        "fetched_at": "2027-01-02T16:39:47.764742Z",
+        "fetched_at": "2027-01-02T16:54:35.624106Z",
         "delayed": true
       }
     },
@@ -7999,7 +8000,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "MannKind Corporation",
-        "fetched_at": "2027-01-02T16:39:37.735542Z",
+        "fetched_at": "2027-01-02T16:54:31.143605Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000899460.json"
       },
       "going_concern": false,
@@ -8159,7 +8160,7 @@
           "volume": 3032200
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.269999980926514,
         "ma20": {
@@ -9455,16 +9456,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/MNKD/analysis",
-        "fetched_at": "2027-01-02T16:39:50.809201Z",
+        "fetched_at": "2027-01-02T16:54:38.040955Z",
         "delayed": true
       }
     },
     {
       "rank": 7,
-      "label": "\u25b2 +3",
-      "movement": "up",
-      "delta": 3,
-      "previous_rank": 10,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 7,
       "ticker": "MDXG",
       "name": "MiMedx Group, Inc.",
       "exchange": "NCM",
@@ -9544,7 +9545,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "MIMEDX GROUP, INC.",
-        "fetched_at": "2027-01-02T16:39:36.763651Z",
+        "fetched_at": "2027-01-02T16:54:30.770964Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001376339.json"
       },
       "going_concern": false,
@@ -9702,7 +9703,7 @@
           "volume": 1810000
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.4200000762939453,
         "ma20": {
@@ -10809,7 +10810,7 @@
       "signals_label": "4 of 9 signals present",
       "setup_summary": "Price is above its 50-day average with relative volume 1.0x and RSI 58 \u2014 an uptrend that isn't overheated yet. Cash runway is about 256 months, so dilution risk looks lower.",
       "rating": 5.3,
-      "previous_rating": 5.1,
+      "previous_rating": 5.3,
       "rating_info": {
         "rating": 5.3,
         "scale": "1-10",
@@ -10999,16 +11000,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/MDXG/analysis",
-        "fetched_at": "2027-01-02T16:39:48.256480Z",
+        "fetched_at": "2027-01-02T16:54:36.096556Z",
         "delayed": true
       }
     },
     {
       "rank": 8,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 7,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 8,
       "ticker": "BGS",
       "name": "B&G Foods, Inc.",
       "exchange": "NYQ",
@@ -11088,7 +11089,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "B&G FOODS,\u00a0INC.",
-        "fetched_at": "2027-01-02T16:39:37.443199Z",
+        "fetched_at": "2027-01-02T16:54:31.013818Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001278027.json"
       },
       "going_concern": false,
@@ -11246,7 +11247,7 @@
           "volume": 2445100
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.369999885559082,
         "ma20": {
@@ -12543,16 +12544,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/BGS/analysis",
-        "fetched_at": "2027-01-02T16:39:52.246572Z",
+        "fetched_at": "2027-01-02T16:54:39.302595Z",
         "delayed": true
       }
     },
     {
       "rank": 9,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 8,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 9,
       "ticker": "ACDC",
       "name": "ProFrac Holding Corp.",
       "exchange": "NMS",
@@ -12632,7 +12633,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ProFrac Holding Corp.",
-        "fetched_at": "2027-01-02T16:39:45.931745Z",
+        "fetched_at": "2027-01-02T16:54:34.417119Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001881487.json"
       },
       "going_concern": false,
@@ -12790,7 +12791,7 @@
           "volume": 2863800
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.7899999618530273,
         "ma20": {
@@ -14086,16 +14087,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/ACDC/analysis",
-        "fetched_at": "2027-01-02T16:39:57.064086Z",
+        "fetched_at": "2027-01-02T16:54:43.889589Z",
         "delayed": true
       }
     },
     {
       "rank": 10,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 9,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 10,
       "ticker": "XRX",
       "name": "Xerox Holdings Corporation",
       "exchange": "NMS",
@@ -14175,7 +14176,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Xerox Holdings Corp",
-        "fetched_at": "2027-01-02T16:39:39.569520Z",
+        "fetched_at": "2027-01-02T16:54:31.836050Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001770450.json"
       },
       "going_concern": false,
@@ -14333,7 +14334,7 @@
           "volume": 24436300
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.2000000476837158,
         "ma20": {
@@ -15629,7 +15630,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/XRX/analysis",
-        "fetched_at": "2027-01-02T16:39:47.953572Z",
+        "fetched_at": "2027-01-02T16:54:35.788250Z",
         "delayed": true
       }
     },
@@ -15718,7 +15719,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "DIANA SHIPPING INC.",
-        "fetched_at": "2027-01-02T16:39:38.208980Z",
+        "fetched_at": "2027-01-02T16:54:31.338584Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318885.json"
       },
       "going_concern": null,
@@ -15876,7 +15877,7 @@
           "volume": 547800
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.869999885559082,
         "ma20": {
@@ -17173,7 +17174,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/DSX/analysis",
-        "fetched_at": "2027-01-02T16:39:49.548137Z",
+        "fetched_at": "2027-01-02T16:54:36.880779Z",
         "delayed": true
       }
     },
@@ -17262,7 +17263,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "GEVO,\u00a0INC.",
-        "fetched_at": "2027-01-02T16:39:36.571192Z",
+        "fetched_at": "2027-01-02T16:54:30.687229Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001392380.json"
       },
       "going_concern": false,
@@ -17420,7 +17421,7 @@
           "volume": 2934100
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.6699999570846558,
         "ma20": {
@@ -18717,7 +18718,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/GEVO/analysis",
-        "fetched_at": "2027-01-02T16:39:52.587675Z",
+        "fetched_at": "2027-01-02T16:54:39.628677Z",
         "delayed": true
       }
     },
@@ -18806,7 +18807,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Century Therapeutics,\u00a0Inc.",
-        "fetched_at": "2027-01-02T16:39:35.239546Z",
+        "fetched_at": "2027-01-02T16:54:30.202127Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001850119.json"
       },
       "going_concern": false,
@@ -18966,7 +18967,7 @@
           "volume": 910800
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.049999952316284,
         "ma20": {
@@ -20270,7 +20271,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/IPSC/analysis",
-        "fetched_at": "2027-01-02T16:39:47.412904Z",
+        "fetched_at": "2027-01-02T16:54:35.321721Z",
         "delayed": true
       }
     },
@@ -20359,7 +20360,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "PROTALIX BIOTHERAPEUTICS,\u00a0INC.",
-        "fetched_at": "2027-01-02T16:39:40.983660Z",
+        "fetched_at": "2027-01-02T16:54:32.450464Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001006281.json"
       },
       "going_concern": false,
@@ -20517,7 +20518,7 @@
           "volume": 802600
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.5299999713897705,
         "ma20": {
@@ -21798,7 +21799,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/PLX/analysis",
-        "fetched_at": "2027-01-02T16:39:53.205629Z",
+        "fetched_at": "2027-01-02T16:54:40.265552Z",
         "delayed": true
       }
     },
@@ -21887,7 +21888,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "HERTZ GLOBAL HOLDINGS, INC",
-        "fetched_at": "2027-01-02T16:39:41.926023Z",
+        "fetched_at": "2027-01-02T16:54:32.838168Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001657853.json"
       },
       "going_concern": false,
@@ -22047,7 +22048,7 @@
           "volume": 31525800
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 0.8320000171661377,
         "ma20": {
@@ -23343,7 +23344,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/HTZ/analysis",
-        "fetched_at": "2027-01-02T16:39:53.047142Z",
+        "fetched_at": "2027-01-02T16:54:40.104954Z",
         "delayed": true
       }
     },
@@ -23432,7 +23433,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Vistance Networks, Inc.",
-        "fetched_at": "2027-01-02T16:39:42.729610Z",
+        "fetched_at": "2027-01-02T16:54:33.182406Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001517228.json"
       },
       "going_concern": false,
@@ -23590,7 +23591,7 @@
           "volume": 2589700
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.5,
         "ma20": {
@@ -24854,7 +24855,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/VISN/analysis",
-        "fetched_at": "2027-01-02T16:39:49.714004Z",
+        "fetched_at": "2027-01-02T16:54:37.035141Z",
         "delayed": true
       }
     },
@@ -24943,7 +24944,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Outdoor Holding Company",
-        "fetched_at": "2027-01-02T16:39:38.994125Z",
+        "fetched_at": "2027-01-02T16:54:31.628462Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001015383.json"
       },
       "going_concern": false,
@@ -25101,7 +25102,7 @@
           "volume": 534600
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.690000057220459,
         "ma20": {
@@ -26399,16 +26400,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/POWW/analysis",
-        "fetched_at": "2027-01-02T16:39:53.707312Z",
+        "fetched_at": "2027-01-02T16:54:40.749653Z",
         "delayed": true
       }
     },
     {
       "rank": 18,
-      "label": "\u25b2 +1",
-      "movement": "up",
-      "delta": 1,
-      "previous_rank": 19,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 18,
       "ticker": "ABUS",
       "name": "Arbutus Biopharma Corporation",
       "exchange": "NMS",
@@ -26488,7 +26489,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ARBUTUS BIOPHARMA CORP",
-        "fetched_at": "2027-01-02T16:39:37.265621Z",
+        "fetched_at": "2027-01-02T16:54:30.950923Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001447028.json"
       },
       "going_concern": false,
@@ -26646,7 +26647,7 @@
           "volume": 4390300
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.1600000858306885,
         "ma20": {
@@ -27753,7 +27754,7 @@
       "signals_label": "3 of 9 signals present",
       "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
       "rating": 4.6,
-      "previous_rating": 4.4,
+      "previous_rating": 4.6,
       "rating_info": {
         "rating": 4.6,
         "scale": "1-10",
@@ -27943,16 +27944,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/ABUS/analysis",
-        "fetched_at": "2027-01-02T16:39:48.757987Z",
+        "fetched_at": "2027-01-02T16:54:36.574705Z",
         "delayed": true
       }
     },
     {
       "rank": 19,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 18,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 19,
       "ticker": "LXRX",
       "name": "Lexicon Pharmaceuticals, Inc.",
       "exchange": "NCM",
@@ -28032,7 +28033,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Lexicon Pharmaceuticals, Inc.",
-        "fetched_at": "2027-01-02T16:39:37.910848Z",
+        "fetched_at": "2027-01-02T16:54:31.221634Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001062822.json"
       },
       "going_concern": false,
@@ -28190,7 +28191,7 @@
           "volume": 4381000
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.5800000429153442,
         "ma20": {
@@ -29486,16 +29487,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/LXRX/analysis",
-        "fetched_at": "2027-01-02T16:39:49.918270Z",
+        "fetched_at": "2027-01-02T16:54:37.189670Z",
         "delayed": true
       }
     },
     {
       "rank": 20,
-      "label": "\u25b2 +1",
-      "movement": "up",
-      "delta": 1,
-      "previous_rank": 21,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 20,
       "ticker": "BTE",
       "name": "Baytex Energy Corp.",
       "exchange": "NYQ",
@@ -29575,7 +29576,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "BAYTEX ENERGY CORP.",
-        "fetched_at": "2027-01-02T16:39:43.576613Z",
+        "fetched_at": "2027-01-02T16:54:33.479622Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001279495.json"
       },
       "going_concern": false,
@@ -29735,7 +29736,7 @@
           "volume": 13443400
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.990000009536743,
         "ma20": {
@@ -30842,7 +30843,7 @@
       "signals_label": "4 of 9 signals present",
       "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
       "rating": 4.5,
-      "previous_rating": 4.4,
+      "previous_rating": 4.5,
       "rating_info": {
         "rating": 4.5,
         "scale": "1-10",
@@ -31032,16 +31033,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/BTE/analysis",
-        "fetched_at": "2027-01-02T16:39:53.366497Z",
+        "fetched_at": "2027-01-02T16:54:40.416130Z",
         "delayed": true
       }
     },
     {
       "rank": 21,
-      "label": "\u25b2 +8",
-      "movement": "up",
-      "delta": 8,
-      "previous_rank": 29,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 21,
       "ticker": "BTG",
       "name": "B2Gold Corp.",
       "exchange": "ASE",
@@ -31120,7 +31121,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "B2GOLD CORP",
-        "fetched_at": "2027-01-02T16:39:45.805142Z",
+        "fetched_at": "2027-01-02T16:54:34.380665Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001429937.json"
       },
       "going_concern": false,
@@ -31278,7 +31279,7 @@
           "volume": 15413100
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.730000019073486,
         "ma20": {
@@ -32385,7 +32386,7 @@
       "signals_label": "4 of 9 signals present",
       "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
       "rating": 4.5,
-      "previous_rating": 4.3,
+      "previous_rating": 4.5,
       "rating_info": {
         "rating": 4.5,
         "scale": "1-10",
@@ -32574,16 +32575,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/BTG/analysis",
-        "fetched_at": "2027-01-02T16:39:55.466288Z",
+        "fetched_at": "2027-01-02T16:54:42.433577Z",
         "delayed": true
       }
     },
     {
       "rank": 22,
-      "label": "\u25bc -2",
-      "movement": "down",
-      "delta": -2,
-      "previous_rank": 20,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 22,
       "ticker": "ICL",
       "name": "ICL Group Ltd",
       "exchange": "NYQ",
@@ -32663,7 +32664,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ICL GROUP LTD.",
-        "fetched_at": "2027-01-02T16:39:39.729022Z",
+        "fetched_at": "2027-01-02T16:54:31.898069Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000941221.json"
       },
       "going_concern": false,
@@ -32823,7 +32824,7 @@
           "volume": 1388600
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.5,
         "ma20": {
@@ -34119,16 +34120,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/ICL/analysis",
-        "fetched_at": "2027-01-02T16:39:51.569541Z",
+        "fetched_at": "2027-01-02T16:54:38.663315Z",
         "delayed": true
       }
     },
     {
       "rank": 23,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 22,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 23,
       "ticker": "ALEC",
       "name": "Alector, Inc.",
       "exchange": "NMS",
@@ -34208,7 +34209,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Alector, Inc.",
-        "fetched_at": "2027-01-02T16:39:41.357045Z",
+        "fetched_at": "2027-01-02T16:54:32.596626Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001653087.json"
       },
       "going_concern": false,
@@ -34368,7 +34369,7 @@
           "volume": 1448100
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.819999933242798,
         "ma20": {
@@ -35665,16 +35666,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/ALEC/analysis",
-        "fetched_at": "2027-01-02T16:39:54.024672Z",
+        "fetched_at": "2027-01-02T16:54:41.074880Z",
         "delayed": true
       }
     },
     {
       "rank": 24,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 23,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 24,
       "ticker": "EVGO",
       "name": "EVgo, Inc.",
       "exchange": "NMS",
@@ -35753,7 +35754,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "EVgo Inc.",
-        "fetched_at": "2027-01-02T16:39:42.990360Z",
+        "fetched_at": "2027-01-02T16:54:33.277130Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001821159.json"
       },
       "going_concern": false,
@@ -35911,7 +35912,7 @@
           "volume": 2040900
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.4700000286102295,
         "ma20": {
@@ -37207,16 +37208,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/EVGO/analysis",
-        "fetched_at": "2027-01-02T16:39:56.136029Z",
+        "fetched_at": "2027-01-02T16:54:43.081066Z",
         "delayed": true
       }
     },
     {
       "rank": 25,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 24,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 25,
       "ticker": "TKC",
       "name": "Turkcell Iletisim Hizmetleri A.S.",
       "exchange": "NYQ",
@@ -37296,7 +37297,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "TURKCELL ILETISIM HIZMETLERI A S",
-        "fetched_at": "2027-01-02T16:39:38.752226Z",
+        "fetched_at": "2027-01-02T16:54:31.504391Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001071321.json"
       },
       "going_concern": false,
@@ -37456,7 +37457,7 @@
           "volume": 1822100
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.9800000190734863,
         "ma20": {
@@ -38752,16 +38753,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/TKC/analysis",
-        "fetched_at": "2027-01-02T16:39:50.624647Z",
+        "fetched_at": "2027-01-02T16:54:37.872029Z",
         "delayed": true
       }
     },
     {
       "rank": 26,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 25,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 26,
       "ticker": "ASPN",
       "name": "Aspen Aerogels, Inc.",
       "exchange": "NYQ",
@@ -38841,7 +38842,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ASPEN AEROGELS INC",
-        "fetched_at": "2027-01-02T16:39:40.102853Z",
+        "fetched_at": "2027-01-02T16:54:32.065178Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001145986.json"
       },
       "going_concern": false,
@@ -39001,7 +39002,7 @@
           "volume": 2233500
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.170000076293945,
         "ma20": {
@@ -40297,16 +40298,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/ASPN/analysis",
-        "fetched_at": "2027-01-02T16:39:52.087598Z",
+        "fetched_at": "2027-01-02T16:54:39.135316Z",
         "delayed": true
       }
     },
     {
       "rank": 27,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 26,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 27,
       "ticker": "AMBP",
       "name": "Ardagh Metal Packaging S.A.",
       "exchange": "NYQ",
@@ -40386,7 +40387,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ARDAGH METAL PACKAGING S.A.",
-        "fetched_at": "2027-01-02T16:39:40.517442Z",
+        "fetched_at": "2027-01-02T16:54:32.250097Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001845097.json"
       },
       "going_concern": false,
@@ -40546,7 +40547,7 @@
           "volume": 725000
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.340000152587891,
         "ma20": {
@@ -41840,16 +41841,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/AMBP/analysis",
-        "fetched_at": "2027-01-02T16:39:52.737215Z",
+        "fetched_at": "2027-01-02T16:54:39.782128Z",
         "delayed": true
       }
     },
     {
       "rank": 28,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 27,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 28,
       "ticker": "GGB",
       "name": "Gerdau S.A.",
       "exchange": "NYQ",
@@ -41929,7 +41930,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "GERDAU S.A.",
-        "fetched_at": "2027-01-02T16:39:41.645410Z",
+        "fetched_at": "2027-01-02T16:54:32.729652Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001073404.json"
       },
       "going_concern": false,
@@ -42089,7 +42090,7 @@
           "volume": 11505400
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.360000133514404,
         "ma20": {
@@ -43385,16 +43386,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/GGB/analysis",
-        "fetched_at": "2027-01-02T16:39:53.867862Z",
+        "fetched_at": "2027-01-02T16:54:40.908610Z",
         "delayed": true
       }
     },
     {
       "rank": 29,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 28,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 29,
       "ticker": "DNN",
       "name": "Denison Mines Corp.",
       "exchange": "ASE",
@@ -43474,7 +43475,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "DENISON MINES CORP.",
-        "fetched_at": "2027-01-02T16:39:42.864066Z",
+        "fetched_at": "2027-01-02T16:54:33.241907Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001063259.json"
       },
       "going_concern": false,
@@ -43634,7 +43635,7 @@
           "volume": 26783400
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.9800000190734863,
         "ma20": {
@@ -44930,7 +44931,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/DNN/analysis",
-        "fetched_at": "2027-01-02T16:39:54.223449Z",
+        "fetched_at": "2027-01-02T16:54:41.285014Z",
         "delayed": true
       }
     },
@@ -45019,7 +45020,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "VERRA MOBILITY CORPORATION",
-        "fetched_at": "2027-01-02T16:39:40.830476Z",
+        "fetched_at": "2027-01-02T16:54:32.396780Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001682745.json"
       },
       "going_concern": false,
@@ -45179,7 +45180,7 @@
           "volume": 4042900
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.5700000524520874,
         "ma20": {
@@ -46473,7 +46474,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/VRRM/analysis",
-        "fetched_at": "2027-01-02T16:39:49.140735Z",
+        "fetched_at": "2027-01-02T16:54:36.730800Z",
         "delayed": true
       }
     },
@@ -46562,7 +46563,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "CLOVER HEALTH INVESTMENTS, CORP. /DE",
-        "fetched_at": "2027-01-02T16:39:42.181521Z",
+        "fetched_at": "2027-01-02T16:54:32.957906Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001801170.json"
       },
       "going_concern": false,
@@ -46720,7 +46721,7 @@
           "volume": 3737200
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.8399999141693115,
         "ma20": {
@@ -48014,7 +48015,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/CLOV/analysis",
-        "fetched_at": "2027-01-02T16:39:51.384908Z",
+        "fetched_at": "2027-01-02T16:54:38.507691Z",
         "delayed": true
       }
     },
@@ -48103,7 +48104,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "COURSERA, INC.",
-        "fetched_at": "2027-01-02T16:39:41.090999Z",
+        "fetched_at": "2027-01-02T16:54:32.494720Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001651562.json"
       },
       "going_concern": false,
@@ -48261,7 +48262,7 @@
           "volume": 4387800
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.880000114440918,
         "ma20": {
@@ -49557,7 +49558,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/COUR/analysis",
-        "fetched_at": "2027-01-02T16:39:51.723598Z",
+        "fetched_at": "2027-01-02T16:54:38.823194Z",
         "delayed": true
       }
     },
@@ -49646,7 +49647,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "JETBLUE AIRWAYS CORP",
-        "fetched_at": "2027-01-02T16:39:46.894529Z",
+        "fetched_at": "2027-01-02T16:54:34.842298Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001158463.json"
       },
       "going_concern": false,
@@ -49804,7 +49805,7 @@
           "volume": 36791200
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.9100000858306885,
         "ma20": {
@@ -51100,7 +51101,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/JBLU/analysis",
-        "fetched_at": "2027-01-02T16:39:57.855946Z",
+        "fetched_at": "2027-01-02T16:54:44.728322Z",
         "delayed": true
       }
     },
@@ -51189,7 +51190,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "CERUS CORP",
-        "fetched_at": "2027-01-02T16:39:38.040006Z",
+        "fetched_at": "2027-01-02T16:54:31.275317Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001020214.json"
       },
       "going_concern": false,
@@ -51347,7 +51348,7 @@
           "volume": 1024500
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.390000104904175,
         "ma20": {
@@ -52643,16 +52644,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/CERS/analysis",
-        "fetched_at": "2027-01-02T16:39:48.605060Z",
+        "fetched_at": "2027-01-02T16:54:36.420250Z",
         "delayed": true
       }
     },
     {
       "rank": 35,
-      "label": "\u25b2 +1",
-      "movement": "up",
-      "delta": 1,
-      "previous_rank": 36,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 35,
       "ticker": "USAS",
       "name": "Americas Gold and Silver Corporation",
       "exchange": "ASE",
@@ -52732,7 +52733,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "AMERICAS GOLD AND SILVER CORPORATION",
-        "fetched_at": "2027-01-02T16:39:39.402316Z",
+        "fetched_at": "2027-01-02T16:54:31.794093Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001286973.json"
       },
       "going_concern": false,
@@ -52893,7 +52894,7 @@
           "volume": 5588700
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.0799999237060547,
         "ma20": {
@@ -54189,16 +54190,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/USAS/analysis",
-        "fetched_at": "2027-01-02T16:39:51.197386Z",
+        "fetched_at": "2027-01-02T16:54:38.354943Z",
         "delayed": true
       }
     },
     {
       "rank": 36,
-      "label": "\u25b2 +1",
-      "movement": "up",
-      "delta": 1,
-      "previous_rank": 37,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 36,
       "ticker": "ABEV",
       "name": "Ambev S.A.",
       "exchange": "NYQ",
@@ -54278,7 +54279,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "AMBEV S.A.",
-        "fetched_at": "2027-01-02T16:39:38.463576Z",
+        "fetched_at": "2027-01-02T16:54:31.424749Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001565025.json"
       },
       "going_concern": null,
@@ -54438,7 +54439,7 @@
           "volume": 10074000
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.559999942779541,
         "ma20": {
@@ -55732,16 +55733,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/ABEV/analysis",
-        "fetched_at": "2027-01-02T16:39:50.305265Z",
+        "fetched_at": "2027-01-02T16:54:37.554519Z",
         "delayed": true
       }
     },
     {
       "rank": 37,
-      "label": "\u25bc -2",
-      "movement": "down",
-      "delta": -2,
-      "previous_rank": 35,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 37,
       "ticker": "BDN",
       "name": "Brandywine Realty Trust",
       "exchange": "NYQ",
@@ -55821,7 +55822,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Brandywine Realty Trust",
-        "fetched_at": "2027-01-02T16:39:42.589481Z",
+        "fetched_at": "2027-01-02T16:54:33.115109Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000790816.json"
       },
       "going_concern": false,
@@ -55981,7 +55982,7 @@
           "volume": 1751300
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.869999885559082,
         "ma20": {
@@ -57088,7 +57089,7 @@
       "signals_label": "4 of 9 signals present",
       "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
       "rating": 3.9,
-      "previous_rating": 4.1,
+      "previous_rating": 3.9,
       "rating_info": {
         "rating": 3.9,
         "scale": "1-10",
@@ -57277,7 +57278,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/BDN/analysis",
-        "fetched_at": "2027-01-02T16:39:52.890435Z",
+        "fetched_at": "2027-01-02T16:54:39.957050Z",
         "delayed": true
       }
     },
@@ -57366,7 +57367,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "3D SYSTEMS CORP",
-        "fetched_at": "2027-01-02T16:39:45.575713Z",
+        "fetched_at": "2027-01-02T16:54:34.306207Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000910638.json"
       },
       "going_concern": false,
@@ -57524,7 +57525,7 @@
           "volume": 3578200
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.3899999856948853,
         "ma20": {
@@ -58820,7 +58821,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/DDD/analysis",
-        "fetched_at": "2027-01-02T16:39:56.695160Z",
+        "fetched_at": "2027-01-02T16:54:43.540575Z",
         "delayed": true
       }
     },
@@ -58909,7 +58910,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Enovix Corporation",
-        "fetched_at": "2027-01-02T16:39:39.283213Z",
+        "fetched_at": "2027-01-02T16:54:31.742628Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001828318.json"
       },
       "going_concern": false,
@@ -59069,7 +59070,7 @@
           "volume": 9207200
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.090000033378601,
         "ma20": {
@@ -60363,16 +60364,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/ENVX/analysis",
-        "fetched_at": "2027-01-02T16:39:51.006234Z",
+        "fetched_at": "2027-01-02T16:54:38.199565Z",
         "delayed": true
       }
     },
     {
       "rank": 40,
-      "label": "\u25b2 +4",
-      "movement": "up",
-      "delta": 4,
-      "previous_rank": 44,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 40,
       "ticker": "XNDU",
       "name": "Xanadu Quantum Technologies Limited",
       "exchange": "NGM",
@@ -60449,7 +60450,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "XANADU QUANTUM TECHNOLOGIES LIMITED",
-        "fetched_at": "2027-01-02T16:39:45.156087Z",
+        "fetched_at": "2027-01-02T16:54:34.094909Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002097163.json"
       },
       "going_concern": false,
@@ -60607,7 +60608,7 @@
           "volume": 4287400
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.9700000286102295,
         "ma20": {
@@ -61713,7 +61714,7 @@
       "signals_label": "1 of 9 signals present",
       "setup_summary": "Price is above its 50-day average with relative volume 0.5x and RSI 49 \u2014 an uptrend that isn't overheated yet. Cash runway is about 113 months, so dilution risk looks lower.",
       "rating": 3.8,
-      "previous_rating": 3.6,
+      "previous_rating": 3.8,
       "rating_info": {
         "rating": 3.8,
         "scale": "1-10",
@@ -61895,16 +61896,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/XNDU/analysis",
-        "fetched_at": "2027-01-02T16:39:54.544330Z",
+        "fetched_at": "2027-01-02T16:54:41.593290Z",
         "delayed": true
       }
     },
     {
       "rank": 41,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 40,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 41,
       "ticker": "MPT",
       "name": "Medical Properties Trust, Inc.",
       "exchange": "NYQ",
@@ -61984,7 +61985,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "MEDICAL PROPERTIES TRUST INC",
-        "fetched_at": "2027-01-02T16:39:43.304785Z",
+        "fetched_at": "2027-01-02T16:54:33.370264Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001287865.json"
       },
       "going_concern": false,
@@ -62144,7 +62145,7 @@
           "volume": 15586100
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.840000033378601,
         "ma20": {
@@ -63422,16 +63423,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/MPT/analysis",
-        "fetched_at": "2027-01-02T16:39:54.746467Z",
+        "fetched_at": "2027-01-02T16:54:41.749982Z",
         "delayed": true
       }
     },
     {
       "rank": 42,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 41,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 42,
       "ticker": "LZ",
       "name": "LegalZoom.com, Inc.",
       "exchange": "NMS",
@@ -63511,7 +63512,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "LegalZoom.com, Inc.",
-        "fetched_at": "2027-01-02T16:39:43.691565Z",
+        "fetched_at": "2027-01-02T16:54:33.514367Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001286139.json"
       },
       "going_concern": false,
@@ -63671,7 +63672,7 @@
           "volume": 1959700
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.059999942779541,
         "ma20": {
@@ -64965,16 +64966,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/LZ/analysis",
-        "fetched_at": "2027-01-02T16:39:55.303043Z",
+        "fetched_at": "2027-01-02T16:54:42.256954Z",
         "delayed": true
       }
     },
     {
       "rank": 43,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 42,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 43,
       "ticker": "ASM",
       "name": "Avino Silver & Gold Mines Ltd.",
       "exchange": "ASE",
@@ -65054,7 +65055,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Avino Silver & Gold Mines Ltd.",
-        "fetched_at": "2027-01-02T16:39:44.673122Z",
+        "fetched_at": "2027-01-02T16:54:33.908593Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000316888.json"
       },
       "going_concern": false,
@@ -65212,7 +65213,7 @@
           "volume": 3504700
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.880000114440918,
         "ma20": {
@@ -66508,16 +66509,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/ASM/analysis",
-        "fetched_at": "2027-01-02T16:39:55.082759Z",
+        "fetched_at": "2027-01-02T16:54:42.099440Z",
         "delayed": true
       }
     },
     {
       "rank": 44,
-      "label": "\u25bc -1",
-      "movement": "down",
-      "delta": -1,
-      "previous_rank": 43,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 44,
       "ticker": "UROY",
       "name": "Uranium Royalty Corp.",
       "exchange": "NCM",
@@ -66596,7 +66597,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "URANIUM ROYALTY CORP.",
-        "fetched_at": "2027-01-02T16:39:45.675678Z",
+        "fetched_at": "2027-01-02T16:54:34.348047Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002143673.json"
       },
       "going_concern": false,
@@ -66756,7 +66757,7 @@
           "volume": 2224200
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.265000104904175,
         "ma20": {
@@ -68050,7 +68051,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/UROY/analysis",
-        "fetched_at": "2027-01-02T16:39:56.903392Z",
+        "fetched_at": "2027-01-02T16:54:43.695514Z",
         "delayed": true
       }
     },
@@ -68139,7 +68140,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Tilray Brands, Inc.",
-        "fetched_at": "2027-01-02T16:39:44.249854Z",
+        "fetched_at": "2027-01-02T16:54:33.707977Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001731348.json"
       },
       "going_concern": false,
@@ -68297,7 +68298,7 @@
           "volume": 7061700
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.6699999570846558,
         "ma20": {
@@ -69593,7 +69594,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/TLRY/analysis",
-        "fetched_at": "2027-01-02T16:39:55.970646Z",
+        "fetched_at": "2027-01-02T16:54:42.927240Z",
         "delayed": true
       }
     },
@@ -69682,7 +69683,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Evolent Health, Inc.",
-        "fetched_at": "2027-01-02T16:39:45.435872Z",
+        "fetched_at": "2027-01-02T16:54:34.234681Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001628908.json"
       },
       "going_concern": false,
@@ -69842,7 +69843,7 @@
           "volume": 1228900
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.7899999618530273,
         "ma20": {
@@ -71136,16 +71137,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/EVH/analysis",
-        "fetched_at": "2027-01-02T16:39:56.339434Z",
+        "fetched_at": "2027-01-02T16:54:43.235459Z",
         "delayed": true
       }
     },
     {
       "rank": 47,
-      "label": "\u25b2 +1",
-      "movement": "up",
-      "delta": 1,
-      "previous_rank": 48,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 47,
       "ticker": "KOPN",
       "name": "Kopin Corporation",
       "exchange": "NCM",
@@ -71225,7 +71226,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "KOPIN CORPORATION",
-        "fetched_at": "2027-01-02T16:39:46.487233Z",
+        "fetched_at": "2027-01-02T16:54:34.689268Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000771266.json"
       },
       "going_concern": false,
@@ -71383,7 +71384,7 @@
           "volume": 4529400
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 2.5999999046325684,
         "ma20": {
@@ -72677,16 +72678,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/KOPN/analysis",
-        "fetched_at": "2027-01-02T16:39:57.524842Z",
+        "fetched_at": "2027-01-02T16:54:44.375300Z",
         "delayed": true
       }
     },
     {
       "rank": 48,
-      "label": "\u25b2 +1",
-      "movement": "up",
-      "delta": 1,
-      "previous_rank": 49,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 48,
       "ticker": "LYG",
       "name": "Lloyds Banking Group plc",
       "exchange": "NYQ",
@@ -72766,7 +72767,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "Lloyds Banking Group plc",
-        "fetched_at": "2027-01-02T16:39:43.127913Z",
+        "fetched_at": "2027-01-02T16:54:33.329660Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001160106.json"
       },
       "going_concern": null,
@@ -72924,7 +72925,7 @@
           "volume": 16295900
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 4.710000038146973,
         "ma20": {
@@ -74218,16 +74219,16 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/LYG/analysis",
-        "fetched_at": "2027-01-02T16:39:54.385211Z",
+        "fetched_at": "2027-01-02T16:54:41.439122Z",
         "delayed": true
       }
     },
     {
       "rank": 49,
-      "label": "\u25bc -2",
-      "movement": "down",
-      "delta": -2,
-      "previous_rank": 47,
+      "label": "\u25cf 0",
+      "movement": "unchanged",
+      "delta": 0,
+      "previous_rank": 49,
       "ticker": "CIG",
       "name": "Companhia Energ\u00e9tica de Minas Gerais - CEMIG",
       "exchange": "NYQ",
@@ -74307,7 +74308,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "ENERGY CO OF MINAS GERAIS",
-        "fetched_at": "2027-01-02T16:39:44.388159Z",
+        "fetched_at": "2027-01-02T16:54:33.758776Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001157557.json"
       },
       "going_concern": false,
@@ -74465,7 +74466,7 @@
           "volume": 1680200
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 1.8700000047683716,
         "ma20": {
@@ -75572,7 +75573,7 @@
       "signals_label": "4 of 9 signals present",
       "setup_summary": "Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn).",
       "rating": 3.5,
-      "previous_rating": 3.6,
+      "previous_rating": 3.5,
       "rating_info": {
         "rating": 3.5,
         "scale": "1-10",
@@ -75761,7 +75762,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/CIG/analysis",
-        "fetched_at": "2027-01-02T16:39:57.365440Z",
+        "fetched_at": "2027-01-02T16:54:44.217007Z",
         "delayed": true
       }
     },
@@ -75850,7 +75851,7 @@
         "operating_cash_flow_reason": null,
         "source": "SEC XBRL company facts",
         "entity_name": "MELCO RESORTS & ENTERTAINMENT LIMITED",
-        "fetched_at": "2027-01-02T16:39:46.193077Z",
+        "fetched_at": "2027-01-02T16:54:34.535895Z",
         "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001381640.json"
       },
       "going_concern": false,
@@ -76008,7 +76009,7 @@
           "volume": 1717400
         }
       ],
-      "fetched_at": "2027-01-02T16:38:48.733290Z",
+      "fetched_at": "2027-01-02T16:54:24.664146Z",
       "metrics": {
         "price": 3.5,
         "ma20": {
@@ -77302,7 +77303,7 @@
         "reason": null,
         "source": "Yahoo Finance quoteSummary",
         "source_url": "https://finance.yahoo.com/quote/MLCO/analysis",
-        "fetched_at": "2027-01-02T16:39:57.211713Z",
+        "fetched_at": "2027-01-02T16:54:44.050175Z",
         "delayed": true
       }
     }

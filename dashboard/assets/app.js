@@ -743,7 +743,39 @@ function render(app) {
   });
 }
 
-load().then(render).catch((err) => {
+function tierFromLocation() {
+  const hash = (location.hash || "").replace(/^#/, "");
+  const params = new URLSearchParams(hash.includes("=") ? hash : "");
+  const fromHash = params.get("tier");
+  const stored = localStorage.getItem("price-tier");
+  const chosen = fromHash || stored || "under5";
+  return ["under5", "mid", "high"].includes(chosen) ? chosen : "under5";
+}
+function applyTier(root, tierId) {
+  const slice = ((root.tiers || {})[tierId]) || root;
+  const view = { ...slice, market_weather: root.market_weather || slice.market_weather, disclaimer: root.disclaimer || slice.disclaimer, last_refresh_ct: root.last_refresh_ct || slice.last_refresh_ct, as_of_date: root.as_of_date || slice.as_of_date };
+  document.querySelectorAll(".tier-tab").forEach((btn) => {
+    btn.setAttribute("aria-selected", btn.dataset.tier === tierId ? "true" : "false");
+  });
+  const sub = document.querySelector(".sub");
+  const labels = { under5: "under $5", mid: "$5-$50", high: "$50-$100" };
+  if (sub) sub.textContent = `US-listed names ${labels[tierId] || ""} with liquid volume. Scores are rule-based. Nothing here is a guarantee that a stock will rise.`;
+  render(view);
+}
+function bindTierTabs(root) {
+  document.querySelectorAll(".tier-tab").forEach((btn) => {
+    btn.onclick = () => {
+      const tierId = btn.dataset.tier;
+      localStorage.setItem("price-tier", tierId);
+      history.replaceState(null, "", `#tier=${tierId}`);
+      applyTier(root, tierId);
+    };
+  });
+}
+load().then((root) => {
+  bindTierTabs(root);
+  applyTier(root, tierFromLocation());
+}).catch((err) => {
   $("stamp").textContent = "Dashboard data is not available yet.";
   $("disclaimer-short").textContent = String(err);
 });

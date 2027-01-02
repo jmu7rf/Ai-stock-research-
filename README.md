@@ -59,7 +59,9 @@ Each scheduled run is meant to finish in a few minutes. A full daily screen take
 
 | Path | What it is |
 | --- | --- |
-| `data/latest/` | Current top 50, `top50_signals.json`, hot list, CSVs, Excel |
+| `data/latest/` | Under-$5 top 50, `top50_signals.json`, hot list, CSVs, Excel |
+| `data/tiers/mid/` | $5-$50 forecasts, rankings, evaluations, and latest files |
+| `data/tiers/high/` | $50-$100 forecasts, rankings, evaluations, and latest files |
 | `data/forecasts/` | One immutable file per forecast date |
 | `data/evaluations/` | Later checks of those forecasts |
 | `data/rankings/` | Daily ranking snapshots |
@@ -133,6 +135,14 @@ An external checker can watch rating crossings here:
 - Raw GitHub URL: `https://raw.githubusercontent.com/jmu7rf/Ai-stock-research-/cursor/combined-rating-1362/data/latest/top50_signals.json`
 
 Each stock row has `ticker`, `rating`, `previous_rating`, and `verdict`. The fuller ranking remains in `data/latest/top50.json`.
+
+Price tiers use the same checker path:
+
+- `data/latest/top50_signals.json` keeps `stocks` as the Under-$5 list, and each of those rows now also has `"tier": "under5"`. The same file has a `tiers` object with `under5`, `mid`, and `high` arrays. Every row in those arrays includes `tier`, `rank`, `ticker`, `rating`, `previous_rating`, `verdict`, and `price`.
+- Per-tier copies: `data/tiers/mid/latest/top50_signals.json` and `data/tiers/high/latest/top50_signals.json`.
+- Dashboard copies: `dashboard/data/top50_signals.json` and `dashboard/data/app.json` (`app.json` includes a `tiers` object).
+
+Bands do not overlap: Under $5 is price below $5, $5-$50 is $5 up to but not including $50, and $50-$100 is $50 through $100. Higher tiers still require average volume above 100,000 and also require dollar volume of at least $1,000,000 ($5-$50) or $5,000,000 ($50-$100).
 
 ## For the computer (optional)
 

@@ -110,6 +110,15 @@ def write_excel(app: dict[str, Any], path: Path) -> None:
         cover.column_dimensions[get_column_letter(col)].width = 16
     cover.column_dimensions["D"].width = 36
 
+    for tier_id, sheet in (("mid", "Tier 5-50"), ("high", "Tier 50-100")):
+        tier_rows = ((app.get("tiers") or {}).get(tier_id) or {}).get("top50") or []
+        _sheet(
+            wb,
+            sheet,
+            tier_rows,
+            [("rank", "Rank"), ("ticker", "Ticker"), ("name", "Name"), ("rating", "Rating"), ("verdict", "Verdict"), ("price", "Price")],
+        )
+
     top50 = app.get("top50") or []
     _sheet(
         wb,
@@ -542,6 +551,24 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
             lines.append(
                 f"| {markdown_ticker(row.get('ticker'))} | {row.get('appearances')} | {row.get('best_rank')} | {row.get('worst_rank')} |"
             )
+
+    tiers = app.get("tiers") or {}
+    for tier_id, label in (("mid", "$5-$50"), ("high", "$50-$100")):
+        tier_app = tiers.get(tier_id) or {}
+        lines += ["", f"## {label}", ""]
+        rows = tier_app.get("top10") or []
+        if not rows:
+            lines.append("No ranking stored for this tier yet.")
+            continue
+        lines += ["| Rank | Ticker | Rating | Verdict | Price |", "| ---: | --- | ---: | --- | ---: |"]
+        for row in rows:
+            lines.append(
+                f"| {row.get('rank')} | {markdown_ticker(row.get('ticker'))} | {_num(row.get('rating'), 1)} | {row.get('verdict') or 'n/a'} | {_num(row.get('price'))} |"
+            )
+        spot = tier_app.get("ready_to_pop") or {}
+        if spot.get("empty"):
+            lines.append("")
+            lines.append(spot.get("empty_message") or "No stocks meet the bar today.")
 
     lines += [
         "",

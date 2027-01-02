@@ -1,0 +1,508 @@
+{
+  "as_of_date": "2026-12-31",
+  "generated_at": "2027-01-02T16:58:16.351238Z",
+  "methodology": "combined_rating_1_10",
+  "methodology_note": "Ranked by the combined 1-10 rating. Earlier snapshots used the 0-100 research score.",
+  "rankings": [
+    {
+      "rank": 1,
+      "ticker": "CLMB",
+      "name": "Climb Global Solutions, Inc.",
+      "score": 70.4,
+      "rating": 6.8,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 48.02000045776367
+    },
+    {
+      "rank": 2,
+      "ticker": "AVPT",
+      "name": "AvePoint, Inc.",
+      "score": 60.83,
+      "rating": 6.8,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 22.170000076293945
+    },
+    {
+      "rank": 3,
+      "ticker": "IOT",
+      "name": "Samsara Inc.",
+      "score": 63.78,
+      "rating": 6.6,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 44.66999816894531
+    },
+    {
+      "rank": 4,
+      "ticker": "SGHT",
+      "name": "Sight Sciences, Inc.",
+      "score": 63.15,
+      "rating": 6.6,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 15.5
+    },
+    {
+      "rank": 5,
+      "ticker": "FNKO",
+      "name": "Funko, Inc.",
+      "score": 56.14,
+      "rating": 6.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 7.159999847412109
+    },
+    {
+      "rank": 6,
+      "ticker": "DHC",
+      "name": "Diversified Healthcare Trust",
+      "score": 56.27,
+      "rating": 6.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 8.0600004196167
+    },
+    {
+      "rank": 7,
+      "ticker": "TLS",
+      "name": "Telos Corporation",
+      "score": 66.06,
+      "rating": 6.3,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 12.25
+    },
+    {
+      "rank": 8,
+      "ticker": "APEI",
+      "name": "American Public Education, Inc.",
+      "score": 60.6,
+      "rating": 6.3,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 48.59000015258789
+    },
+    {
+      "rank": 9,
+      "ticker": "PD",
+      "name": "PagerDuty, Inc.",
+      "score": 59.73,
+      "rating": 6.2,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 17.100000381469727
+    },
+    {
+      "rank": 10,
+      "ticker": "RELY",
+      "name": "Remitly Global, Inc.",
+      "score": 57.23,
+      "rating": 6.2,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 26.979999542236328
+    },
+    {
+      "rank": 11,
+      "ticker": "GEN",
+      "name": "Gen Digital Inc.",
+      "score": 54.07,
+      "rating": 6.2,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 34.59000015258789
+    },
+    {
+      "rank": 12,
+      "ticker": "WEN",
+      "name": "The Wendy's Company",
+      "score": 43.56,
+      "rating": 6.2,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 10.199999809265137
+    },
+    {
+      "rank": 13,
+      "ticker": "OOMA",
+      "name": "Ooma, Inc.",
+      "score": 62.08,
+      "rating": 6.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 25.229999542236328
+    },
+    {
+      "rank": 14,
+      "ticker": "GDYN",
+      "name": "Grid Dynamics Holdings, Inc.",
+      "score": 56.69,
+      "rating": 6.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 15.670000076293945
+    },
+    {
+      "rank": 15,
+      "ticker": "BOX",
+      "name": "Box, Inc.",
+      "score": 54.42,
+      "rating": 6.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 46.59000015258789
+    },
+    {
+      "rank": 16,
+      "ticker": "TGB",
+      "name": "Trekor Metals Limited",
+      "score": 52.44,
+      "rating": 6.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 7.190000057220459
+    },
+    {
+      "rank": 17,
+      "ticker": "HCSG",
+      "name": "Healthcare Services Group, Inc.",
+      "score": 49.88,
+      "rating": 6.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 25.969999313354492
+    },
+    {
+      "rank": 18,
+      "ticker": "PAYS",
+      "name": "Paysign, Inc.",
+      "score": 78.33,
+      "rating": 6.0,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 14.15999984741211
+    },
+    {
+      "rank": 19,
+      "ticker": "NLST",
+      "name": "Netlist, Inc.",
+      "score": 58.28,
+      "rating": 6.0,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 6.480000019073486
+    },
+    {
+      "rank": 20,
+      "ticker": "EGG",
+      "name": "Enigmatig Limited",
+      "score": 57.88,
+      "rating": 6.0,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 13.739999771118164
+    },
+    {
+      "rank": 21,
+      "ticker": "S",
+      "name": "SentinelOne, Inc.",
+      "score": 57.43,
+      "rating": 6.0,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 39.290000915527344
+    },
+    {
+      "rank": 22,
+      "ticker": "CRCT",
+      "name": "Cricut, Inc.",
+      "score": 56.72,
+      "rating": 6.0,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 10.100000381469727
+    },
+    {
+      "rank": 23,
+      "ticker": "EVC",
+      "name": "Entravision Communications Corporation",
+      "score": 56.05,
+      "rating": 6.0,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 9.979999542236328
+    },
+    {
+      "rank": 24,
+      "ticker": "PGNY",
+      "name": "Progyny, Inc.",
+      "score": 52.9,
+      "rating": 6.0,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 38.43000030517578
+    },
+    {
+      "rank": 25,
+      "ticker": "EXTR",
+      "name": "Extreme Networks, Inc.",
+      "score": 60.45,
+      "rating": 5.9,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 34.4900016784668
+    },
+    {
+      "rank": 26,
+      "ticker": "PUBM",
+      "name": "PubMatic, Inc.",
+      "score": 56.83,
+      "rating": 5.9,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 24.25
+    },
+    {
+      "rank": 27,
+      "ticker": "AVAH",
+      "name": "Aveanna Healthcare Holdings Inc.",
+      "score": 55.02,
+      "rating": 5.9,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 12.84000015258789
+    },
+    {
+      "rank": 28,
+      "ticker": "EE",
+      "name": "Excelerate Energy, Inc.",
+      "score": 50.99,
+      "rating": 5.9,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 42.45000076293945
+    },
+    {
+      "rank": 29,
+      "ticker": "VGNT",
+      "name": "Versigent PLC",
+      "score": 46.82,
+      "rating": 5.9,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 46.29999923706055
+    },
+    {
+      "rank": 30,
+      "ticker": "VNT",
+      "name": "Vontier Corporation",
+      "score": 46.09,
+      "rating": 5.9,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 43.349998474121094
+    },
+    {
+      "rank": 31,
+      "ticker": "BB",
+      "name": "BlackBerry Limited",
+      "score": 64.79,
+      "rating": 5.8,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 14.34000015258789
+    },
+    {
+      "rank": 32,
+      "ticker": "SAIL",
+      "name": "SailPoint, Inc.",
+      "score": 58.43,
+      "rating": 5.8,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 29.450000762939453
+    },
+    {
+      "rank": 33,
+      "ticker": "OSPN",
+      "name": "OneSpan Inc.",
+      "score": 58.15,
+      "rating": 5.8,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 29.18000030517578
+    },
+    {
+      "rank": 34,
+      "ticker": "HPE",
+      "name": "Hewlett Packard Enterprise Company",
+      "score": 57.76,
+      "rating": 5.8,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 48.689998626708984
+    },
+    {
+      "rank": 35,
+      "ticker": "NTCT",
+      "name": "NetScout Systems, Inc.",
+      "score": 57.44,
+      "rating": 5.8,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 40.86000061035156
+    },
+    {
+      "rank": 36,
+      "ticker": "ALLT",
+      "name": "Allot Ltd.",
+      "score": 54.13,
+      "rating": 5.8,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 10.649999618530273
+    },
+    {
+      "rank": 37,
+      "ticker": "RLAY",
+      "name": "Relay Therapeutics, Inc.",
+      "score": 64.0,
+      "rating": 5.7,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 24.719999313354492
+    },
+    {
+      "rank": 38,
+      "ticker": "LIFE",
+      "name": "Ethos Technologies Inc.",
+      "score": 64.0,
+      "rating": 5.7,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 45.310001373291016
+    },
+    {
+      "rank": 39,
+      "ticker": "CRTO",
+      "name": "Criteo S.A.",
+      "score": 58.58,
+      "rating": 5.7,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 26.549999237060547
+    },
+    {
+      "rank": 40,
+      "ticker": "MGNI",
+      "name": "Magnite, Inc.",
+      "score": 55.05,
+      "rating": 5.7,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 32.310001373291016
+    },
+    {
+      "rank": 41,
+      "ticker": "XERS",
+      "name": "Xeris Biopharma Holdings, Inc.",
+      "score": 54.13,
+      "rating": 5.6,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 20.950000762939453
+    },
+    {
+      "rank": 42,
+      "ticker": "CKX",
+      "name": "CKX Lands, Inc.",
+      "score": 52.47,
+      "rating": 5.6,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 17.139999389648438
+    },
+    {
+      "rank": 43,
+      "ticker": "SMC",
+      "name": "Summit Midstream Corporation",
+      "score": 47.11,
+      "rating": 5.6,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 39.310001373291016
+    },
+    {
+      "rank": 44,
+      "ticker": "NAVN",
+      "name": "Navan, Inc.",
+      "score": 48.01,
+      "rating": 5.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 32.22999954223633
+    },
+    {
+      "rank": 45,
+      "ticker": "PRG",
+      "name": "PROG Holdings, Inc.",
+      "score": 46.36,
+      "rating": 5.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 45.959999084472656
+    },
+    {
+      "rank": 46,
+      "ticker": "GRND",
+      "name": "Grindr Inc.",
+      "score": 55.85,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 17.3799991607666
+    },
+    {
+      "rank": 47,
+      "ticker": "DCTH",
+      "name": "Delcath Systems, Inc.",
+      "score": 49.52,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 19.239999771118164
+    },
+    {
+      "rank": 48,
+      "ticker": "PANL",
+      "name": "Pangaea Logistics Solutions Ltd.",
+      "score": 48.81,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 9.579999923706055
+    },
+    {
+      "rank": 49,
+      "ticker": "ZETA",
+      "name": "Zeta Global Holdings Corp.",
+      "score": 48.26,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 36.47999954223633
+    },
+    {
+      "rank": 50,
+      "ticker": "BLZE",
+      "name": "Backblaze, Inc.",
+      "score": 58.74,
+      "rating": 5.3,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 10.279999732971191
+    }
+  ]
+}

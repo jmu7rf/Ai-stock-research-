@@ -1,0 +1,248 @@
+[
+  {
+    "ticker": "SYBT",
+    "name": "Stock Yards Bancorp, Inc.",
+    "price": 64.30000305175781,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 405625,
+    "avg_volume": 163879,
+    "volume_ratio": 2.4751493479945568,
+    "perf_1m": -0.13771081396150686,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "unusual volume (2.5x average)"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "Stock Yards (SYBT) Upgraded to Buy: Here's Why"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "ALKS",
+    "name": "Alkermes plc",
+    "price": 65.02999877929688,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 1045012,
+    "avg_volume": 2015433,
+    "volume_ratio": 0.5185049565031435,
+    "perf_1m": 0.28062229898693425,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "positive 1-month momentum (28.1%)"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "Deutsche Bank Raises Price Target on Alkermes to $72 From $60, Keeps Buy Rating"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "FCX",
+    "name": "Freeport-McMoRan Inc.",
+    "price": 56.29999923706055,
+    "price_timestamp": "2026-12-31T21:02:37Z",
+    "volume": 42490246,
+    "avg_volume": 13816280,
+    "volume_ratio": 3.0753752819138,
+    "perf_1m": 0.07401757351479321,
+    "reasons": [
+      "unusual volume (3.1x average)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "FOX",
+    "name": "Fox Corporation",
+    "price": 65.55999755859375,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 2903380,
+    "avg_volume": 1053004,
+    "volume_ratio": 2.7572354900836085,
+    "perf_1m": 0.0744017873938323,
+    "reasons": [
+      "unusual volume (2.8x average)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "NATL",
+    "name": "NCR Atleos Corporation",
+    "price": 50.0099983215332,
+    "price_timestamp": "2026-12-31T21:00:02Z",
+    "volume": 1327572,
+    "avg_volume": 878512,
+    "volume_ratio": 1.5111597792631177,
+    "perf_1m": 0.01708359129283865,
+    "reasons": [
+      "breaking/positive catalyst news or filing"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "Caris Life Sciences Lands S&P Smallcap 600 Spot \u2014 What It Means for Investors"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "FOXA",
+    "name": "Fox Corporation",
+    "price": 73.55000305175781,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 8976426,
+    "avg_volume": 6512620,
+    "volume_ratio": 1.3783125685208104,
+    "perf_1m": 0.0808229206957829,
+    "reasons": [
+      "positive 1-month momentum (8.1%) with above-average volume"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "RDWR",
+    "name": "Radware Ltd.",
+    "price": 52.150001525878906,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 442196,
+    "avg_volume": 516670,
+    "volume_ratio": 0.8558577041438442,
+    "perf_1m": 0.3814569940630175,
+    "reasons": [
+      "positive 1-month momentum (38.1%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "FEIM",
+    "name": "Frequency Electronics, Inc.",
+    "price": 94.55999755859375,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 214494,
+    "avg_volume": 260835,
+    "volume_ratio": 0.8223359595146357,
+    "perf_1m": 0.5430809308459117,
+    "reasons": [
+      "positive 1-month momentum (54.3%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "TENB",
+    "name": "Tenable Holdings, Inc.",
+    "price": 61.83000183105469,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 2531240,
+    "avg_volume": 3474177,
+    "volume_ratio": 0.7285869430371568,
+    "perf_1m": 0.2737948221026101,
+    "reasons": [
+      "positive 1-month momentum (27.4%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "QNT",
+    "name": "Quantinuum Inc.",
+    "price": 57.790000915527344,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 1977235,
+    "avg_volume": 3042964,
+    "volume_ratio": 0.6497727215964435,
+    "perf_1m": 0.4738587672758314,
+    "reasons": [
+      "positive 1-month momentum (47.4%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "RBLX",
+    "name": "Roblox Corporation",
+    "price": 78.69999694824219,
+    "price_timestamp": "2026-12-31T21:02:03Z",
+    "volume": 5983277,
+    "avg_volume": 10602774,
+    "volume_ratio": 0.564312414845398,
+    "perf_1m": 0.35619504745396724,
+    "reasons": [
+      "positive 1-month momentum (35.6%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "FRO",
+    "name": "Frontline plc",
+    "price": 54.869998931884766,
+    "price_timestamp": "2026-12-31T21:00:02Z",
+    "volume": 1965207,
+    "avg_volume": 3558548,
+    "volume_ratio": 0.5522496816117135,
+    "perf_1m": 0.1639879165324689,
+    "reasons": [
+      "positive 1-month momentum (16.4%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "TXG",
+    "name": "10x Genomics, Inc.",
+    "price": 70.55999755859375,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 1484657,
+    "avg_volume": 3003409,
+    "volume_ratio": 0.4943239498849474,
+    "perf_1m": 0.24400557193286776,
+    "reasons": [
+      "positive 1-month momentum (24.4%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "DT",
+    "name": "Dynatrace, Inc.",
+    "price": 54.869998931884766,
+    "price_timestamp": "2026-12-31T21:00:02Z",
+    "volume": 2997964,
+    "avg_volume": 6525996,
+    "volume_ratio": 0.45938796162302276,
+    "perf_1m": 0.15176321651690272,
+    "reasons": [
+      "positive 1-month momentum (15.2%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  }
+]

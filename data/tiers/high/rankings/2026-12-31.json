@@ -1,0 +1,508 @@
+{
+  "as_of_date": "2026-12-31",
+  "generated_at": "2027-01-02T17:01:33.835302Z",
+  "methodology": "combined_rating_1_10",
+  "methodology_note": "Ranked by the combined 1-10 rating. Earlier snapshots used the 0-100 research score.",
+  "rankings": [
+    {
+      "rank": 1,
+      "ticker": "FCX",
+      "name": "Freeport-McMoRan Inc.",
+      "score": 54.3,
+      "rating": 6.6,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 56.29999923706055
+    },
+    {
+      "rank": 2,
+      "ticker": "FOX",
+      "name": "Fox Corporation",
+      "score": 53.97,
+      "rating": 6.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 65.55999755859375
+    },
+    {
+      "rank": 3,
+      "ticker": "APPN",
+      "name": "Appian Corporation",
+      "score": 54.28,
+      "rating": 6.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 58.130001068115234
+    },
+    {
+      "rank": 4,
+      "ticker": "OKE",
+      "name": "ONEOK, Inc.",
+      "score": 49.59,
+      "rating": 6.3,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 92.9800033569336
+    },
+    {
+      "rank": 5,
+      "ticker": "PBF",
+      "name": "PBF Energy Inc.",
+      "score": 54.94,
+      "rating": 6.2,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 65.06999969482422
+    },
+    {
+      "rank": 6,
+      "ticker": "NATL",
+      "name": "NCR Atleos Corporation",
+      "score": 51.31,
+      "rating": 6.2,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 50.0099983215332
+    },
+    {
+      "rank": 7,
+      "ticker": "FOXA",
+      "name": "Fox Corporation",
+      "score": 47.46,
+      "rating": 6.2,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 73.55000305175781
+    },
+    {
+      "rank": 8,
+      "ticker": "KNSA",
+      "name": "Kiniksa Pharmaceuticals International, plc",
+      "score": 55.69,
+      "rating": 6.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 99.6500015258789
+    },
+    {
+      "rank": 9,
+      "ticker": "LPG",
+      "name": "Dorian LPG Ltd.",
+      "score": 56.86,
+      "rating": 6.0,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 50.84000015258789
+    },
+    {
+      "rank": 10,
+      "ticker": "IBEX",
+      "name": "IBEX Limited",
+      "score": 53.35,
+      "rating": 6.0,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 62.220001220703125
+    },
+    {
+      "rank": 11,
+      "ticker": "SEPN",
+      "name": "Septerna, Inc.",
+      "score": 57.81,
+      "rating": 5.9,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 52.810001373291016
+    },
+    {
+      "rank": 12,
+      "ticker": "TS",
+      "name": "Tenaris S.A.",
+      "score": 57.38,
+      "rating": 5.9,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 62.119998931884766
+    },
+    {
+      "rank": 13,
+      "ticker": "TENB",
+      "name": "Tenable Holdings, Inc.",
+      "score": 59.21,
+      "rating": 5.8,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 61.83000183105469
+    },
+    {
+      "rank": 14,
+      "ticker": "CTS",
+      "name": "CTS Corporation",
+      "score": 52.82,
+      "rating": 5.8,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 59.9900016784668
+    },
+    {
+      "rank": 15,
+      "ticker": "ATRC",
+      "name": "AtriCure, Inc.",
+      "score": 66.41,
+      "rating": 5.7,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 59.029998779296875
+    },
+    {
+      "rank": 16,
+      "ticker": "ECO",
+      "name": "Okeanis Eco Tankers Corp.",
+      "score": 52.33,
+      "rating": 5.7,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 96.16000366210938
+    },
+    {
+      "rank": 17,
+      "ticker": "TPC",
+      "name": "Tutor Perini Corporation",
+      "score": 52.11,
+      "rating": 5.7,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 99.72000122070312
+    },
+    {
+      "rank": 18,
+      "ticker": "FRO",
+      "name": "Frontline plc",
+      "score": 52.04,
+      "rating": 5.7,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 54.869998931884766
+    },
+    {
+      "rank": 19,
+      "ticker": "VZ",
+      "name": "Verizon Communications Inc.",
+      "score": 47.95,
+      "rating": 5.7,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 51.15999984741211
+    },
+    {
+      "rank": 20,
+      "ticker": "TXG",
+      "name": "10x Genomics, Inc.",
+      "score": 59.05,
+      "rating": 5.6,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 70.55999755859375
+    },
+    {
+      "rank": 21,
+      "ticker": "DT",
+      "name": "Dynatrace, Inc.",
+      "score": 53.87,
+      "rating": 5.6,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 54.869998931884766
+    },
+    {
+      "rank": 22,
+      "ticker": "OGS",
+      "name": "ONE Gas, Inc.",
+      "score": 53.25,
+      "rating": 5.6,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 83.25
+    },
+    {
+      "rank": 23,
+      "ticker": "LIVN",
+      "name": "LivaNova PLC",
+      "score": 49.27,
+      "rating": 5.6,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 94.9000015258789
+    },
+    {
+      "rank": 24,
+      "ticker": "GTLB",
+      "name": "GitLab Inc.",
+      "score": 53.75,
+      "rating": 5.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 54.380001068115234
+    },
+    {
+      "rank": 25,
+      "ticker": "NYT",
+      "name": "The New York Times Company",
+      "score": 52.51,
+      "rating": 5.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 78.26000213623047
+    },
+    {
+      "rank": 26,
+      "ticker": "RBLX",
+      "name": "Roblox Corporation",
+      "score": 51.39,
+      "rating": 5.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 78.69999694824219
+    },
+    {
+      "rank": 27,
+      "ticker": "TNK",
+      "name": "Teekay Tankers Ltd.",
+      "score": 50.25,
+      "rating": 5.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 98.8499984741211
+    },
+    {
+      "rank": 28,
+      "ticker": "SKWD",
+      "name": "Skyward Specialty Insurance Group, Inc.",
+      "score": 49.3,
+      "rating": 5.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 63.665000915527344
+    },
+    {
+      "rank": 29,
+      "ticker": "AXGN",
+      "name": "Axogen, Inc.",
+      "score": 46.65,
+      "rating": 5.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 67.33999633789062
+    },
+    {
+      "rank": 30,
+      "ticker": "YUMC",
+      "name": "Yum China Holdings, Inc.",
+      "score": 44.71,
+      "rating": 5.5,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 53.52000045776367
+    },
+    {
+      "rank": 31,
+      "ticker": "RDVT",
+      "name": "Red Violet, Inc.",
+      "score": 58.0,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 72.27999877929688
+    },
+    {
+      "rank": 32,
+      "ticker": "RNG",
+      "name": "RingCentral, Inc.",
+      "score": 55.59,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 71.5999984741211
+    },
+    {
+      "rank": 33,
+      "ticker": "FEIM",
+      "name": "Frequency Electronics, Inc.",
+      "score": 52.0,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 94.55999755859375
+    },
+    {
+      "rank": 34,
+      "ticker": "BATRK",
+      "name": "Atlanta Braves Holdings, Inc.",
+      "score": 48.51,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 58.19499969482422
+    },
+    {
+      "rank": 35,
+      "ticker": "DXCM",
+      "name": "DexCom, Inc.",
+      "score": 47.05,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 81.9000015258789
+    },
+    {
+      "rank": 36,
+      "ticker": "BJRI",
+      "name": "BJ's Restaurants, Inc.",
+      "score": 47.03,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 66.55999755859375
+    },
+    {
+      "rank": 37,
+      "ticker": "WMB",
+      "name": "The Williams Companies, Inc.",
+      "score": 46.23,
+      "rating": 5.4,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 72.6500015258789
+    },
+    {
+      "rank": 38,
+      "ticker": "ITRN",
+      "name": "Ituran Location and Control Ltd.",
+      "score": 61.08,
+      "rating": 5.3,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 52.77000045776367
+    },
+    {
+      "rank": 39,
+      "ticker": "ALKS",
+      "name": "Alkermes plc",
+      "score": 54.34,
+      "rating": 5.3,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 65.02999877929688
+    },
+    {
+      "rank": 40,
+      "ticker": "RAL",
+      "name": "Ralliant Corporation",
+      "score": 47.62,
+      "rating": 5.3,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 78.41000366210938
+    },
+    {
+      "rank": 41,
+      "ticker": "LB",
+      "name": "LandBridge Corporation",
+      "score": 44.3,
+      "rating": 5.3,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 81.93000030517578
+    },
+    {
+      "rank": 42,
+      "ticker": "TVTX",
+      "name": "Travere Therapeutics, Inc.",
+      "score": 56.41,
+      "rating": 5.2,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 56.959999084472656
+    },
+    {
+      "rank": 43,
+      "ticker": "TGTX",
+      "name": "TG Therapeutics, Inc.",
+      "score": 50.0,
+      "rating": 5.2,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 65.01000213623047
+    },
+    {
+      "rank": 44,
+      "ticker": "QNT",
+      "name": "Quantinuum Inc.",
+      "score": 50.0,
+      "rating": 5.2,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 57.790000915527344
+    },
+    {
+      "rank": 45,
+      "ticker": "IDT",
+      "name": "IDT Corporation",
+      "score": 57.46,
+      "rating": 5.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 77.70999908447266
+    },
+    {
+      "rank": 46,
+      "ticker": "SYBT",
+      "name": "Stock Yards Bancorp, Inc.",
+      "score": 56.04,
+      "rating": 5.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 64.30000305175781
+    },
+    {
+      "rank": 47,
+      "ticker": "VCEL",
+      "name": "Vericel Corporation",
+      "score": 50.82,
+      "rating": 5.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 62.04999923706055
+    },
+    {
+      "rank": 48,
+      "ticker": "ETON",
+      "name": "Eton Pharmaceuticals, Inc.",
+      "score": 46.71,
+      "rating": 5.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 63.58000183105469
+    },
+    {
+      "rank": 49,
+      "ticker": "GCT",
+      "name": "GigaCloud Technology Inc.",
+      "score": 44.22,
+      "rating": 5.1,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 64.68000030517578
+    },
+    {
+      "rank": 50,
+      "ticker": "RDWR",
+      "name": "Radware Ltd.",
+      "score": 58.96,
+      "rating": 5.0,
+      "verdict": "Watch",
+      "label": "NEW",
+      "price": 52.150001525878906
+    }
+  ]
+}

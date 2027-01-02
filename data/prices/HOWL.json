@@ -1,0 +1,21 @@
+{
+  "ticker": "HOWL",
+  "source": "Yahoo Finance chart",
+  "fetched_at": "2027-01-02T16:57:45.252527Z",
+  "adjusted": true,
+  "delayed": true,
+  "bars": [
+    {
+      "date": "2026-12-28",
+      "timestamp": "2026-12-28T21:00:01Z",
+      "open": 0.9599999785423279,
+      "high": 15.790399551391602,
+      "low": 0.8835999965667725,
+      "close": 15.790399551391602,
+      "adj_close": 15.790399551391602,
+      "volume": 434067
+    }
+  ],
+  "splits": [],
+  "error": null
+}

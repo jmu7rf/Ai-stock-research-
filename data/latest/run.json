@@ -1,83 +1,83 @@
 {
   "mode": "all",
-  "started_at": "2027-01-02T16:38:46.346514Z",
-  "started_at_ct": "Jan 2, 2027 10:38 AM CT",
+  "started_at": "2027-01-02T16:54:22.945785Z",
+  "started_at_ct": "Jan 2, 2027 10:54 AM CT",
   "errors": [],
   "log": [
     {
-      "at": "2027-01-02T16:38:46.346688Z",
+      "at": "2027-01-02T16:54:22.945959Z",
       "message": "Starting mode=all"
     },
     {
-      "at": "2027-01-02T16:38:48.751388Z",
+      "at": "2027-01-02T16:54:24.682496Z",
       "message": "Universe after filters: 1021 candidates, 291 exclusions recorded"
     },
     {
-      "at": "2027-01-02T16:38:50.779191Z",
+      "at": "2027-01-02T16:54:24.719569Z",
       "message": "Deep research on 180 candidates"
     },
     {
-      "at": "2027-01-02T16:38:55.331449Z",
+      "at": "2027-01-02T16:54:25.308387Z",
       "message": "Enriched 20/180"
     },
     {
-      "at": "2027-01-02T16:39:00.274131Z",
+      "at": "2027-01-02T16:54:25.967773Z",
       "message": "Enriched 40/180"
     },
     {
-      "at": "2027-01-02T16:39:05.099357Z",
+      "at": "2027-01-02T16:54:26.512505Z",
       "message": "Enriched 60/180"
     },
     {
-      "at": "2027-01-02T16:39:09.670539Z",
+      "at": "2027-01-02T16:54:27.074811Z",
       "message": "Enriched 80/180"
     },
     {
-      "at": "2027-01-02T16:39:14.718538Z",
+      "at": "2027-01-02T16:54:27.667850Z",
       "message": "Enriched 100/180"
     },
     {
-      "at": "2027-01-02T16:39:20.130566Z",
+      "at": "2027-01-02T16:54:28.284771Z",
       "message": "Enriched 120/180"
     },
     {
-      "at": "2027-01-02T16:39:24.589921Z",
+      "at": "2027-01-02T16:54:28.871438Z",
       "message": "Enriched 140/180"
     },
     {
-      "at": "2027-01-02T16:39:29.665599Z",
+      "at": "2027-01-02T16:54:29.408929Z",
       "message": "Enriched 160/180"
     },
     {
-      "at": "2027-01-02T16:39:34.660821Z",
+      "at": "2027-01-02T16:54:30.041603Z",
       "message": "Enriched 180/180"
     },
     {
-      "at": "2027-01-02T16:39:34.875750Z",
+      "at": "2027-01-02T16:54:30.063187Z",
       "message": "Fetching 1-year split-adjusted history for 80 candidates"
     },
     {
-      "at": "2027-01-02T16:40:06.933843Z",
+      "at": "2027-01-02T16:54:48.300060Z",
       "message": "Rating 92 additional researched names for the Ready-to-pop scan"
     },
     {
-      "at": "2027-01-02T16:40:23.580127Z",
+      "at": "2027-01-02T16:55:02.918406Z",
       "message": "Ready-to-pop scan: 0 qualified of 142"
     },
     {
-      "at": "2027-01-02T16:40:23.582687Z",
+      "at": "2027-01-02T16:55:02.920743Z",
       "message": "Forecast store: {'wrote': False, 'reason': 'forecasts for this date already exist and were left unchanged', 'path': '/workspace/data/forecasts/2026-12-31.json', 'count': 50}"
     },
     {
-      "at": "2027-01-02T16:40:23.583022Z",
-      "message": "Ready-to-pop store: wrote=True"
+      "at": "2027-01-02T16:55:02.920874Z",
+      "message": "Ready-to-pop store: wrote=False"
     },
     {
-      "at": "2027-01-02T16:40:23.598964Z",
+      "at": "2027-01-02T16:55:02.935517Z",
       "message": "No forecast horizons newly due"
     },
     {
-      "at": "2027-01-02T16:40:23.599477Z",
+      "at": "2027-01-02T16:55:02.936055Z",
       "message": "No trade-plan horizons newly due"
     }
   ],
@@ -92,25 +92,25 @@
       "name": "Nasdaq Trader listings",
       "status": "ok",
       "detail": "13295 symbols",
-      "fetched_at": "2027-01-02T16:38:46.895159Z"
+      "fetched_at": "2027-01-02T16:54:22.969048Z"
     },
     {
       "name": "Yahoo Finance screener",
       "status": "ok",
-      "detail": "2106 quotes under $5 with avg volume > 100k (includes OTC before filter). Delayed.",
-      "fetched_at": "2027-01-02T16:38:48.733290Z"
+      "detail": "2106 quotes in Under $5 with avg volume > 100k (includes OTC before filter). Delayed.",
+      "fetched_at": "2027-01-02T16:54:24.664146Z"
     },
     {
       "name": "SEC EDGAR ticker map",
       "status": "ok",
       "detail": "9390 tickers",
-      "fetched_at": "2027-01-02T16:38:48.848354Z"
+      "fetched_at": "2027-01-02T16:54:24.690063Z"
     },
     {
       "name": "News RSS",
       "status": "ok",
       "detail": "feeds: PR Newswire, MarketWatch, WSJ Markets, NYTimes Business, BBC Business, FDA Press, Benzinga, Motley Fool, Google News Reuters filter, Google News AP filter",
-      "fetched_at": "2027-01-02T16:38:50.779179Z"
+      "fetched_at": "2027-01-02T16:54:24.719560Z"
     }
   ],
   "market_weather": {
@@ -234,7 +234,8 @@
     "empty_message": "No stocks meet the bar today.",
     "scanned": 142,
     "qualified_count": 0,
-    "picks": []
+    "picks": [],
+    "stored_immutable": true
   },
   "trade_plan_validation": {
     "ready": false,
