@@ -105,6 +105,27 @@ def _yoy(points: list[dict[str, Any]]) -> tuple[float | None, str | None]:
     return (latest - prev) / abs(prev), None
 
 
+def facts_filed_on_or_before(companyfacts: dict[str, Any] | None, as_of: str) -> dict[str, Any] | None:
+    """Drop XBRL facts whose filing date is after `as_of`. Missing filed dates are dropped."""
+    if not companyfacts:
+        return None
+    facts = companyfacts.get("facts") or {}
+    clipped: dict[str, Any] = {}
+    for taxonomy, concepts in facts.items():
+        kept_concepts = {}
+        for tag, concept in (concepts or {}).items():
+            units = {}
+            for unit, rows in ((concept or {}).get("units") or {}).items():
+                kept = [row for row in rows or [] if row.get("filed") and str(row.get("filed"))[:10] <= as_of]
+                if kept:
+                    units[unit] = kept
+            if units:
+                kept_concepts[tag] = {**(concept or {}), "units": units}
+        if kept_concepts:
+            clipped[taxonomy] = kept_concepts
+    return {**companyfacts, "facts": clipped}
+
+
 def extract_fundamentals(companyfacts: dict[str, Any] | None) -> dict[str, Any]:
     missing = {
         "available": False,

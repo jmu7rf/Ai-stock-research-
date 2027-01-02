@@ -9,3 +9,4 @@ data/cache/
 *.log
 .DS_Store
 dashboard/.~lock*
+data/backtest/cache/

@@ -62,7 +62,7 @@ def load_ticker_map() -> dict[str, Any]:
     }
 
 
-def fetch_submissions(cik_padded: str) -> dict[str, Any]:
+def fetch_submissions(cik_padded: str, limit: int = 80) -> dict[str, Any]:
     url = f"https://data.sec.gov/submissions/CIK{cik_padded}.json"
     result = fetch_sec(url, "sec_submissions", cache_key=f"submissions:{cik_padded}")
     if not result["ok"] or not isinstance(result["body"], dict):
@@ -77,7 +77,7 @@ def fetch_submissions(cik_padded: str) -> dict[str, Any]:
     recent = (body.get("filings") or {}).get("recent") or {}
     forms = recent.get("form") or []
     filings = []
-    for i, form in enumerate(forms[:80]):
+    for i, form in enumerate(forms[:limit]):
         filings.append(
             {
                 "form": form,

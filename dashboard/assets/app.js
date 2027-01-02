@@ -761,6 +761,36 @@ function applyTier(root, tierId) {
   const labels = { under5: "under $5", mid: "$5-$50", high: "$50-$100" };
   if (sub) sub.textContent = `US-listed names ${labels[tierId] || ""} with liquid volume. Scores are rule-based. Nothing here is a guarantee that a stock will rise.`;
   render(view);
+  renderBacktest(tierId);
+}
+async function renderBacktest(tierId) {
+  const box = $("backtest-body");
+  if (!box) return;
+  try {
+    const res = await fetch("data/backtest.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("missing");
+    const data = await res.json();
+    const tier = (data.tiers || {})[tierId] || {};
+    const h = (tier.horizons || {})["10"] || {};
+    const buckets = h.by_rating_bucket || {};
+    const baseline = h.tier_baseline_average;
+    const names = ["1-3", "4-6", "7-8", "9-10"];
+    const bars = names.map((name) => {
+      const avg = buckets[name] && buckets[name].average_return;
+      const width = typeof avg === "number" ? Math.max(4, Math.min(80, Math.abs(avg) * 800)) : 0;
+      const up = typeof avg === "number" && avg >= 0 ? Math.round(width) : 0;
+      const down = typeof avg === "number" && avg < 0 ? Math.round(width) : 0;
+      return `<div class="bucket"><div class="bucket-pos"><div class="bucket-bar" style="height:${up}px"></div></div><div class="bucket-zero"></div><div class="bucket-neg"><div class="bucket-bar down" style="height:${down}px"></div></div><div>${name}</div><div class="muted">${typeof avg === "number" ? (avg * 100).toFixed(1) + "%" : "n/a"}</div><div class="muted">n=${(buckets[name] && buckets[name].count) || 0}</div></div>`;
+    }).join("");
+    box.innerHTML = `<p>${esc(tier.plain_verdict || "No backtest verdict yet.")}</p>
+      <p>2-week tier average: ${typeof baseline === "number" ? (baseline * 100).toFixed(1) + "%" : "n/a"}. SPY average: ${typeof h.spy_average === "number" ? (h.spy_average * 100).toFixed(1) + "%" : "n/a"}. Rank correlation: ${typeof h.spearman === "number" ? h.spearman.toFixed(2) : "n/a"} (n=${h.spearman_count ?? 0}).</p>
+      <div class="bucket-chart">${bars}</div>
+      <p class="muted">${esc(data.bias_note || "")}</p>
+      <p class="muted">${esc(data.input_note || "")}</p>
+      <p class="muted">Sample: ${esc(data.sample || "")}, ${esc(data.start || "")} to ${esc(data.end || "")}. Past results do not guarantee future results.</p>`;
+  } catch (err) {
+    box.innerHTML = `<p>Backtest results are not available yet.</p>`;
+  }
 }
 function bindTierTabs(root) {
   document.querySelectorAll(".tier-tab").forEach((btn) => {

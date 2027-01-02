@@ -10,6 +10,7 @@ on:
           - all
           - hot
           - rankings
+          - backtest
         default: all
   schedule:
     # Hot monitor: union of EDT and EST slots. The job exits unless it is a

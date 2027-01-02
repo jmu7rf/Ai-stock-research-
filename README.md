@@ -115,6 +115,16 @@ Add these under **Settings → Secrets and variables → Actions** if you have t
 
 The requested sample User-Agent `AI-Stock-Research jmu7rf@users.noreply.github.com` is currently **rejected by SEC EDGAR (HTTP 403)** because of the `users.noreply.github.com` address. The default is `AI-Stock-Research contact@example.com`, which EDGAR accepts.
 
+## Backtest
+
+The backtest is manual. It is not on the daily schedule.
+
+```bash
+python -m stockresearch backtest --sample weekly
+```
+
+Use `--sample daily` for every trading day. Results go to `data/backtest/summary.json` and `data/backtest/summary.csv`, plus `dashboard/data/backtest.json`. They are not written into forecast history. The rating is labeled **backtest rating (no news/analyst inputs)**.
+
 ## Private rating command (alerts)
 
 This command rates **any** tickers, including names outside the under-$5 screen. It prints JSON and **does not write or commit files**. The public repo is not updated with those holdings.
