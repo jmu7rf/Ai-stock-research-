@@ -20,6 +20,76 @@ function tickerLink(ticker) {
   const href = `https://robinhood.com/stocks/${encodeURIComponent(symbol)}/`;
   return `<a class="ticker-link" href="${href}" target="_blank" rel="noopener noreferrer">${esc(symbol)}</a>`;
 }
+function formatCtDate(value) {
+  if (!value) return "date unknown";
+  const text = String(value);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    const [y, m, d] = text.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+      timeZone: "UTC",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  }
+  const dt = new Date(text);
+  if (Number.isNaN(dt.getTime())) return text;
+  return dt.toLocaleDateString("en-US", {
+    timeZone: "America/Chicago",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+function newsSortKey(value) {
+  if (!value) return "";
+  const text = String(value);
+  return text.length === 10 ? `${text}T00:00:00Z` : text;
+}
+function groupNews(app) {
+  const news = app.news || [];
+  const positive = news.filter((n) => n.sentiment === "positive");
+  const filings = news.filter((n) => n.source === "SEC EDGAR");
+  const chosen = [];
+  const seen = new Set();
+  (positive.length ? positive.concat(filings) : filings).forEach((item) => {
+    const key = item.id || `${item.url || ""}|${item.headline || ""}|${item.ticker || ""}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    chosen.push(item);
+  });
+  const names = {};
+  const ranks = {};
+  (app.top50 || []).forEach((row) => {
+    if (!row.ticker) return;
+    names[row.ticker] = row.name;
+    if (row.rank != null) ranks[row.ticker] = row.rank;
+  });
+  const buckets = {};
+  chosen.forEach((item) => {
+    const ticker = item.ticker || "—";
+    (buckets[ticker] || (buckets[ticker] = [])).push(item);
+  });
+  const groups = Object.keys(buckets).map((ticker) => {
+    const items = buckets[ticker].slice().sort((a, b) => newsSortKey(b.published_at).localeCompare(newsSortKey(a.published_at)));
+    return {
+      ticker,
+      name: names[ticker] || "",
+      rank: ranks[ticker],
+      count: items.length,
+      newest: newsSortKey(items[0] && items[0].published_at),
+      items,
+    };
+  });
+  groups.sort((a, b) => {
+    const ar = a.rank == null ? 1 : 0;
+    const br = b.rank == null ? 1 : 0;
+    if (ar !== br) return ar - br;
+    if (a.rank != null && b.rank != null && a.rank !== b.rank) return a.rank - b.rank;
+    return String(b.newest).localeCompare(String(a.newest));
+  });
+  return groups;
+}
 function moveClass(label) {
   if (!label) return "move-flat";
   if (label.startsWith("NEW")) return "move-new";
@@ -82,19 +152,28 @@ function render(app) {
 
   const news = $("news");
   news.innerHTML = "";
-  const positive = (app.news || []).filter((n) => n.sentiment === "positive");
-  const filings = (app.news || []).filter((n) => n.source === "SEC EDGAR");
-  const items = (positive.length ? positive.concat(filings) : filings).slice(0, 20);
-  if (!items.length) {
+  const groups = groupNews(app);
+  if (!groups.length) {
     news.innerHTML = `<p class="empty">No positive catalyst headlines stored for this refresh.</p>`;
   } else {
-    items.forEach((item) => {
+    groups.forEach((group) => {
       const art = document.createElement("article");
-      const title = item.url
-        ? `<a class="source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.headline || "Source")}</a>`
-        : esc(item.headline || "Untitled");
-      art.innerHTML = `<div>${tickerLink(item.ticker)} · ${title}</div>
-        <div class="meta">${esc(item.source || "")} · ${esc(item.catalyst_type || "filing/news")} · ${esc(item.published_at || "date unknown")} · ${esc(item.sentiment || "")}</div>`;
+      art.className = "news-card";
+      const countLabel = `${group.count} item${group.count === 1 ? "" : "s"}`;
+      const headlines = group.items.map((item) => {
+        const title = item.url
+          ? `<a class="source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.headline || "Source")}</a>`
+          : esc(item.headline || "Untitled");
+        return `<li>
+          <div class="headline">${title}</div>
+          <div class="meta">${esc(item.source || "source unknown")} · ${esc(item.catalyst_type || "filing/news")} · ${esc(formatCtDate(item.published_at))} · ${esc(item.sentiment || "")}</div>
+        </li>`;
+      }).join("");
+      art.innerHTML = `<header class="news-card-head">
+          <div>${tickerLink(group.ticker)}${group.name ? ` <span class="muted">${esc(group.name)}</span>` : ""}</div>
+          <span class="count">${esc(countLabel)}</span>
+        </header>
+        <ul class="news-list">${headlines}</ul>`;
       news.appendChild(art);
     });
   }
