@@ -14,6 +14,7 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+section[id], #ready-pop, #learn { scroll-margin-top: 64px; }
 .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
 .top { background: linear-gradient(180deg, #13203a, #0b1220); border-bottom: 1px solid var(--line); padding: 28px 0 20px; }
 .top .wrap { display: flex; justify-content: space-between; gap: 20px; align-items: flex-end; }
