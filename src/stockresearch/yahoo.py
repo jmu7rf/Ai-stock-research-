@@ -490,6 +490,99 @@ def fetch_key_stats(ticker: str) -> dict[str, Any]:
     }
 
 
+def fetch_analyst_view(ticker: str) -> dict[str, Any]:
+    """Free Yahoo analyst consensus, targets, and recent firm actions. Missing stays missing."""
+    fetched_at = to_iso(datetime.now(timezone.utc))
+    empty = {
+        "ok": False,
+        "covered": False,
+        "consensus": None,
+        "analyst_count": None,
+        "target_mean": None,
+        "target_low": None,
+        "target_high": None,
+        "upside_pct": None,
+        "actions": [],
+        "reason": "Yahoo analyst data unavailable",
+        "source": "Yahoo Finance quoteSummary",
+        "fetched_at": fetched_at,
+    }
+    crumb = _ensure_crumb()
+    url = (
+        "https://query2.finance.yahoo.com/v10/finance/quoteSummary/"
+        f"{ticker}?modules=financialData,upgradeDowngradeHistory"
+    )
+    if crumb:
+        url += f"&crumb={crumb}"
+    try:
+        resp = _SESSION.get(url, timeout=HTTP_TIMEOUT, headers={"User-Agent": HTTP_USER_AGENT, "Accept": "application/json"})
+        if resp.status_code in {401, 403}:
+            global _CRUMB
+            _CRUMB = None
+            crumb = _ensure_crumb()
+            if crumb:
+                url = (
+                    "https://query2.finance.yahoo.com/v10/finance/quoteSummary/"
+                    f"{ticker}?modules=financialData,upgradeDowngradeHistory&crumb={crumb}"
+                )
+                resp = _SESSION.get(url, timeout=HTTP_TIMEOUT, headers={"User-Agent": HTTP_USER_AGENT, "Accept": "application/json"})
+        if not (200 <= resp.status_code < 300):
+            empty["reason"] = f"Yahoo analyst data HTTP {resp.status_code}"
+            return empty
+        body = resp.json()
+    except (requests.RequestException, ValueError) as exc:
+        empty["reason"] = str(exc)
+        return empty
+    block = (((body or {}).get("quoteSummary") or {}).get("result") or [None])[0]
+    if not block:
+        empty["reason"] = "Yahoo analyst data empty"
+        empty["ok"] = True
+        return empty
+    financial = block.get("financialData") or {}
+    key = financial.get("recommendationKey")
+    if key in {None, "", "none"}:
+        key = None
+    count = _raw_num(financial.get("numberOfAnalystOpinions"))
+    mean = _raw_num(financial.get("targetMeanPrice"))
+    low = _raw_num(financial.get("targetLowPrice"))
+    high = _raw_num(financial.get("targetHighPrice"))
+    price = _raw_num(financial.get("currentPrice"))
+    upside = ((mean / price) - 1.0) if isinstance(mean, (int, float)) and isinstance(price, (int, float)) and price else None
+    actions = []
+    for item in ((block.get("upgradeDowngradeHistory") or {}).get("history") or [])[:8]:
+        epoch = item.get("epochGradeDate")
+        date = None
+        if isinstance(epoch, (int, float)):
+            date = datetime.fromtimestamp(int(epoch), tz=timezone.utc).date().isoformat()
+        actions.append(
+            {
+                "firm": item.get("firm"),
+                "action": item.get("action"),
+                "from_grade": item.get("fromGrade") or None,
+                "to_grade": item.get("toGrade") or None,
+                "date": date,
+                "price_target": item.get("currentPriceTarget"),
+            }
+        )
+    covered = bool(key or count or mean or actions)
+    return {
+        "ok": True,
+        "covered": covered,
+        "consensus": key,
+        "analyst_count": int(count) if isinstance(count, (int, float)) else None,
+        "target_mean": mean,
+        "target_low": low,
+        "target_high": high,
+        "upside_pct": upside,
+        "actions": actions,
+        "reason": None if covered else "No analyst coverage",
+        "source": "Yahoo Finance quoteSummary",
+        "source_url": f"https://finance.yahoo.com/quote/{ticker}/analysis",
+        "fetched_at": to_iso(datetime.now(timezone.utc)),
+        "delayed": True,
+    }
+
+
 def fetch_earnings_date(ticker: str) -> dict[str, Any]:
     """Next earnings date from Yahoo calendarEvents. Missing stays missing."""
     crumb = _ensure_crumb()

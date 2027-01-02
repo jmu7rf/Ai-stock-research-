@@ -50,6 +50,22 @@ RATING_PENALTIES = {
 }
 # If a cash deal is pending and price is already near the deal price, cap the rating.
 CASH_ACQUISITION_RATING_CAP = 3.5
+# Small, configurable rating nudge from analyst consensus. Missing coverage adds 0.
+ANALYST_RATING_ADJUSTMENT = {
+    "strong_buy": 0.2,
+    "buy": 0.15,
+    "hold": 0.0,
+    "underperform": -0.15,
+    "sell": -0.2,
+}
+READY_POP_MIN_RATING = 6.5
+READY_POP_MIN_RVOL = 2.0
+READY_POP_RSI_MIN = 50.0
+READY_POP_RSI_MAX = 75.0
+READY_POP_CATALYST_DAYS = 7
+READY_POP_MIN_DOLLAR_VOLUME = 250_000
+READY_POP_MAX = 5
+READY_POP_MOMENTUM_1M = 0.08
 # Small, configurable rating nudge from market weather. Applied after the 1-10 blend.
 MARKET_WEATHER_ADJUSTMENT = {
     "Tailwind": 0.2,

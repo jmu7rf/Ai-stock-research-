@@ -20,194 +20,85 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="banner" id="disclaimer"></section>
+  <nav class="jump-nav" aria-label="Jump to section">
+    <div class="wrap jump-nav-inner">
+      <a href="#market-weather-section">Weather</a>
+      <a href="#ready-pop">Ready to pop</a>
+      <a href="#todays-plan">Today's Plan</a>
+      <a href="#ranks-rest-section">Ranks 11-50</a>
+      <a href="#other-hot-section">Other hot</a>
+      <a href="#rating-check">Rating check</a>
+      <a href="#learn">Learn</a>
+    </div>
+  </nav>
 
-    <section id="todays-plan">
+  <main class="wrap">
+    <p class="notice" id="disclaimer">
+      <span id="disclaimer-short">Research only. Not financial advice.</span>
+      <button type="button" class="notice-more" id="disclaimer-more" aria-expanded="false" aria-controls="disclaimer-full">More</button>
+    </p>
+    <p class="notice-full" id="disclaimer-full" hidden></p>
+
+    <section id="market-weather-section" class="dash-section weather-section">
       <div class="section-head">
+        <p class="section-kicker">Market</p>
+        <h2>Market weather</h2>
+        <p>One plain reading of the broad market before looking at individual stocks.</p>
+      </div>
+      <div id="market-weather" class="weather-card"></div>
+    </section>
+
+    <section id="ready-pop-section" class="dash-section">
+      <div id="ready-pop" class="ready-pop"></div>
+    </section>
+
+    <section id="todays-plan" class="dash-section plan-section">
+      <div class="section-head">
+        <p class="section-kicker">Start here</p>
         <h2>Today's Plan</h2>
         <p>A simple first look. Trade plans are a research guide, not advice and not a trade.</p>
       </div>
-      <div id="market-weather" class="weather-card"></div>
       <div class="calc-card">
         <h3>Position size calculator</h3>
-        <p class="muted">Stays on this phone or computer. Nothing is saved or sent.</p>
+        <p class="muted" id="calc-explain">How many shares to buy so a losing trade only costs about 1% of your account.</p>
+        <label>Stock <select id="calc-ticker"></select></label>
         <label>Account size ($) <input id="calc-account" type="number" min="0" step="100" inputmode="decimal" placeholder="10000" /></label>
         <label>Risk per trade (%) <input id="calc-risk" type="number" min="0" step="0.1" value="1" inputmode="decimal" /></label>
+        <p class="size-out muted" id="calc-result">Enter account size to see share count.</p>
+        <p class="muted">Stays on this phone or computer. Nothing is saved or sent.</p>
       </div>
       <div id="plan-cards" class="plan-cards"></div>
     </section>
 
-    <section>
-      <div class="section-head">
-        <h2>Top 10 table</h2>
-        <p>Tickers open the Robinhood quote page in a new tab. Movement compares with the previous ranking snapshot.</p>
-      </div>
-      <div class="table-wrap desktop-only">
-        <table id="top10">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Move</th>
-              <th>Ticker</th>
-              <th>Rating</th>
-              <th>Price</th>
-              <th>Trend</th>
-              <th>RSI</th>
-              <th>Volume</th>
-              <th>Signals</th>
-              <th>Chart</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div class="mobile-cards" id="top10-cards"></div>
-      <div class="news-toolbar">
-        <button type="button" class="news-bulk" id="detail-expand-all">Expand all details</button>
-        <button type="button" class="news-bulk" id="detail-collapse-all">Collapse all details</button>
-      </div>
-      <div id="top10-details"></div>
-    </section>
-
-    <section>
-      <details class="fold">
-        <summary>Full top 50</summary>
-        <div class="table-wrap">
-          <table id="top50">
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Move</th>
-                <th>Ticker</th>
-                <th>Rating</th>
-                <th>Price</th>
-                <th>Trend</th>
-                <th>RSI</th>
-                <th>Volume</th>
-                <th>Signals</th>
-                <th>Chart</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+    <section id="ranks-rest-section" class="dash-section">
+      <details class="fold" id="ranks-rest">
+        <summary>Ranks 11-50</summary>
+        <p class="muted">The rest of the ranked list. Open a stock for the same details as Today's Plan.</p>
+        <div class="sort-bar" role="group" aria-label="Sort ranks 11-50">
+          <button type="button" class="news-bulk" data-sort="rank">Sort by rank</button>
+          <button type="button" class="news-bulk" data-sort="rating">Sort by rating</button>
+          <button type="button" class="news-bulk" data-sort="ticker">Sort by ticker</button>
         </div>
+        <div id="rank-rest-cards" class="plan-cards"></div>
       </details>
     </section>
 
-    <section>
+    <section id="other-hot-section" class="dash-section">
       <div class="section-head">
-        <h2>Near-term hot stocks</h2>
-        <p>Flagged for further research: unusual volume, momentum, or positive catalysts. Not a buy list.</p>
+        <h2>Other hot stocks</h2>
+        <p>Hot names that are not in the top 50. Ranked hot stocks show a HOT badge on their own card.</p>
       </div>
-      <div class="cards" id="hot"></div>
+      <div id="other-hot" class="plan-cards"></div>
     </section>
 
-    <section>
-      <div class="section-head">
-        <h2>Positive news and filings</h2>
-        <p>Headlines from SEC EDGAR, company releases, and established publications. Links go to the original source.</p>
-        <div class="news-toolbar">
-          <button type="button" class="news-bulk" id="news-expand-all">Expand all</button>
-          <button type="button" class="news-bulk" id="news-collapse-all">Collapse all</button>
-        </div>
-      </div>
-      <div class="news" id="news"></div>
+    <section id="other-news-section" class="dash-section">
+      <details class="fold" id="other-news">
+        <summary>Other news</summary>
+        <div class="news" id="news"></div>
+      </details>
     </section>
 
-    <section>
-      <div class="section-head">
-        <h2>Forecast results</h2>
-        <p>Each forecast is stored once and never edited. Accuracy means the predicted direction matched the later move.</p>
-      </div>
-      <div class="eval" id="eval"></div>
-      <div class="table-wrap" hidden>
-        <table id="evaluations">
-          <thead>
-            <tr>
-              <th>Ticker</th>
-              <th>Horizon</th>
-              <th>Predicted</th>
-              <th>Actual</th>
-              <th>Return</th>
-              <th>Direction correct</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-head">
-        <h2>Forecasts</h2>
-        <p>Stored once per day. Tickers open Robinhood in a new tab.</p>
-      </div>
-      <div class="table-wrap">
-        <table id="forecasts">
-          <thead>
-            <tr>
-              <th>Ticker</th>
-              <th>Score</th>
-              <th>Confidence</th>
-              <th>Direction</th>
-              <th>Ref price</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-head">
-        <h2>Ranking history</h2>
-      </div>
-      <div class="table-wrap">
-        <table id="history">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Rank</th>
-              <th>Ticker</th>
-              <th>Score</th>
-              <th>Move</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-head">
-        <h2>Repeat appearances</h2>
-      </div>
-      <div class="table-wrap">
-        <table id="repeats">
-          <thead>
-            <tr>
-              <th>Ticker</th>
-              <th>Appearances</th>
-              <th>Best rank</th>
-              <th>Worst rank</th>
-              <th>Last seen</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-head">
-        <h2>Sources this run</h2>
-      </div>
-      <ul class="sources" id="sources"></ul>
-    </section>
-    <section id="rating-check">
+    <section id="rating-check" class="dash-section">
       <div class="section-head">
         <h2>Is the rating working?</h2>
         <p>This checks whether higher ratings were followed by better later returns. It needs many samples. A small sample is not proof.</p>
@@ -215,9 +106,22 @@
       <div id="rating-validation" class="eval"></div>
       <div id="rating-chart" class="chart-box"></div>
       <div id="trade-plan-check" class="eval"></div>
+      <div id="ready-pop-eval" class="eval"></div>
+      <div class="section-head">
+        <h2>Forecast accuracy</h2>
+        <p>Each forecast is stored once and never edited. Accuracy means the predicted direction matched the later move.</p>
+      </div>
+      <div class="eval" id="eval"></div>
     </section>
 
-    <section id="learn">
+    <section class="dash-section">
+      <details class="fold">
+        <summary>Sources this run</summary>
+        <ul class="sources" id="sources"></ul>
+      </details>
+    </section>
+
+    <section id="learn" class="dash-section learn-section">
       <div class="section-head">
         <h2>Learn</h2>
         <p>Short explanations for the metrics on this page. Research only — not a promise that any stock will rise.</p>
@@ -240,6 +144,7 @@
 
   <footer class="wrap">
     <p>Data may be delayed. Missing values stay blank. Times are shown in US Central (America/Chicago).</p>
+    <p id="footer-disclaimer">Research and monitoring only. This is not financial advice, not a recommendation to buy or sell any security, and not a prediction that any stock will rise.</p>
   </footer>
   <script src="assets/app.js"></script>
 </body>

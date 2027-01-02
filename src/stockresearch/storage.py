@@ -12,6 +12,7 @@ from .config import DATA_DIR
 from .timeutil import now_utc, to_iso
 
 FORECAST_DIR = DATA_DIR / "forecasts"
+READY_POP_DIR = DATA_DIR / "ready_to_pop"
 EVAL_DIR = DATA_DIR / "evaluations"
 RANK_DIR = DATA_DIR / "rankings"
 SNAP_DIR = DATA_DIR / "snapshots"
@@ -22,7 +23,7 @@ MANIFEST_PATH = FORECAST_DIR / "manifest.json"
 
 
 def ensure_dirs() -> None:
-    for path in (FORECAST_DIR, EVAL_DIR, RANK_DIR, SNAP_DIR, NEWS_DIR, LATEST_DIR, RUN_DIR, DATA_DIR / "prices"):
+    for path in (FORECAST_DIR, READY_POP_DIR, EVAL_DIR, RANK_DIR, SNAP_DIR, NEWS_DIR, LATEST_DIR, RUN_DIR, DATA_DIR / "prices"):
         path.mkdir(parents=True, exist_ok=True)
 
 
@@ -118,6 +119,36 @@ def store_forecasts_append_only(as_of_date: str, forecasts: list[dict[str, Any]]
     manifest["updated_at"] = to_iso(now_utc())
     write_json(MANIFEST_PATH, manifest)
     return {"wrote": True, "path": str(path), "count": len(forecasts)}
+
+
+def store_ready_pop_append_only(as_of_date: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Write the day's Ready-to-pop spotlight once. Later runs cannot edit it."""
+    ensure_dirs()
+    path = READY_POP_DIR / f"{as_of_date}.json"
+    if path.exists():
+        existing = read_json(path, {}) or {}
+        return {"wrote": False, "reason": "ready-to-pop picks for this date already exist", "path": str(path), "payload": existing}
+    record = {
+        "as_of_date": as_of_date,
+        "stored_at": to_iso(now_utc()),
+        "immutable": True,
+        "warning": payload.get("warning"),
+        "scanned": payload.get("scanned"),
+        "picks": payload.get("picks") or [],
+    }
+    write_json(path, record)
+    return {"wrote": True, "path": str(path), "payload": record}
+
+
+def all_ready_pop_snapshots() -> list[dict[str, Any]]:
+    out = []
+    if not READY_POP_DIR.exists():
+        return out
+    for path in sorted(READY_POP_DIR.glob("????-??-??.json")):
+        payload = read_json(path, None)
+        if payload:
+            out.append(payload)
+    return out
 
 
 def append_evaluations(as_of_date: str, rows: list[dict[str, Any]]) -> None:

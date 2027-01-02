@@ -288,8 +288,9 @@ function bindDetailToggles() {
     });
   };
 }
-function drawChart(points) {
-  const box = $("detail-chart");
+function drawChart(points, box) {
+  box = box || $("detail-chart");
+  if (!box) return;
   if (!points.length) {
     box.innerHTML = `<p class="empty">Chart unavailable: price history missing.</p>`;
     return;
@@ -354,6 +355,164 @@ function verdictClass(verdict) {
   if (verdict === "Avoid") return "verdict-avoid";
   return "verdict-watch";
 }
+let dashboardApp = null;
+let restSort = "rank";
+
+function newsForTicker(app, ticker) {
+  return (app.news || [])
+    .filter((item) => item.ticker === ticker && !item.social)
+    .sort((a, b) => newsSortKey(b.published_at).localeCompare(newsSortKey(a.published_at)));
+}
+function newsListHtml(items) {
+  if (!items.length) return `<p class="muted">No stored headlines for this stock.</p>`;
+  return `<ul class="news-list">${items.map((item) => {
+    const title = item.url
+      ? `<a class="source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.headline || "Source")}</a>`
+      : esc(item.headline || "Untitled");
+    return `<li><div class="headline">${title}</div><div class="meta">${esc(item.source || "source unknown")} · ${esc(formatCtDate(item.published_at))}</div></li>`;
+  }).join("")}</ul>`;
+}
+function forecastFor(app, ticker) {
+  const rows = (app.forecasts || []).filter((f) => f.ticker === ticker);
+  return rows.length ? rows[rows.length - 1] : null;
+}
+function analystHtml(row) {
+  const view = row.analyst || {};
+  const upgrades = newsForTicker(dashboardApp || {}, row.ticker).filter((item) => /\b(upgraded to|downgraded to|initiated coverage|price target|analyst upgrade)\b/i.test(item.headline || ""));
+  if (!view.covered) {
+    return `<p>No analyst coverage.</p>
+      <p class="muted">${esc(view.reason || "No analyst coverage")} · ${esc(view.source || "Yahoo Finance")} · ${esc(view.fetched_at || "timestamp n/a")}</p>
+      ${upgrades.length ? `<p>Upgrade headlines already detected:</p>${newsListHtml(upgrades)}` : ""}`;
+  }
+  const consensus = view.consensus ? String(view.consensus).replace("_", " ") : "n/a";
+  const upside = typeof view.upside_pct === "number" ? `${(view.upside_pct * 100).toFixed(1)}%` : "n/a";
+  const actions = (view.actions || []).slice(0, 5).map((a) =>
+    `<li>${esc(a.date || "date n/a")}: ${esc(a.firm || "firm n/a")} ${esc(a.action || "")} ${esc(a.from_grade || "")} → ${esc(a.to_grade || "n/a")}</li>`
+  ).join("") || "<li>No recent firm actions stored.</li>";
+  return `<p>Consensus: ${esc(consensus)} · analysts: ${view.analyst_count ?? "n/a"}</p>
+    <p>Mean target ${num(view.target_mean)} · low ${num(view.target_low)} · high ${num(view.target_high)} · upside ${esc(upside)}</p>
+    <ul>${actions}</ul>
+    ${upgrades.length ? `<p>Upgrade headlines already detected:</p>${newsListHtml(upgrades)}` : ""}
+    <p class="muted">${esc(view.source || "Yahoo Finance")} · ${esc(view.fetched_at || "timestamp n/a")}</p>`;
+}
+function stockBodyHtml(row, app) {
+  const rating = row.rating_info || {};
+  const m = row.metrics || {};
+  const cards = [
+    ["Price vs 50-day average", (m.ma50 && m.ma50.above) == null ? "n/a" : (m.ma50.above ? "Above" : "Below"), (m.ma50 && m.ma50.above) ? "up" : ((m.ma50 && m.ma50.above) === false ? "down" : "na"), (m.ma50 && m.ma50.reason) || "Price above the 50-day average means the intermediate trend is up."],
+    ["50/200 cross", m.cross || "n/a", m.cross === "golden" ? "up" : (m.cross === "death" ? "down" : "na"), m.cross_reason || "Golden cross: 50-day average is above the 200-day average."],
+    ["RSI(14)", typeof m.rsi14 === "number" ? m.rsi14.toFixed(0) : "n/a", typeof m.rsi14 === "number" ? (m.rsi14 > 70 ? "down" : m.rsi14 < 30 ? "up" : "neutral") : "na", m.rsi_reason || "Below 30 is oversold, 30-70 normal, above 70 overbought."],
+    ["MACD", (m.macd && m.macd.cross) || "no recent cross", (m.macd && m.macd.cross) === "bullish" ? "up" : ((m.macd && m.macd.cross) === "bearish" ? "down" : "neutral"), (m.macd && m.macd.reason) || "A bullish cross means momentum just turned up versus its signal line."],
+    ["Relative volume", typeof m.relative_volume === "number" ? m.relative_volume.toFixed(2) + "x" : "n/a", typeof m.relative_volume === "number" && m.relative_volume >= 1.5 ? "up" : "neutral", m.relative_volume_reason || "Today’s volume versus the prior 30-day average."],
+    ["52-week range", typeof m.range_position === "number" ? Math.round(m.range_position * 100) + "% of range" : "n/a", "neutral", "Shows where price sits between the 52-week low and high."],
+    ["Distance to 20-day high", typeof m.distance_to_breakout === "number" ? (m.distance_to_breakout * 100).toFixed(1) + "%" : "n/a", m.breakout ? "up" : "neutral", "Positive means price is already above the prior 20-day high."],
+    ["ATR %", typeof m.atr_pct === "number" ? (m.atr_pct * 100).toFixed(1) + "%" : "n/a", "neutral", "Average daily range as a percent of price. Higher means wider swings."],
+    ["Cash runway", typeof m.cash_runway_months === "number" ? m.cash_runway_months.toFixed(0) + " months" : "n/a", typeof m.cash_runway_months === "number" ? (m.cash_runway_months >= 12 ? "up" : "down") : "na", m.cash_runway_reason || "Months of cash at the latest reported burn rate."],
+    ["Short interest", typeof m.short_percent_float === "number" ? (m.short_percent_float * 100).toFixed(1) + "% of float" : "n/a", m.squeeze_setup ? "up" : "neutral", m.short_reason || "High short interest plus heavy volume can precede a squeeze, or a sharp drop."],
+  ];
+  const checks = ((row.setup || {}).checklist || {}).signals || [];
+  const safe = String(row.ticker || "x").replace(/[^A-Za-z0-9_-]/g, "");
+  const hist = (app.ranking_history || []).map((snap) => {
+    const hit = (snap.rankings || []).find((r) => r.ticker === row.ticker);
+    if (!hit) return "";
+    const ratingText = typeof hit.rating === "number" ? `rating ${hit.rating.toFixed(1)}, ` : "";
+    return `<li>${esc(snap.as_of_date || "")}: ${ratingText}rank ${hit.rank ?? "—"}</li>`;
+  }).filter(Boolean).join("") || "<li>No ranking history stored for this stock yet.</li>";
+  const repeat = (app.repeat_appearances || []).find((r) => r.ticker === row.ticker);
+  const hot = (app.hot || []).find((h) => h.ticker === row.ticker);
+  const forecast = forecastFor(app, row.ticker);
+  const past = (app.evaluations || []).filter((e) => e.ticker === row.ticker);
+  const hotHtml = hot
+    ? `<p>${(hot.reasons || []).map((r) => `<span class="pill">${esc(r)}</span>`).join("")}</p>${newsListHtml((hot.headlines || []).map((h) => ({ headline: h })))}`
+    : `<p class="muted">This stock is not flagged as near-term hot on this refresh.</p>`;
+  const forecastHtml = forecast
+    ? `<p>1-day: ${esc((forecast.outlook_1d || {}).direction || forecast.direction || "n/a")}</p>
+       <p>1-week: ${esc((forecast.outlook_1w || {}).direction || "n/a")}</p>
+       <p>2-week: ${esc((forecast.outlook_2w || {}).direction || "n/a")}</p>
+       <p class="muted">${esc((forecast.outlook_1d || {}).summary || "")}</p>`
+    : `<p class="muted">No stored forecast for this stock.</p>`;
+  const pastHtml = past.length
+    ? `<ul>${past.map((e) => `<li>${esc(e.horizon_trading_days)} day: predicted ${esc(e.predicted_direction || "n/a")}, actual ${esc(e.actual_class || "n/a")}, return ${pct(e.actual_return)}</li>`).join("")}</ul>`
+    : `<p class="muted">No past forecast results for this stock yet.</p>`;
+  return `
+    ${subsection(`why-${safe}`, "Why this rating", `<p>${esc(rating.coverage_label || "coverage n/a")} · confidence ${esc(rating.confidence || "n/a")}</p>
+      <p>Helped: ${esc((rating.why_positive || []).join(" ") || "n/a")}</p>
+      <p>Hurt: ${esc((rating.why_negative || []).join(" ") || "No major red flag recorded.")}</p>
+      <p class="muted">Old research score: ${num(row.score, 1)}. Checklist: ${esc(row.signals_label || "n/a")}. ${esc(rating.note || "")}</p>`)}
+    ${subsection(`chart-${safe}`, "Chart", `<div class="chart-box" data-chart="${esc(row.ticker)}"></div>`)}
+    ${subsection(`metrics-${safe}`, "Full metrics", `<div class="metric-grid">${cards.map((c) => metricCard(c[0], c[1], c[2], c[3])).join("")}</div>`)}
+    ${subsection(`signals-${safe}`, "Signals checklist", `<p class="muted">${esc(((row.setup || {}).checklist || {}).note || "Signals are not guarantees.")}</p>
+      <ul>${checks.map((s) => `<li>${s.present === true ? "▲ Yes" : s.present === false ? "▼ No" : "– n/a"} · ${esc(s.label)}</li>`).join("")}</ul>`)}
+    ${subsection(`hot-${safe}`, "Near-term hot flags", hotHtml)}
+    ${subsection(`news-${safe}`, "Positive news and filings", newsListHtml(newsForTicker(app, row.ticker)))}
+    ${subsection(`fc-${safe}`, "Forecast outlook", forecastHtml + pastHtml)}
+    ${subsection(`analyst-${safe}`, "Analyst view", analystHtml(row))}
+    ${subsection(`hist-${safe}`, "Ranking history", `<ul>${hist}</ul><p class="muted">${repeat ? `Seen ${repeat.appearances} time(s). Best rank ${repeat.best_rank ?? "n/a"}, worst rank ${repeat.worst_rank ?? "n/a"}.` : "Repeat-appearance stats are not stored for this stock yet."}</p>`)}
+  `;
+}
+function stockCardHtml(row, app, hotSet) {
+  const plan = row.trade_plan || {};
+  const badges = ((row.setup || {}).badges) || {};
+  const rr = typeof plan.risk_reward === "number" ? `${plan.risk_reward.toFixed(2)} to 1` : "n/a";
+  const earn = row.earnings_warning || {};
+  const liq = row.liquidity_warning || {};
+  const safe = String(row.ticker || "x").replace(/[^A-Za-z0-9_-]/g, "");
+  const hot = hotSet.has(row.ticker);
+  return `<article class="stock-card plan-card collapsed" id="stock-${esc(row.ticker)}" data-entry="${plan.entry ?? ""}" data-stop="${plan.stop ?? ""}" data-ticker="${esc(row.ticker)}">
+    <header class="stock-card-head">
+      <button type="button" class="news-toggle detail-toggle" data-ticker="${esc(row.ticker)}" aria-expanded="false" aria-controls="stock-body-${safe}" aria-label="Expand details for ${esc(row.ticker)}">+</button>
+      <div class="stock-card-title">
+        <div class="plan-head">
+          <strong>#${row.rank ?? "—"}</strong>
+          <span class="${moveClass(row.label)}">${esc(row.label || "")}</span>
+          ${tickerLink(row.ticker)}
+          <span class="muted">${esc(row.name || "")}</span>
+          <span class="plan-rating">${typeof row.rating === "number" ? row.rating.toFixed(1) : "n/a"}</span>
+          <span class="verdict ${verdictClass(row.verdict)}">${esc(row.verdict || "Watch")}</span>
+          ${hot ? `<span class="hot-badge">HOT</span>` : ""}
+        </div>
+        <p>${esc(row.verdict_reason || "Reason unavailable.")}</p>
+        <div class="plan-box">
+          <div>${jargon("Entry zone", "A research guide for a price area near the current price, a pullback, or a breakout. Not a buy order.")}<b>${typeof plan.entry_low === "number" ? num(plan.entry_low) + " – " + num(plan.entry_high) : "n/a"}</b></div>
+          <div>${jargon("Stop-loss", "A price below the entry where the research plan says the idea is wrong. Used here only to size risk.")}<b>${typeof plan.stop === "number" ? num(plan.stop) : "n/a"}</b></div>
+          <div>${jargon("Target", "A research level near recent resistance or about twice the planned risk.")}<b>${typeof plan.target === "number" ? num(plan.target) : "n/a"}</b></div>
+          <div>${jargon("Risk/Reward", "How much the plan could gain compared with what it could lose. 2 to 1 or better is labeled good.")}<b>${esc(rr)}</b><span class="muted">${esc(plan.risk_reward_label || "")}</span></div>
+        </div>
+        <div class="rank-card-badges"><span class="muted">Trend</span> ${badge(badges.trend)} <span class="muted">RSI</span> ${badge(badges.rsi)} <span class="muted">Volume</span> ${badge(badges.volume)} <span class="muted">Signals</span> ${badge(badges.signals)}</div>
+        ${earn.warning ? `<p class="warn">${esc(earn.earnings_reason)}</p>` : ""}
+        ${liq.warning ? `<p class="warn">${esc(liq.reason)}</p>` : ""}
+      </div>
+    </header>
+    <div class="detail-body" id="stock-body-${safe}" hidden>${stockBodyHtml(row, app)}</div>
+  </article>`;
+}
+function paintCharts(root, rows) {
+  (rows || []).forEach((row) => {
+    const slot = root.querySelector(`[data-chart="${row.ticker}"]`);
+    if (slot) drawChart(row.chart || [], slot);
+  });
+}
+function renderReadyPop(app) {
+  const box = $("ready-pop");
+  if (!box) return;
+  const spot = app.ready_to_pop || {};
+  const picks = spot.picks || [];
+  const warning = `<p class="warn">${esc(spot.warning || "Fast movers can drop just as fast. Use the stop-loss.")}</p>`;
+  if (!picks.length) {
+    box.innerHTML = `<h3>Ready to pop</h3>${warning}<p>${esc(spot.empty_message || "No stocks meet the bar today.")}</p>
+      <p class="muted">Scanned ${spot.scanned ?? 0} researched names. A stock must pass every required check.</p>`;
+    return;
+  }
+  box.innerHTML = `<h3>Ready to pop</h3>${warning}<p class="muted">At most 5 names from the researched screen, not only the top 10. Analyst view is a bonus, never required.</p>` + picks.map((pick) => {
+    const checks = (pick.checks || []).map((c) => `<li>${c.passed ? "▲ Pass" : "▼ Miss"} · ${esc(c.label)} · ${esc(c.detail || "")}</li>`).join("");
+    const bonus = pick.analyst_bonus || {};
+    return `<article class="ready-card">
+      <div class="plan-head">${tickerLink(pick.ticker)} <span class="muted">${esc(pick.name || "")}</span> <strong>${typeof pick.rating === "number" ? pick.rating.toFixed(1) : "n/a"}</strong></div>
+      <ul>${checks}</ul>
+      <p class="muted">Analyst bonus: ${bonus.bonus ? "yes" : "no"} · ${esc(bonus.detail || "No analyst coverage")}</p>
+    </article>`;
+  }).join("");
+}
 function renderTodaysPlan(app) {
   const weather = app.market_weather || {};
   const verdict = weather.verdict || "n/a";
@@ -361,38 +520,78 @@ function renderTodaysPlan(app) {
     <div class="weather-verdict weather-${esc(verdict)}">${esc(verdict)}</div>
     <p>${esc(weather.sentence || "Market weather was not available.")}</p>
     <p class="muted">S&P 500 and Nasdaq versus their 50- and 200-day averages, small-cap trend, and the VIX fear gauge.</p>`;
+  const hotSet = new Set((app.hot || []).map((h) => h.ticker));
   const box = $("plan-cards");
-  box.innerHTML = "";
-  (app.top10 || []).forEach((row) => {
-    const plan = row.trade_plan || {};
-    const card = document.createElement("article");
-    card.className = "plan-card";
-    card.dataset.entry = plan.entry ?? "";
-    card.dataset.stop = plan.stop ?? "";
-    const rr = typeof plan.risk_reward === "number" ? `${plan.risk_reward.toFixed(2)} to 1` : "n/a";
-    const earn = row.earnings_warning || {};
-    const liq = row.liquidity_warning || {};
-    card.innerHTML = `<div class="plan-head">
-        <span class="plan-rating">${typeof row.rating === "number" ? row.rating.toFixed(1) : "n/a"}</span>
-        ${tickerLink(row.ticker)}
-        <span>${num(row.price)}</span>
-        <span class="verdict ${verdictClass(row.verdict)}">${esc(row.verdict || "Watch")}</span>
-      </div>
-      <p>${esc(row.verdict_reason || "Reason unavailable.")}</p>
-      <div class="plan-box">
-        <div>${jargon("Entry zone", "A research guide for a price area near the current price, a pullback, or a breakout. Not a buy order.")}<b>${typeof plan.entry_low === "number" ? num(plan.entry_low) + " – " + num(plan.entry_high) : "n/a"}</b><span class="muted">${esc(plan.entry_note || plan.reason || "")}</span></div>
-        <div>${jargon("Stop-loss", "A price below the entry where the research plan says the idea is wrong. Used here only to size risk.")}<b>${typeof plan.stop === "number" ? num(plan.stop) : "n/a"}</b></div>
-        <div>${jargon("Target", "A research level near recent resistance or about twice the planned risk.")}<b>${typeof plan.target === "number" ? num(plan.target) : "n/a"}</b></div>
-        <div>${jargon("Risk/Reward", "How much the plan could gain compared with what it could lose. 2 to 1 or better is labeled good.")}<b>${esc(rr)}</b><span class="muted">${esc(plan.risk_reward_label || "")}</span></div>
-      </div>
-      ${earn.warning ? `<p class="warn">${esc(earn.earnings_reason)}</p>` : `<p class="muted">Earnings: ${esc(earn.earnings_date || earn.earnings_reason || "n/a")}</p>`}
-      ${liq.warning ? `<p class="warn">${esc(liq.reason)}</p>` : ""}
-      <p class="size-out muted">Enter account size to see share count.</p>
-      <p class="muted">${esc(plan.label || "Research guide, not advice")}</p>`;
-    box.appendChild(card);
-  });
+  box.innerHTML = (app.top10 || []).map((row) => stockCardHtml(row, app, hotSet)).join("");
+  paintCharts(box, app.top10 || []);
+  fillCalculatorPicker(app);
   bindPlanHelpers();
   updatePositionSizes();
+}
+function sortedRest(app) {
+  const rows = (app.top50 || []).filter((row) => (row.rank || 99) > 10);
+  const copy = rows.slice();
+  if (restSort === "rating") copy.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+  else if (restSort === "ticker") copy.sort((a, b) => String(a.ticker).localeCompare(String(b.ticker)));
+  else copy.sort((a, b) => (a.rank || 99) - (b.rank || 99));
+  return copy;
+}
+function renderRestRanks(app) {
+  const hotSet = new Set((app.hot || []).map((h) => h.ticker));
+  const box = $("rank-rest-cards");
+  const rows = sortedRest(app);
+  box.innerHTML = rows.map((row) => stockCardHtml(row, app, hotSet)).join("") || `<p class="empty">No ranks 11-50 on this refresh.</p>`;
+  paintCharts(box, rows);
+}
+function renderOtherHot(app) {
+  const ranked = new Set((app.top50 || []).map((r) => r.ticker));
+  const extras = (app.hot || []).filter((h) => !ranked.has(h.ticker));
+  const box = $("other-hot");
+  if (!extras.length) {
+    box.innerHTML = `<p class="empty">No hot stocks outside the top 50 on this refresh.</p>`;
+    return;
+  }
+  box.innerHTML = extras.map((row) => {
+    const safe = String(row.ticker || "x").replace(/[^A-Za-z0-9_-]/g, "");
+    const reasons = (row.reasons || []).map((r) => `<span class="pill">${esc(r)}</span>`).join("");
+    return `<article class="stock-card collapsed">
+      <header class="stock-card-head">
+        <button type="button" class="news-toggle detail-toggle" data-ticker="hot-${esc(row.ticker)}" aria-expanded="false" aria-controls="hot-body-${safe}" aria-label="Expand details for ${esc(row.ticker)}">+</button>
+        <div>${tickerLink(row.ticker)} <span class="hot-badge">HOT</span> <span class="muted">${esc(row.name || "")}</span>
+          <div>${reasons}</div>
+        </div>
+      </header>
+      <div class="detail-body" id="hot-body-${safe}" hidden>
+        ${newsListHtml(newsForTicker(app, row.ticker))}
+        ${(row.headlines || []).length ? `<p class="muted">Flagged headlines</p>${newsListHtml(row.headlines.map((h) => ({ headline: h })))}` : ""}
+      </div>
+    </article>`;
+  }).join("");
+}
+function renderOtherNews(app) {
+  const ranked = new Set((app.top50 || []).map((r) => r.ticker));
+  const news = $("news");
+  const groups = groupNews(app).filter((g) => !ranked.has(g.ticker));
+  if (!groups.length) {
+    news.innerHTML = `<p class="empty">No unranked news stored for this refresh.</p>`;
+    return;
+  }
+  news.innerHTML = groups.map((group) => {
+    const headlines = group.items.map((item) => {
+      const title = item.url
+        ? `<a class="source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.headline || "Source")}</a>`
+        : esc(item.headline || "Untitled");
+      return `<li><div class="headline">${title}</div><div class="meta">${esc(item.source || "source unknown")} · ${esc(formatCtDate(item.published_at))}</div></li>`;
+    }).join("");
+    return `<article class="news-card collapsed"><div>${tickerLink(group.ticker)}</div><ul class="news-list">${headlines}</ul></article>`;
+  }).join("");
+}
+function fillCalculatorPicker(app) {
+  const select = $("calc-ticker");
+  if (!select) return;
+  const current = select.value;
+  select.innerHTML = (app.top50 || []).map((row) => `<option value="${esc(row.ticker)}">${esc(row.ticker)} · rank ${row.rank ?? "—"}</option>`).join("");
+  if (current && [...select.options].some((o) => o.value === current)) select.value = current;
 }
 function bindPlanHelpers() {
   document.querySelectorAll(".jargon").forEach((btn) => {
@@ -405,24 +604,43 @@ function bindPlanHelpers() {
   });
   const account = $("calc-account");
   const risk = $("calc-risk");
+  const picker = $("calc-ticker");
   if (account) account.oninput = updatePositionSizes;
   if (risk) risk.oninput = updatePositionSizes;
+  if (picker) picker.onchange = updatePositionSizes;
+  document.querySelectorAll(".sort-bar [data-sort]").forEach((btn) => {
+    btn.onclick = () => {
+      restSort = btn.dataset.sort;
+      if (dashboardApp) {
+        renderRestRanks(dashboardApp);
+        bindStockToggles();
+      }
+    };
+  });
 }
 function updatePositionSizes() {
   const account = Number(($("calc-account") || {}).value);
   const risk = Number(($("calc-risk") || {}).value);
-  document.querySelectorAll(".plan-card").forEach((card) => {
-    const out = card.querySelector(".size-out");
-    if (!out) return;
-    const entry = Number(card.dataset.entry);
-    const stop = Number(card.dataset.stop);
-    const sized = positionSize(account, risk, entry, stop);
-    if (!sized) {
-      out.textContent = "Enter account size to see share count. The stop must be below the entry.";
-      return;
-    }
-    out.textContent = `${sized.shares} shares · about $${sized.dollars.toFixed(2)} · risk about $${sized.riskDollars.toFixed(2)}`;
-  });
+  const explain = $("calc-explain");
+  if (explain) {
+    const shown = Number.isFinite(risk) && risk > 0 ? risk : 1;
+    explain.textContent = `How many shares to buy so a losing trade only costs about ${shown}% of your account.`;
+  }
+  const out = $("calc-result");
+  if (!out || !dashboardApp) return;
+  const ticker = ($("calc-ticker") || {}).value;
+  const row = (dashboardApp.top50 || []).find((r) => r.ticker === ticker) || (dashboardApp.top10 || [])[0];
+  const plan = (row && row.trade_plan) || {};
+  const sized = positionSize(account, risk, Number(plan.entry), Number(plan.stop));
+  if (!row) {
+    out.textContent = "Pick a stock to size.";
+    return;
+  }
+  if (!sized) {
+    out.textContent = `${row.ticker}: enter account size to see share count. The stop must be below the entry.`;
+    return;
+  }
+  out.textContent = `${row.ticker}: ${sized.shares} shares · about $${sized.dollars.toFixed(2)} · risk about $${sized.riskDollars.toFixed(2)}`;
 }
 function renderTradePlanCheck(app) {
   const box = $("trade-plan-check");
@@ -437,101 +655,61 @@ function renderTradePlanCheck(app) {
   ).join("");
   box.innerHTML = `<p>${esc(info.message || "")}</p>${rows}`;
 }
+function bindStockToggles() {
+  document.querySelectorAll(".detail-toggle").forEach((btn) => {
+    btn.onclick = () => {
+      const ticker = btn.dataset.ticker;
+      const panel = btn.closest(".stock-card");
+      const body = panel && panel.querySelector(".detail-body");
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      setPanelExpanded(panel, btn, body, !expanded, `Expand details for ${ticker}`, `Collapse details for ${ticker}`);
+    };
+  });
+  document.querySelectorAll(".sub-toggle").forEach((btn) => {
+    btn.onclick = () => {
+      const panel = btn.closest(".detail-sub");
+      const body = panel && panel.querySelector(".detail-sub-body");
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const title = (panel.querySelector("strong") || {}).textContent || "section";
+      setPanelExpanded(panel, btn, body, !expanded, `Expand ${title}`, `Collapse ${title}`);
+    };
+  });
+  document.querySelectorAll(".metric-toggle").forEach((btn) => {
+    btn.onclick = () => {
+      const help = btn.parentElement.querySelector(".metric-help");
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      if (help) help.hidden = open;
+    };
+  });
+}
 function render(app) {
+  dashboardApp = app;
   $("stamp").innerHTML = `<strong>Last refresh</strong><br>${esc(app.last_refresh_ct || "unknown")}<br><span>As of ${esc(app.as_of_date || "—")}</span>`;
-  $("disclaimer").textContent = app.disclaimer || "Research only. Not financial advice.";
+  const disclaimer = app.disclaimer || "Research only. Not financial advice.";
+  $("disclaimer-full").textContent = disclaimer;
+  $("footer-disclaimer").textContent = disclaimer;
+  const more = $("disclaimer-more");
+  if (more) {
+    more.onclick = () => {
+      const open = more.getAttribute("aria-expanded") === "true";
+      more.setAttribute("aria-expanded", open ? "false" : "true");
+      more.textContent = open ? "More" : "Less";
+      $("disclaimer-full").hidden = open;
+    };
+  }
+  renderReadyPop(app);
   renderTodaysPlan(app);
-
-  fillRankTable("top10", app.top10 || []);
-  fillRankTable("top50", app.top50 || []);
-  const cards = $("top10-cards");
-  cards.innerHTML = "";
-  (app.top10 || []).forEach((row) => {
-    const badges = ((row.setup || {}).badges) || {};
-    const card = document.createElement("article");
-    card.className = "rank-card";
-    card.innerHTML = `<div class="rank-card-top"><strong>#${row.rank ?? "—"}</strong> ${tickerLink(row.ticker)} <span>${num(row.price)}</span> ${ratingBadge(row.rating)}</div>
-      <div class="muted">${esc(row.name || "")}</div>
-      <div class="rank-card-badges"><span class="muted">Trend</span> ${badge(badges.trend)} <span class="muted">RSI</span> ${badge(badges.rsi)} <span class="muted">Volume</span> ${badge(badges.volume)} <span class="muted">Signals</span> ${badge(badges.signals)}</div>
-      ${sparkline(row.sparkline)}
-      <button type="button" class="news-toggle detail-toggle" data-ticker="${esc(row.ticker)}" aria-expanded="false" aria-controls="detail-${esc(row.ticker)}" aria-label="Expand details for ${esc(row.ticker)}">+</button>`;
-    cards.appendChild(card);
-  });
-  renderTopDetails(app);
-  bindDetailToggles();
-
-  const hot = $("hot");
-  hot.innerHTML = "";
-  if (!(app.hot || []).length) {
-    hot.innerHTML = `<p class="empty">No near-term hot stocks flagged on this refresh.</p>`;
-  } else {
-    (app.hot || []).forEach((row) => {
-      const card = document.createElement("div");
-      card.className = "card";
-      const reasons = (row.reasons || []).map((r) => `<span class="pill">${esc(r)}</span>`).join("");
-      card.innerHTML = `<h3>${tickerLink(row.ticker)} <span class="muted">${num(row.price)}</span></h3>
-        <div>${reasons}</div>
-        <p class="empty">${esc(row.flag || "Further research")} · volume vs avg ${typeof row.volume_ratio === "number" ? row.volume_ratio.toFixed(2) + "x" : "—"}</p>`;
-      hot.appendChild(card);
-    });
-  }
-
-  const news = $("news");
-  news.innerHTML = "";
-  const groups = groupNews(app);
-  if (!groups.length) {
-    news.innerHTML = `<p class="empty">No positive catalyst headlines stored for this refresh.</p>`;
-  } else {
-    groups.forEach((group) => {
-      const art = document.createElement("article");
-      art.className = "news-card";
-      const countLabel = `${group.count} item${group.count === 1 ? "" : "s"}`;
-      const headlines = group.items.map((item) => {
-        const title = item.url
-          ? `<a class="source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.headline || "Source")}</a>`
-          : esc(item.headline || "Untitled");
-        return `<li>
-          <div class="headline">${title}</div>
-          <div class="meta">${esc(item.source || "source unknown")} · ${esc(item.catalyst_type || "filing/news")} · ${esc(formatCtDate(item.published_at))} · ${esc(item.sentiment || "")}</div>
-        </li>`;
-      }).join("");
-      const safeTicker = String(group.ticker || "unknown").replace(/[^A-Za-z0-9_-]/g, "") || "unknown";
-      const listId = `news-list-${safeTicker}`;
-      const newestDate = formatCtDate(group.items[0] && group.items[0].published_at);
-      art.classList.add("collapsed");
-      art.innerHTML = `<header class="news-card-head">
-          <button type="button" class="news-toggle" aria-expanded="false" aria-controls="${listId}" aria-label="Expand headlines for ${esc(group.ticker)}">+</button>
-          <div class="news-card-title">
-            <div>${tickerLink(group.ticker)}${group.name ? ` <span class="muted">${esc(group.name)}</span>` : ""}</div>
-            <div class="meta">Newest ${esc(newestDate)} · ${esc(countLabel)}</div>
-          </div>
-        </header>
-        <ul class="news-list" id="${listId}" hidden>${headlines}</ul>`;
-      news.appendChild(art);
-    });
-    bindNewsToggles();
-  }
-
-  const forecastBody = $("forecasts").querySelector("tbody");
-  forecastBody.innerHTML = "";
-  (app.forecasts || []).forEach((row) => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${tickerLink(row.ticker)}</td><td>${num(row.forecast_score, 1)}</td><td>${esc(row.confidence || "—")}</td><td>${esc(row.direction || "—")}</td><td>${num(row.reference_price)}</td>`;
-    forecastBody.appendChild(tr);
-  });
-  if (!(app.forecasts || []).length) {
-    forecastBody.innerHTML = `<tr><td colspan="5">No forecasts stored yet.</td></tr>`;
-  }
+  renderRestRanks(app);
+  renderOtherHot(app);
+  renderOtherNews(app);
+  bindStockToggles();
 
   const evalBox = $("eval");
   const summary = app.evaluation_summary || {};
-  const evalTable = $("evaluations");
-  const evalBody = evalTable.querySelector("tbody");
-  evalBody.innerHTML = "";
   if (!summary.ready) {
     evalBox.innerHTML = `<p>${esc(summary.message || "No results yet. First evaluations arrive after 1 trading day.")}</p>
       <p class="empty">A later price rise is not the same as a correct forecast. Directional accuracy is tracked separately from “price went up.”</p>`;
-    evalTable.closest(".table-wrap").hidden = true;
   } else {
     const byc = summary.by_confidence || {};
     evalBox.innerHTML = `<div class="stats">
@@ -542,42 +720,19 @@ function render(app) {
     </div>
     <p class="empty">${esc(summary.note || "")}</p>
     <p>Low: ${pct((byc.low || {}).accuracy)} · Medium: ${pct((byc.medium || {}).accuracy)} · High: ${pct((byc.high || {}).accuracy)}</p>`;
-    evalTable.closest(".table-wrap").hidden = false;
-    (app.evaluations || []).forEach((row) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${tickerLink(row.ticker)}</td><td>${esc(row.horizon_trading_days ?? "—")}</td><td>${esc(row.predicted_direction || "—")}</td><td>${esc(row.actual_class || "—")}</td><td>${pct(row.actual_return)}</td><td>${esc(row.directional_forecast_correct)}</td>`;
-      evalBody.appendChild(tr);
-    });
-  }
-
-  const histBody = $("history").querySelector("tbody");
-  histBody.innerHTML = "";
-  const history = app.ranking_history || [];
-  const latest = history.length ? history[history.length - 1] : null;
-  ((latest && latest.rankings) || []).forEach((row) => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${esc(latest.as_of_date || "—")}</td><td>${row.rank ?? "—"}</td><td>${tickerLink(row.ticker)}</td><td>${num(row.score, 1)}</td><td>${esc(row.label || "—")}</td>`;
-    histBody.appendChild(tr);
-  });
-  if (!latest || !(latest.rankings || []).length) {
-    histBody.innerHTML = `<tr><td colspan="5">Ranking history appears after the first snapshot.</td></tr>`;
-  }
-
-  const rb = $("repeats").querySelector("tbody");
-  rb.innerHTML = "";
-  const repeats = app.repeat_appearances || [];
-  if (!repeats.length) {
-    rb.innerHTML = `<tr><td colspan="5">Repeat appearances appear after ranking snapshots accumulate.</td></tr>`;
-  } else {
-    repeats.slice(0, 20).forEach((row) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${tickerLink(row.ticker)}</td><td>${row.appearances}</td><td>${row.best_rank ?? "—"}</td><td>${row.worst_rank ?? "—"}</td><td>${esc(row.last_seen || "—")}</td>`;
-      rb.appendChild(tr);
-    });
   }
 
   renderRatingCheck(app);
   renderTradePlanCheck(app);
+  const popEval = $("ready-pop-eval");
+  if (popEval) {
+    const info = app.ready_to_pop_validation || {};
+    popEval.innerHTML = `<p>${esc(info.message || "Not enough data yet.")}</p>` + (
+      info.ready && typeof info.average_actual_return === "number"
+        ? `<p>Samples: ${info.count ?? 0}. Average later return: ${pct(info.average_actual_return)}.</p>`
+        : ""
+    );
+  }
 
   const src = $("sources");
   src.innerHTML = "";
@@ -588,39 +743,7 @@ function render(app) {
   });
 }
 
-function setNewsCardExpanded(card, expanded) {
-  const button = card.querySelector(".news-toggle");
-  const list = card.querySelector(".news-list");
-  if (!button || !list) return;
-  button.setAttribute("aria-expanded", expanded ? "true" : "false");
-  button.textContent = expanded ? "−" : "+";
-  const ticker = (card.querySelector(".ticker-link") || {}).textContent || "company";
-  button.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} headlines for ${ticker}`);
-  list.hidden = !expanded;
-  card.classList.toggle("collapsed", !expanded);
-}
-
-function bindNewsToggles() {
-  document.querySelectorAll(".news-card").forEach((card) => {
-    const button = card.querySelector(".news-toggle");
-    if (!button) return;
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      const expanded = button.getAttribute("aria-expanded") === "true";
-      setNewsCardExpanded(card, !expanded);
-    });
-  });
-  const expandAll = $("news-expand-all");
-  const collapseAll = $("news-collapse-all");
-  if (expandAll) {
-    expandAll.onclick = () => document.querySelectorAll(".news-card").forEach((card) => setNewsCardExpanded(card, true));
-  }
-  if (collapseAll) {
-    collapseAll.onclick = () => document.querySelectorAll(".news-card").forEach((card) => setNewsCardExpanded(card, false));
-  }
-}
-
 load().then(render).catch((err) => {
   $("stamp").textContent = "Dashboard data is not available yet.";
-  $("disclaimer").textContent = String(err);
+  $("disclaimer-short").textContent = String(err);
 });

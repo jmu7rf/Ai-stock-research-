@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .config import CASH_ACQUISITION_RATING_CAP, MARKET_WEATHER_ADJUSTMENT, RATING_PENALTIES, RATING_WEIGHTS
+from .config import ANALYST_RATING_ADJUSTMENT, CASH_ACQUISITION_RATING_CAP, MARKET_WEATHER_ADJUSTMENT, RATING_PENALTIES, RATING_WEIGHTS
 
 CASH_DEAL_RE = re.compile(
     r"(?:to be acquired|acquired by|merger agreement|definitive agreement)"
@@ -224,6 +224,11 @@ def compute_rating(row: dict[str, Any]) -> dict[str, Any]:
     weather_adj = MARKET_WEATHER_ADJUSTMENT.get(weather_verdict, 0.0) if weather_verdict else 0.0
     if weather_verdict:
         rating = max(1.0, min(10.0, rating + weather_adj))
+    analyst = row.get("analyst") or {}
+    analyst_key = str(analyst.get("consensus") or "").lower() if analyst.get("covered") else ""
+    analyst_adj = ANALYST_RATING_ADJUSTMENT.get(analyst_key, 0.0) if analyst_key else 0.0
+    if analyst_adj:
+        rating = max(1.0, min(10.0, rating + analyst_adj))
     rating = round(rating, 1)
 
     positives = sorted(
@@ -259,15 +264,23 @@ def compute_rating(row: dict[str, Any]) -> dict[str, Any]:
             [f"Market weather is {weather_verdict}, a small {weather_adj:+.1f} rating adjustment."]
             if weather_verdict and weather_adj > 0
             else []
-        ),
+        )
+        + (
+            [f"Analyst consensus is {analyst_key.replace('_', ' ')}, a small {analyst_adj:+.1f} rating adjustment."]
+            if analyst_adj > 0
+            else []
+        )
+        + (["No analyst coverage, so the analyst adjustment is 0."] if not analyst.get("covered") else []),
         "why_negative": (
             ([f"Market weather is {weather_verdict}, a small {weather_adj:+.1f} rating adjustment."] if weather_verdict and weather_adj < 0 else [])
+            + ([f"Analyst consensus is {analyst_key.replace('_', ' ')}, a small {analyst_adj:+.1f} rating adjustment."] if analyst_adj < 0 else [])
             + [n["why"] for n in negatives]
         )[:3]
         if not (weather_verdict and weather_adj == 0)
         else ([f"Market weather is {weather_verdict}, so the rating adjustment is 0."] + [n["why"] for n in negatives])[:3],
         "market_weather": weather_verdict,
         "market_weather_adjustment": weather_adj if weather_verdict else None,
+        "analyst_adjustment": analyst_adj if analyst.get("covered") else None,
         "cash_acquisition": deal,
         "note": "10 means the most positive signals are lining up. It is not a guarantee the stock will rise.",
     }
