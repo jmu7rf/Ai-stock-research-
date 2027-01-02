@@ -104,6 +104,12 @@ async function load() {
   return res.json();
 }
 
+function ratingBadge(rating) {
+  if (typeof rating !== "number") return `<span class="rating-badge tone-na">n/a</span>`;
+  const tone = rating >= 7 ? "up" : rating >= 4 ? "neutral" : "down";
+  const word = rating >= 7 ? "Higher" : rating >= 4 ? "Middle" : "Lower";
+  return `<span class="rating-badge tone-${tone}" title="1-10 research rating, not a guarantee"><span aria-hidden="true">${rating >= 7 ? "▲" : rating >= 4 ? "●" : "▼"}</span> ${rating.toFixed(1)} <small>${word}</small></span>`;
+}
 function badge(info) {
   const tone = (info && info.tone) || "na";
   const icon = tone === "up" ? "▲" : tone === "down" ? "▼" : tone === "neutral" ? "●" : "–";
@@ -133,17 +139,18 @@ function fillRankTable(tableId, rows) {
       <td>${row.rank ?? "—"}</td>
       <td class="${moveClass(row.label)}">${esc(row.label || "—")}</td>
       <td>${tickerLink(row.ticker)}<br><span class="muted">${esc(row.name || "")}</span></td>
+      <td>${ratingBadge(row.rating)}</td>
       <td>${num(row.price)}</td>
       <td>${badge(badges.trend)}</td>
       <td>${badge(badges.rsi)}</td>
       <td>${badge(badges.volume)}</td>
       <td>${badge(badges.signals)}</td>
       <td>${sparkline(row.sparkline)}</td>
-      <td><button type="button" class="detail-btn" data-ticker="${esc(row.ticker)}">Details</button></td>`;
+      <td><button type="button" class="news-toggle detail-toggle" data-ticker="${esc(row.ticker)}" aria-expanded="false" aria-controls="detail-${esc(row.ticker)}" aria-label="Expand details for ${esc(row.ticker)}">+</button></td>`;
     tb.appendChild(tr);
   });
   if (!(rows || []).length) {
-    tb.innerHTML = `<tr><td colspan="10">No ranking data yet.</td></tr>`;
+    tb.innerHTML = `<tr><td colspan="11">No ranking data yet.</td></tr>`;
   }
 }
 function metricCard(label, value, tone, meaning) {
@@ -157,13 +164,17 @@ function metricCard(label, value, tone, meaning) {
     <p class="metric-help" hidden>${esc(meaning)}</p>
   </article>`;
 }
-function showDetail(row) {
-  const section = $("detail-section");
-  if (!row) return;
-  section.hidden = false;
-  $("detail-title").textContent = `${row.ticker} detail`;
-  $("detail-summary").textContent = (row.setup && row.setup.summary) || "Setup summary unavailable.";
-  drawChart(row.chart || []);
+function subsection(id, title, body) {
+  return `<section class="detail-sub collapsed">
+    <header class="news-card-head">
+      <button type="button" class="news-toggle sub-toggle" aria-expanded="false" aria-controls="${id}" aria-label="Expand ${esc(title)}">+</button>
+      <div class="news-card-title"><strong>${esc(title)}</strong></div>
+    </header>
+    <div class="detail-sub-body" id="${id}" hidden>${body}</div>
+  </section>`;
+}
+function detailHtml(row, history) {
+  const rating = row.rating_info || {};
   const m = row.metrics || {};
   const cards = [
     ["Price vs 50-day average", (m.ma50 && m.ma50.above) == null ? "n/a" : (m.ma50.above ? "Above" : "Below"), (m.ma50 && m.ma50.above) ? "up" : ((m.ma50 && m.ma50.above) === false ? "down" : "na"), (m.ma50 && m.ma50.reason) || "Price above the 50-day average means the intermediate trend is up."],
@@ -177,11 +188,77 @@ function showDetail(row) {
     ["Cash runway", typeof m.cash_runway_months === "number" ? m.cash_runway_months.toFixed(0) + " months" : "n/a", typeof m.cash_runway_months === "number" ? (m.cash_runway_months >= 12 ? "up" : "down") : "na", m.cash_runway_reason || "Months of cash at the latest reported burn rate."],
     ["Short interest", typeof m.short_percent_float === "number" ? (m.short_percent_float * 100).toFixed(1) + "% of float" : "n/a", m.squeeze_setup ? "up" : "neutral", m.short_reason || "High short interest plus heavy volume can precede a squeeze, or a sharp drop."],
   ];
-  $("detail-metrics").innerHTML = cards.map((c) => metricCard(c[0], c[1], c[2], c[3])).join("");
   const checks = ((row.setup || {}).checklist || {}).signals || [];
-  $("detail-checklist").innerHTML = `<h3>${esc(((row.setup || {}).checklist || {}).label || "Signals")}</h3>
-    <p class="muted">${esc(((row.setup || {}).checklist || {}).note || "Signals are not guarantees.")}</p>
-    <ul>${checks.map((s) => `<li>${s.present === true ? "▲ Yes" : s.present === false ? "▼ No" : "– n/a"} · ${esc(s.label)}</li>`).join("")}</ul>`;
+  const hist = (history || []).map((snap) => {
+    const hit = (snap.rankings || []).find((r) => r.ticker === row.ticker);
+    if (!hit || typeof hit.rating !== "number") return "";
+    return `<li>${esc(snap.as_of_date || "")}: rating ${hit.rating.toFixed(1)}, rank ${hit.rank ?? "—"}</li>`;
+  }).filter(Boolean).join("") || "<li>Rating history starts with rankings saved after this method began.</li>";
+  const safe = String(row.ticker || "x").replace(/[^A-Za-z0-9_-]/g, "");
+  return `<article class="detail-panel collapsed" id="detail-${esc(row.ticker)}">
+    <header class="news-card-head">
+      <button type="button" class="news-toggle detail-toggle" data-ticker="${esc(row.ticker)}" aria-expanded="false" aria-controls="detail-body-${safe}" aria-label="Expand details for ${esc(row.ticker)}">+</button>
+      <div class="news-card-title">
+        <div>${tickerLink(row.ticker)} ${ratingBadge(row.rating)}</div>
+        <div class="meta">${esc((row.setup && row.setup.summary) || "Setup summary unavailable.")}</div>
+      </div>
+    </header>
+    <div class="detail-body" id="detail-body-${safe}" hidden>
+      ${subsection(`why-${safe}`, "Why this rating", `<p>${esc(rating.coverage_label || "coverage n/a")} · confidence ${esc(rating.confidence || "n/a")}</p>
+        <p>Helped: ${esc((rating.why_positive || []).join(" ") || "n/a")}</p>
+        <p>Hurt: ${esc((rating.why_negative || []).join(" ") || "No major red flag recorded.")}</p>
+        <p class="muted">Old research score: ${num(row.score, 1)}. Checklist: ${esc(row.signals_label || "n/a")}. ${esc(rating.note || "")}</p>`)}
+      ${subsection(`chart-${safe}`, "Chart", `<div class="chart-box" data-chart="${esc(row.ticker)}"></div>`)}
+      ${subsection(`metrics-${safe}`, "Metric cards", `<div class="metric-grid">${cards.map((c) => metricCard(c[0], c[1], c[2], c[3])).join("")}</div>`)}
+      ${subsection(`signals-${safe}`, "Signals checklist", `<p class="muted">${esc(((row.setup || {}).checklist || {}).note || "Signals are not guarantees.")}</p>
+        <ul>${checks.map((s) => `<li>${s.present === true ? "▲ Yes" : s.present === false ? "▼ No" : "– n/a"} · ${esc(s.label)}</li>`).join("")}</ul>`)}
+      ${subsection(`hist-${safe}`, "Rating history", `<ul>${hist}</ul>`)}
+    </div>
+  </article>`;
+}
+function renderTopDetails(app) {
+  const box = $("top10-details");
+  box.innerHTML = (app.top10 || []).map((row) => detailHtml(row, app.ranking_history || [])).join("");
+  (app.top10 || []).forEach((row) => {
+    const slot = box.querySelector(`[data-chart="${row.ticker}"]`);
+    if (!slot) return;
+    const holder = document.createElement("div");
+    holder.id = "detail-chart";
+    slot.appendChild(holder);
+    drawChart(row.chart || []);
+    slot.innerHTML = holder.innerHTML;
+  });
+}
+function setPanelExpanded(panel, button, body, expanded, openLabel, closeLabel) {
+  if (!panel || !button || !body) return;
+  button.setAttribute("aria-expanded", expanded ? "true" : "false");
+  button.textContent = expanded ? "−" : "+";
+  button.setAttribute("aria-label", expanded ? closeLabel : openLabel);
+  body.hidden = !expanded;
+  panel.classList.toggle("collapsed", !expanded);
+}
+function bindDetailToggles() {
+  document.querySelectorAll(".detail-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ticker = btn.dataset.ticker;
+      const panel = document.getElementById(`detail-${ticker}`);
+      const body = panel && panel.querySelector(".detail-body");
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      document.querySelectorAll(`.detail-toggle[data-ticker="${ticker}"]`).forEach((other) => {
+        setPanelExpanded(panel, other, body, !expanded, `Expand details for ${ticker}`, `Collapse details for ${ticker}`);
+      });
+      if (!expanded && panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  document.querySelectorAll(".sub-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = btn.closest(".detail-sub");
+      const body = panel && panel.querySelector(".detail-sub-body");
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const title = (panel.querySelector("strong") || {}).textContent || "section";
+      setPanelExpanded(panel, btn, body, !expanded, `Expand ${title}`, `Collapse ${title}`);
+    });
+  });
   document.querySelectorAll(".metric-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
       const help = btn.parentElement.querySelector(".metric-help");
@@ -190,7 +267,26 @@ function showDetail(row) {
       if (help) help.hidden = open;
     });
   });
-  section.scrollIntoView({ behavior: "smooth", block: "start" });
+  const expandAll = $("detail-expand-all");
+  const collapseAll = $("detail-collapse-all");
+  if (expandAll) expandAll.onclick = () => {
+    document.querySelectorAll("#top10-details .detail-panel").forEach((panel) => {
+      const ticker = (panel.id || "").replace("detail-", "");
+      const body = panel.querySelector(".detail-body");
+      document.querySelectorAll(`.detail-toggle[data-ticker="${ticker}"]`).forEach((btn) => {
+        setPanelExpanded(panel, btn, body, true, `Expand details for ${ticker}`, `Collapse details for ${ticker}`);
+      });
+    });
+  };
+  if (collapseAll) collapseAll.onclick = () => {
+    document.querySelectorAll("#top10-details .detail-panel").forEach((panel) => {
+      const ticker = (panel.id || "").replace("detail-", "");
+      const body = panel.querySelector(".detail-body");
+      document.querySelectorAll(`.detail-toggle[data-ticker="${ticker}"]`).forEach((btn) => {
+        setPanelExpanded(panel, btn, body, false, `Expand details for ${ticker}`, `Collapse details for ${ticker}`);
+      });
+    });
+  };
 }
 function drawChart(points) {
   const box = $("detail-chart");
@@ -221,6 +317,28 @@ function drawChart(points) {
   <p class="muted">White: price · Teal: 20-day average · Gold: 50-day average · Bars: volume</p>`;
 }
 
+function renderRatingCheck(app) {
+  const box = $("rating-validation");
+  const chart = $("rating-chart");
+  const info = app.rating_validation || {};
+  if (!info.ready) {
+    box.innerHTML = `<p>${esc(info.message || "Not enough data yet.")}</p>`;
+    chart.innerHTML = "";
+    chart.hidden = true;
+    return;
+  }
+  const h = (info.horizons || {})["1"] || {};
+  const buckets = h.buckets || {};
+  box.innerHTML = `<p>One-day samples: ${h.count ?? 0}. Rank correlation: ${typeof h.spearman === "number" ? h.spearman.toFixed(2) : "n/a"}.</p>
+    <p class="muted">${esc(h.spearman_note || "")}</p>`;
+  const names = ["1-3", "4-6", "7-8", "9-10"];
+  const vals = names.map((n) => (buckets[n] && typeof buckets[n].average_actual_return === "number") ? buckets[n].average_actual_return : 0);
+  const maxAbs = Math.max(...vals.map((v) => Math.abs(v)), 0.01);
+  chart.innerHTML = `<div class="bucket-chart">${names.map((n, i) => {
+    const pctH = Math.round((Math.abs(vals[i]) / maxAbs) * 80);
+    return `<div class="bucket"><div class="bucket-bar" style="height:${pctH}px"></div><div>${n}</div><div class="muted">${(vals[i] * 100).toFixed(1)}%</div></div>`;
+  }).join("")}</div>`;
+}
 function render(app) {
   $("stamp").innerHTML = `<strong>Last refresh</strong><br>${esc(app.last_refresh_ct || "unknown")}<br><span>As of ${esc(app.as_of_date || "—")}</span>`;
   $("disclaimer").textContent = app.disclaimer || "Research only. Not financial advice.";
@@ -233,19 +351,15 @@ function render(app) {
     const badges = ((row.setup || {}).badges) || {};
     const card = document.createElement("article");
     card.className = "rank-card";
-    card.innerHTML = `<div class="rank-card-top"><strong>#${row.rank ?? "—"}</strong> ${tickerLink(row.ticker)} <span>${num(row.price)}</span></div>
+    card.innerHTML = `<div class="rank-card-top"><strong>#${row.rank ?? "—"}</strong> ${tickerLink(row.ticker)} <span>${num(row.price)}</span> ${ratingBadge(row.rating)}</div>
       <div class="muted">${esc(row.name || "")}</div>
       <div class="rank-card-badges"><span class="muted">Trend</span> ${badge(badges.trend)} <span class="muted">RSI</span> ${badge(badges.rsi)} <span class="muted">Volume</span> ${badge(badges.volume)} <span class="muted">Signals</span> ${badge(badges.signals)}</div>
       ${sparkline(row.sparkline)}
-      <button type="button" class="detail-btn" data-ticker="${esc(row.ticker)}">Details</button>`;
+      <button type="button" class="news-toggle detail-toggle" data-ticker="${esc(row.ticker)}" aria-expanded="false" aria-controls="detail-${esc(row.ticker)}" aria-label="Expand details for ${esc(row.ticker)}">+</button>`;
     cards.appendChild(card);
   });
-  document.querySelectorAll(".detail-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const row = (app.top50 || []).find((r) => r.ticker === btn.dataset.ticker);
-      showDetail(row);
-    });
-  });
+  renderTopDetails(app);
+  bindDetailToggles();
 
   const hot = $("hot");
   hot.innerHTML = "";
@@ -362,6 +476,8 @@ function render(app) {
       rb.appendChild(tr);
     });
   }
+
+  renderRatingCheck(app);
 
   const src = $("sources");
   src.innerHTML = "";

@@ -148,6 +148,14 @@ footer { padding: 10px 0 40px; }
 .learn-grid h3 { margin: 0 0 6px; font-size: 16px; }
 .learn-grid p { margin: 0; color: var(--muted); line-height: 1.45; }
 .spark { display: block; }
+.rating-badge { display: inline-flex; gap: 4px; align-items: baseline; font-weight: 800; font-size: 18px; border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; }
+.rating-badge small { font-size: 11px; font-weight: 600; }
+.bucket-chart { display: flex; gap: 16px; align-items: flex-end; min-height: 120px; }
+.bucket { text-align: center; }
+.bucket-bar { width: 36px; margin: 0 auto 6px; background: #3dd6c6; border-radius: 6px 6px 0 0; }
+.detail-panel, .detail-sub { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.detail-sub { background: var(--card); }
+.detail-body, .detail-sub-body { margin-top: 8px; }
 .mobile-cards { display: none; }
 .rank-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
 .rank-card-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

@@ -47,7 +47,8 @@ Each scheduled run is meant to finish in a few minutes. A full daily screen take
 - Builds a universe of NASDAQ / NYSE / AMEX common stocks.
 - Keeps names with **price under $5** and **average daily volume over 100,000 shares**.
 - Drops obviously unsuitable names when the evidence is reliable (not common stock, deficient listing, going-concern language, delisting notice, extreme dilution, very low dollar volume). The reason is saved.
-- Ranks a **top 50** with a transparent score. The dashboard shows the **top 10** by default.
+- Ranks a **top 50** with a combined **1-10 rating**. The dashboard shows the **top 10** by default. The older 0-100 research score is still stored and shown in Details.
+- Rankings switched from the 0-100 score to the 1-10 rating on the first run after 2027-01-02. Movement arrows on that first ranking can be large because the method changed. A 10 means more positive signals lined up. It is not a guarantee.
 - Collects positive catalysts from SEC filings, press-release wires, and established news feeds.
 - Records split-adjusted 1-month, 6-month, and 1-year performance.
 - Writes a daily forecast for each of the 50 (score, confidence, 1-day / 1-week / 2-week outlook). Forecast files are **never edited later**.

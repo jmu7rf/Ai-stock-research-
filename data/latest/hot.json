@@ -21,28 +21,6 @@
     "delayed": true
   },
   {
-    "ticker": "CMRC",
-    "name": "Commerce.com, Inc.",
-    "price": 4.110000133514404,
-    "price_timestamp": "2026-12-31T21:00:01Z",
-    "volume": 3057431,
-    "avg_volume": 1159422,
-    "volume_ratio": 2.637030347880237,
-    "perf_1m": 0.177650464837666,
-    "reasons": [
-      "breaking/positive catalyst news or filing",
-      "unusual volume (2.6x average)",
-      "positive 1-month momentum (17.8%)"
-    ],
-    "flag": "Further research",
-    "headlines": [
-      "Commerce to be Acquired by Haveli Investments for $4.15 per Share in Cash",
-      "Commerce Introduces New AI Tools That Help Merchants Run Their BigCommerce Stores Faster, Smarter and More Efficiently"
-    ],
-    "source": "Yahoo Finance",
-    "delayed": true
-  },
-  {
     "ticker": "TMCI",
     "name": "Treace Medical Concepts, Inc.",
     "price": 4.940000057220459,
@@ -60,6 +38,23 @@
       "Treace Medical Concepts Shares Rise After Stifel Upgrade",
       "Stifel Upgrades Treace Medical Concepts to Buy From Hold, Price Target is $6.50"
     ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "ACDC",
+    "name": "ProFrac Holding Corp.",
+    "price": 3.7899999618530273,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 2861792,
+    "avg_volume": 1608533,
+    "volume_ratio": 1.7791316684208531,
+    "perf_1m": 0.08285713195800781,
+    "reasons": [
+      "positive 1-month momentum (8.3%) with above-average volume"
+    ],
+    "flag": "Further research",
+    "headlines": [],
     "source": "Yahoo Finance",
     "delayed": true
   },
@@ -119,44 +114,6 @@
     "delayed": true
   },
   {
-    "ticker": "SERV",
-    "name": "Serve Robotics Inc.",
-    "price": 2.0999999046325684,
-    "price_timestamp": "2026-12-31T21:00:00Z",
-    "volume": 5974035,
-    "avg_volume": 4360729,
-    "volume_ratio": 1.369962453525546,
-    "perf_1m": -0.17322837158606175,
-    "reasons": [
-      "breaking/positive catalyst news or filing"
-    ],
-    "flag": "Further research",
-    "headlines": [
-      "How to Play Serve Robotics Stock on News of a T-Mobile 5G Partnership",
-      "Serve Robotics stock rises on T-Mobile 5G partnership",
-      "Serve Robotics and T-Mobile Announce Strategic Partnership to Advance Physical AI with 5G-Advanced Connectivity"
-    ],
-    "source": "Yahoo Finance",
-    "delayed": true
-  },
-  {
-    "ticker": "SPWH",
-    "name": "Sportsman's Warehouse Holdings, Inc.",
-    "price": 2.880000114440918,
-    "price_timestamp": "2026-12-31T21:00:00Z",
-    "volume": 818520,
-    "avg_volume": 933129,
-    "volume_ratio": 0.8771777535581897,
-    "perf_1m": 1.1254613091520005,
-    "reasons": [
-      "positive 1-month momentum (112.5%)"
-    ],
-    "flag": "Further research",
-    "headlines": [],
-    "source": "Yahoo Finance",
-    "delayed": true
-  },
-  {
     "ticker": "SFIX",
     "name": "Stitch Fix, Inc.",
     "price": 3.430000066757202,
@@ -184,6 +141,23 @@
     "perf_1m": 0.2425387458170971,
     "reasons": [
       "positive 1-month momentum (24.3%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "XNDU",
+    "name": "Xanadu Quantum Technologies Limited",
+    "price": 2.9700000286102295,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 4273666,
+    "avg_volume": 7324964,
+    "volume_ratio": 0.5834384988103696,
+    "perf_1m": 0.16015628710738472,
+    "reasons": [
+      "positive 1-month momentum (16.0%)"
     ],
     "flag": "Further research",
     "headlines": [],

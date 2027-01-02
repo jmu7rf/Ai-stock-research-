@@ -27,6 +27,8 @@ from .news import (
     news_id,
 )
 from .ranking import appearance_stats, apply_movements
+from .rating import compute_rating
+from .rating_eval import summarize_rating_performance
 from .reports import write_all_reports
 from .scoring import exclusion_reason, preliminary_score, score_candidate
 from .storage import (
@@ -444,6 +446,9 @@ def build_app_payload(
                 "relative_volume": (row.get("metrics") or {}).get("relative_volume"),
                 "signals_label": ((row.get("setup") or {}).get("checklist") or {}).get("label"),
                 "setup_summary": (row.get("setup") or {}).get("summary"),
+                "rating": row.get("rating"),
+                "rating_info": row.get("rating_info"),
+                "rating_coverage": (row.get("rating_info") or {}).get("coverage_label"),
                 "cash_runway_months": (row.get("metrics") or {}).get("cash_runway_months"),
                 "ma50_above": ((row.get("metrics") or {}).get("ma50") or {}).get("above"),
             }
@@ -464,12 +469,17 @@ def build_app_payload(
         "forecasts": forecasts,
         "evaluations": evaluations,
         "evaluation_summary": summary,
+        "rating_validation": summarize_rating_performance(evaluations, forecasts),
+        "rating_method_note": (
+            "Rankings switched to the combined 1-10 rating. "
+            "The first ranking under the new method can show large movement versus the prior score-based order."
+        ),
         "ranking_history": [
             {
                 "as_of_date": snap.get("as_of_date"),
                 "generated_at": snap.get("generated_at"),
                 "rankings": [
-                    {"rank": r.get("rank"), "ticker": r.get("ticker"), "score": r.get("score"), "label": r.get("label")}
+                    {"rank": r.get("rank"), "ticker": r.get("ticker"), "score": r.get("score"), "rating": r.get("rating"), "label": r.get("label")}
                     for r in (snap.get("rankings") or [])
                 ],
             }
@@ -487,6 +497,28 @@ def build_app_payload(
             "Missing data is left empty with a reason rather than filled in.",
         ],
     }
+
+
+def _attach_ratings(run: dict[str, Any], rows: list[dict[str, Any]]) -> None:
+    for row in rows:
+        bars = row.get("bars_full")
+        if not bars:
+            saved = read_json(DATA_DIR / "prices" / f"{row['ticker']}.json", {}) or {}
+            bars = saved.get("bars") or []
+        stats = _safe(run, f"stats:{row['ticker']}", lambda t=row["ticker"]: fetch_key_stats(t), {"ok": False})
+        metrics = compute_metrics(
+            bars or [],
+            quote=row,
+            fundamentals=row.get("fundamentals") or {},
+            stats=stats,
+        )
+        row["metrics"] = metrics
+        row["setup"] = build_setup(metrics, row)
+        row["chart"] = chart_series(bars or [])
+        row["key_stats_fetched_at"] = stats.get("fetched_at")
+        info = compute_rating(row)
+        row["rating_info"] = info
+        row["rating"] = info.get("rating")
 
 
 def persist_news(news: list[dict[str, Any]]) -> None:
@@ -573,8 +605,9 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
             else:
                 kept.append(row)
         kept.sort(key=lambda r: r.get("score") or 0, reverse=True)
-        top = kept[:TOP_N]
-        _log(run, f"Fetching 1-year split-adjusted history for top {len(top)}")
+        # Rate a wider shortlist so the top 50 is chosen by the combined rating, not only the old score.
+        top = kept[: max(TOP_N, 80)]
+        _log(run, f"Fetching 1-year split-adjusted history for {len(top)} candidates")
         refreshed = []
         for row in top:
             refreshed.append(
@@ -609,6 +642,8 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
                 if len(refreshed) >= TOP_N:
                     break
             refreshed.sort(key=lambda r: r.get("score") or 0, reverse=True)
+        _attach_ratings(run, refreshed)
+        refreshed.sort(key=lambda r: (r.get("rating") or 0, r.get("score") or 0), reverse=True)
         working = refreshed[:TOP_N]
     elif mode == "rankings":
         # refresh quotes/history for current top 50 and re-rank
@@ -629,6 +664,8 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
                 )
             )
         working.sort(key=lambda r: r.get("score") or 0, reverse=True)
+        _attach_ratings(run, working)
+        working.sort(key=lambda r: (r.get("rating") or 0, r.get("score") or 0), reverse=True)
     else:
         # hot
         tickers = [r.get("ticker") for r in latest_top if r.get("ticker")]
@@ -645,15 +682,15 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
                     run, row, ticker_map, rss_items, fetch_history=True, fetch_news=True, fetch_filing_flags=True
                 )
             )
+        _attach_ratings(run, working)
 
     prev = previous_rank_map()
     # If re-running the same date, compare against the snapshot before today if present
     history = ranking_history()
     today = last_completed_trading_day().isoformat()
-    if history and history[-1].get("as_of_date") == today and len(history) >= 2:
-        prev = {r["ticker"]: r["rank"] for r in history[-2].get("rankings") or [] if r.get("ticker")}
-    elif history and history[-1].get("as_of_date") == today:
-        prev = {}
+    if history and history[-1].get("as_of_date") == today:
+        # Same-day rerun: compare with the ranking that existed before this run.
+        prev = {r["ticker"]: r["rank"] for r in history[-1].get("rankings") or [] if r.get("ticker")}
 
     if mode in {"all", "daily", "rankings"}:
         ranked = apply_movements(working, prev or None)
@@ -682,12 +719,15 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
             {
                 "as_of_date": as_of_date,
                 "generated_at": to_iso(now_utc()),
+                "methodology": "combined_rating_1_10",
+                "methodology_note": "Ranked by the combined 1-10 rating. Earlier snapshots used the 0-100 research score.",
                 "rankings": [
                     {
                         "rank": r.get("rank"),
                         "ticker": r.get("ticker"),
                         "name": r.get("name"),
                         "score": r.get("score"),
+                        "rating": r.get("rating"),
                         "label": r.get("label"),
                         "price": r.get("price"),
                     }
@@ -707,23 +747,6 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
                 ],
             },
         )
-
-    for row in ranked:
-        bars = row.get("bars_full")
-        if not bars:
-            saved = read_json(DATA_DIR / "prices" / f"{row['ticker']}.json", {}) or {}
-            bars = saved.get("bars") or []
-        stats = _safe(run, f"stats:{row['ticker']}", lambda t=row["ticker"]: fetch_key_stats(t), {"ok": False})
-        metrics = compute_metrics(
-            bars or [],
-            quote=row,
-            fundamentals=row.get("fundamentals") or {},
-            stats=stats,
-        )
-        row["metrics"] = metrics
-        row["setup"] = build_setup(metrics, row)
-        row["chart"] = chart_series(bars or [])
-        row["key_stats_fetched_at"] = stats.get("fetched_at")
 
     hot = detect_hot(ranked)
     news_flat = []
