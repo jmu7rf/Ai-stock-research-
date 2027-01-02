@@ -66,6 +66,8 @@ from .market import assess_market_weather
 from .setup import build_setup, chart_series
 from .tradeplan import attach_plan_fields, first_level_hit, summarize_trade_plan_hits
 from .readypop import select_ready_pop
+from . import storage
+from .tiers import TIERS
 from .yahoo import (
     fetch_analyst_view,
     fetch_chart,
@@ -75,7 +77,7 @@ from .yahoo import (
     is_listed_exchange,
     normalize_quote,
     performance_from_bars,
-    screen_under_five,
+    screen_price_band,
     search_news,
 )
 
@@ -100,6 +102,19 @@ def _safe(run: dict[str, Any], label: str, fn, default):
         return default
 
 
+ACTIVE_TIER: dict[str, Any] = TIERS[0]
+
+
+def _exclusion(row: dict[str, Any]) -> str | None:
+    return exclusion_reason(
+        row,
+        price_min=ACTIVE_TIER["price_min"],
+        price_max=ACTIVE_TIER["price_max"],
+        max_inclusive=ACTIVE_TIER["max_inclusive"],
+        dollar_volume_min=ACTIVE_TIER["dollar_volume_min"],
+    )
+
+
 def screen_universe(run: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     listings_pack = _safe(run, "listings", load_listings, {"ok": False, "listings": {}, "errors": ["listings failed"]})
     if listings_pack.get("ok"):
@@ -107,13 +122,23 @@ def screen_universe(run: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dic
     else:
         _source(run, "Nasdaq Trader listings", "error", "; ".join(listings_pack.get("errors") or []), listings_pack.get("fetched_at"))
 
-    screen = _safe(run, "yahoo_screener", screen_under_five, {"ok": False, "quotes": [], "errors": ["screener failed"]})
+    screen = _safe(
+        run,
+        "yahoo_screener",
+        lambda: screen_price_band(
+            ACTIVE_TIER["price_min"],
+            ACTIVE_TIER["price_max"],
+            max_inclusive=ACTIVE_TIER["max_inclusive"],
+            cache_prefix=f"screener:{ACTIVE_TIER['id']}",
+        ),
+        {"ok": False, "quotes": [], "errors": ["screener failed"]},
+    )
     if screen.get("ok"):
         _source(
             run,
             "Yahoo Finance screener",
             "ok",
-            f"{len(screen.get('quotes') or [])} quotes under $5 with avg volume > 100k (includes OTC before filter). Delayed.",
+            f"{len(screen.get('quotes') or [])} quotes in {ACTIVE_TIER['label']} with avg volume > 100k (includes OTC before filter). Delayed.",
             screen.get("fetched_at"),
         )
     else:
@@ -140,7 +165,7 @@ def screen_universe(run: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dic
         }
         if listing and listing.get("financial_status") and listing.get("financial_status") not in {"N", ""}:
             row["delisting_flag"] = True
-        reason = exclusion_reason(row) if ok_common else why
+        reason = _exclusion(row) if ok_common else why
         if reason:
             exclusions.append({"ticker": ticker, "name": quote.get("name"), "reason": reason})
             continue
@@ -389,7 +414,7 @@ def evaluate_due(run: dict[str, Any], price_lookup: dict[str, dict[str, Any]]) -
 def evaluate_ready_pop_history(run: dict[str, Any], price_lookup: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Later check of stored Ready-to-pop picks. Does not edit the spotlight files."""
     as_of = last_completed_trading_day()
-    path = DATA_DIR / "evaluations" / "ready_to_pop.json"
+    path = storage.EVAL_DIR / "ready_to_pop.json"
     existing = read_json(path, {"records": []}) or {"records": []}
     done = {(rec.get("as_of_date"), rec.get("ticker"), rec.get("horizon_trading_days")) for rec in existing.get("records") or []}
     new_rows = []
@@ -456,7 +481,7 @@ def evaluate_ready_pop_history(run: dict[str, Any], price_lookup: dict[str, dict
 
 def evaluate_trade_plans(run: dict[str, Any]) -> dict[str, Any]:
     """Check stored entry/stop/target after 2 weeks. Does not edit forecast files."""
-    path = DATA_DIR / "evaluations" / "trade_plans.json"
+    path = storage.EVAL_DIR / "trade_plans.json"
     existing = read_json(path, {"records": []}) or {"records": []}
     done = {rec.get("forecast_id") for rec in existing.get("records") or []}
     new_rows = []
@@ -691,6 +716,80 @@ def persist_news(news: list[dict[str, Any]]) -> None:
 
 
 def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
+    """Run every price tier. Under-$5 keeps the original storage paths."""
+    import time
+
+    started = time.time()
+    tier_apps = {}
+    tier_runs = {}
+    last = None
+    for tier in TIERS:
+        storage.activate_tier(tier["id"], legacy=tier["legacy_paths"])
+        global ACTIVE_TIER
+        ACTIVE_TIER = tier
+        tier_started = time.time()
+        last = run_one_tier(mode=mode, force_hot=force_hot)
+        elapsed = round(time.time() - tier_started, 1)
+        if last.get("run", {}).get("skipped"):
+            return last
+        last["run"]["tier"] = tier["id"]
+        last["run"]["elapsed_seconds"] = elapsed
+        tier_apps[tier["id"]] = last.get("app") or {}
+        tier_runs[tier["id"]] = {"elapsed_seconds": elapsed, "top10": (last.get("run") or {}).get("top10")}
+        _log(last["run"], f"Tier {tier['label']} finished in {elapsed}s")
+    storage.activate_tier("under5", legacy=True)
+    under = tier_apps.get("under5") or {}
+    combined = dict(under)
+    combined["tiers"] = tier_apps
+    combined["tier_runs"] = tier_runs
+    combined["market_weather"] = under.get("market_weather")
+    write_json(DASHBOARD_DATA_DIR / "app.json", combined)
+    write_json(DATA_DIR / "latest" / "app.json", combined)
+    signals = _signals_payload(tier_apps, under)
+    save_latest("top50_signals.json", signals)
+    write_json(DASHBOARD_DATA_DIR / "top50_signals.json", signals)
+    for tier in TIERS:
+        if tier["legacy_paths"]:
+            continue
+        tier_signals = _signals_payload({tier["id"]: tier_apps.get(tier["id"]) or {}}, tier_apps.get(tier["id"]) or {}, only=tier["id"])
+        write_json(DATA_DIR / "tiers" / tier["id"] / "latest" / "top50_signals.json", tier_signals)
+    write_all_reports(combined)
+    if last:
+        last["app"] = combined
+        last["run"]["elapsed_seconds"] = round(time.time() - started, 1)
+        last["run"]["tier_runs"] = tier_runs
+    return last or {"run": {}, "app": combined}
+
+
+def _signals_payload(tier_apps: dict[str, Any], fallback: dict[str, Any], only: str | None = None) -> dict[str, Any]:
+    stocks = []
+    source = tier_apps if only is None else {only: tier_apps.get(only) or fallback}
+    for tier_id, app in source.items():
+        for row in app.get("top50") or []:
+            stocks.append(
+                {
+                    "tier": tier_id,
+                    "rank": row.get("rank"),
+                    "ticker": row.get("ticker"),
+                    "rating": row.get("rating"),
+                    "previous_rating": row.get("previous_rating"),
+                    "verdict": row.get("verdict"),
+                    "price": row.get("price"),
+                }
+            )
+    under_stocks = [row for row in stocks if row.get("tier") == "under5"] if only is None else stocks
+    base = fallback or {}
+    return {
+        "as_of_date": base.get("as_of_date"),
+        "generated_at": base.get("generated_at"),
+        "market_weather": (base.get("market_weather") or {}).get("verdict") if isinstance(base.get("market_weather"), dict) else base.get("market_weather"),
+        "research_only": True,
+        "stocks": under_stocks if only is None else stocks,
+        "tiers": {tier_id: [row for row in stocks if row.get("tier") == tier_id] for tier_id in source} if only is None else None,
+    }
+
+
+def run_one_tier(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
     ensure_dirs()
     run: dict[str, Any] = {
         "mode": mode,
@@ -717,7 +816,7 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
 
     _log(run, f"Starting mode={mode}")
 
-    latest_top = read_json(DATA_DIR / "latest" / "top50.json", []) or []
+    latest_top = read_json(storage.LATEST_DIR / "top50.json", []) or []
     previous_ratings = {row.get("ticker"): row.get("rating") for row in latest_top if row.get("ticker")}
     weather = _safe(run, "market_weather", assess_market_weather, {"verdict": "Mixed", "sentence": "Market weather inputs were unavailable, so this stays Mixed rather than guessed."})
     run["market_weather"] = weather
@@ -760,7 +859,7 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
         # drop newly evidenced exclusions
         kept = []
         for row in working:
-            reason = exclusion_reason(row)
+            reason = _exclusion(row)
             if reason:
                 exclusions.append({"ticker": row.get("ticker"), "name": row.get("name"), "reason": reason})
             else:
@@ -778,12 +877,12 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
             )
         # re-score after history
         for row in refreshed:
-            reason = exclusion_reason(row)
+            reason = _exclusion(row)
             row["score_info"] = score_candidate(row)
             row["score"] = row["score_info"]["score"]
             if reason:
                 exclusions.append({"ticker": row.get("ticker"), "name": row.get("name"), "reason": reason})
-        refreshed = [r for r in refreshed if not exclusion_reason(r)]
+        refreshed = [r for r in refreshed if not _exclusion(r)]
         refreshed.sort(key=lambda r: r.get("score") or 0, reverse=True)
         # if exclusions dropped names, fill from remaining kept
         if len(refreshed) < TOP_N:
@@ -794,8 +893,8 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
                 filled = enrich_candidate(
                     run, dict(row), ticker_map, rss_items, fetch_history=True, fetch_news=False, fetch_filing_flags=True
                 )
-                if exclusion_reason(filled):
-                    exclusions.append({"ticker": filled.get("ticker"), "name": filled.get("name"), "reason": exclusion_reason(filled)})
+                if _exclusion(filled):
+                    exclusions.append({"ticker": filled.get("ticker"), "name": filled.get("name"), "reason": _exclusion(filled)})
                     continue
                 filled["score_info"] = score_candidate(filled)
                 filled["score"] = filled["score_info"]["score"]
@@ -980,7 +1079,7 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
     run["ready_to_pop_validation"] = evaluate_ready_pop_history(run, price_lookup)
 
     # reload forecasts from disk so dashboard shows immutable stored set for the day
-    stored_today = read_json(DATA_DIR / "forecasts" / f"{as_of_date}.json", None)
+    stored_today = read_json(storage.FORECAST_DIR / f"{as_of_date}.json", None)
     if stored_today and stored_today.get("forecasts"):
         forecasts = stored_today["forecasts"]
 
@@ -1007,7 +1106,7 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
     write_json(DASHBOARD_DATA_DIR / "top50_signals.json", signals)
     save_latest("hot.json", hot)
     save_latest("run.json", run)
-    write_json(DATA_DIR / "snapshots" / f"{as_of_date}-{mode}.json", {"run": run, "top50": app["top50"], "hot": hot})
+    write_json(storage.SNAP_DIR / f"{as_of_date}-{mode}.json", {"run": run, "top50": app["top50"], "hot": hot})
     write_all_reports(app)
     run["finished_at"] = to_iso(now_utc())
     run["top10"] = [r.get("ticker") for r in app["top10"]]

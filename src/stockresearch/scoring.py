@@ -123,21 +123,32 @@ def score_candidate(row: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def exclusion_reason(row: dict[str, Any]) -> str | None:
+def exclusion_reason(
+    row: dict[str, Any],
+    *,
+    price_min: float = 0.0,
+    price_max: float = 5.0,
+    max_inclusive: bool = False,
+    dollar_volume_min: float = 50_000,
+) -> str | None:
     price = row.get("price")
     avg_vol = row.get("avg_volume")
     if not isinstance(price, (int, float)):
         return "price unavailable"
     if price <= 0:
         return "non-positive price"
-    if price >= 5:
-        return "price is not under $5"
+    too_low = price < price_min
+    too_high = price > price_max if max_inclusive else price >= price_max
+    if too_low or too_high:
+        if price_min == 0.0 and price_max == 5.0 and not max_inclusive:
+            return "price is not under $5"
+        return f"price is outside ${price_min:g}-${price_max:g}"
     if not isinstance(avg_vol, (int, float)):
         return "average volume unavailable"
     if avg_vol <= 100_000:
         return "average daily volume is not above 100,000"
     dollar = price * avg_vol
-    if dollar < 50_000:
+    if dollar < dollar_volume_min:
         return f"very low dollar volume (${dollar:,.0f})"
     if row.get("going_concern") is True:
         return "going-concern language in recent SEC filing"

@@ -1,0 +1,576 @@
+[
+  {
+    "ticker": "TGB",
+    "name": "Trekor Metals Limited",
+    "price": 7.190000057220459,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 22710212,
+    "avg_volume": 4135238,
+    "volume_ratio": 5.49187543739925,
+    "perf_1m": 0.12168490302277579,
+    "reasons": [
+      "unusual volume (5.5x average)",
+      "positive 1-month momentum (12.2%) with above-average volume"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "FNKO",
+    "name": "Funko, Inc.",
+    "price": 7.159999847412109,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 2860658,
+    "avg_volume": 1115864,
+    "volume_ratio": 2.563626033280041,
+    "perf_1m": 0.20741990804038335,
+    "reasons": [
+      "unusual volume (2.6x average)",
+      "positive 1-month momentum (20.7%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "BB",
+    "name": "BlackBerry Limited",
+    "price": 14.34000015258789,
+    "price_timestamp": "2026-12-31T21:00:02Z",
+    "volume": 36195652,
+    "avg_volume": 15366872,
+    "volume_ratio": 2.3554339490821556,
+    "perf_1m": 0.4282868732144134,
+    "reasons": [
+      "unusual volume (2.4x average)",
+      "positive 1-month momentum (42.8%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "SGHT",
+    "name": "Sight Sciences, Inc.",
+    "price": 15.5,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 676917,
+    "avg_volume": 476187,
+    "volume_ratio": 1.4215360772133636,
+    "perf_1m": 0.33505602569811477,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "positive 1-month momentum (33.5%)"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "UBS Adjusts Price Target on Sight Sciences to $13.50 From $8, Maintains Buy Rating"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "DHC",
+    "name": "Diversified Healthcare Trust",
+    "price": 8.0600004196167,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 2287646,
+    "avg_volume": 1663270,
+    "volume_ratio": 1.3753906461368268,
+    "perf_1m": 0.11634358086356,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "positive 1-month momentum (11.6%) with above-average volume"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "Ladenburg Thalmann Initiates Coverage on Diversified Healthcare Trust With Buy Rating"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "AVAH",
+    "name": "Aveanna Healthcare Holdings Inc.",
+    "price": 12.84000015258789,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 2918620,
+    "avg_volume": 2333712,
+    "volume_ratio": 1.2506341827954777,
+    "perf_1m": 0.09090906144514466,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "positive 1-month momentum (9.1%) with above-average volume"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "RBC Raises Price Target on Aveanna Healthcare Holdings to $17 From $16, Keeps Outperform Rating"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "APEI",
+    "name": "American Public Education, Inc.",
+    "price": 48.59000015258789,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 306096,
+    "avg_volume": 251827,
+    "volume_ratio": 1.2155011178308919,
+    "perf_1m": 0.12424800509520684,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "positive 1-month momentum (12.4%) with above-average volume"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "B. Riley Adjusts Price Target on American Public Education to $68 From $65, Keeps Buy Rating"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "PUBM",
+    "name": "PubMatic, Inc.",
+    "price": 24.25,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 692174,
+    "avg_volume": 673816,
+    "volume_ratio": 1.0272448264808196,
+    "perf_1m": 0.17661325967259867,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "positive 1-month momentum (17.7%)"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "B. Riley Adjusts PubMatic Price Target to $28 From $24, Maintains Buy Rating"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "PD",
+    "name": "PagerDuty, Inc.",
+    "price": 17.100000381469727,
+    "price_timestamp": "2026-12-31T21:00:03Z",
+    "volume": 1536587,
+    "avg_volume": 1597846,
+    "volume_ratio": 0.9616615118102746,
+    "perf_1m": 0.16247453005607349,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "positive 1-month momentum (16.2%)"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "PagerDuty (PD) Upgraded to Buy: Here's What You Should Know"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "PAYS",
+    "name": "Paysign, Inc.",
+    "price": 14.15999984741211,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 866319,
+    "avg_volume": 1114558,
+    "volume_ratio": 0.7772758349049579,
+    "perf_1m": 0.23776226982498483,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "positive 1-month momentum (23.8%)"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "Paysign Enters Partnership With Phluence to Reduce Drugmakers' Copay Assistance Costs",
+      "All You Need to Know About Paysign (PAYS) Rating Upgrade to Buy"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "OOMA",
+    "name": "Ooma, Inc.",
+    "price": 25.229999542236328,
+    "price_timestamp": "2026-12-31T21:00:03Z",
+    "volume": 269530,
+    "avg_volume": 348788,
+    "volume_ratio": 0.7727616775806507,
+    "perf_1m": 0.3970099827419795,
+    "reasons": [
+      "breaking/positive catalyst news or filing",
+      "positive 1-month momentum (39.7%)"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "Ooma (OOMA) Upgraded to Buy: Here's Why"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "VNT",
+    "name": "Vontier Corporation",
+    "price": 43.349998474121094,
+    "price_timestamp": "2026-12-31T21:01:48Z",
+    "volume": 5323043,
+    "avg_volume": 1689537,
+    "volume_ratio": 3.150592736353214,
+    "perf_1m": -0.06351268920411857,
+    "reasons": [
+      "unusual volume (3.2x average)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "EGG",
+    "name": "Enigmatig Limited",
+    "price": 13.739999771118164,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 587985,
+    "avg_volume": 348382,
+    "volume_ratio": 1.687759413517346,
+    "perf_1m": 0.22678571474187237,
+    "reasons": [
+      "positive 1-month momentum (22.7%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "NLST",
+    "name": "Netlist, Inc.",
+    "price": 6.480000019073486,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 3343651,
+    "avg_volume": 2231929,
+    "volume_ratio": 1.4980991778860349,
+    "perf_1m": 0.0964467320436515,
+    "reasons": [
+      "positive 1-month momentum (9.6%) with above-average volume"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "EE",
+    "name": "Excelerate Energy, Inc.",
+    "price": 42.45000076293945,
+    "price_timestamp": "2026-12-31T21:00:02Z",
+    "volume": 498673,
+    "avg_volume": 344006,
+    "volume_ratio": 1.4496055301361024,
+    "perf_1m": 0.08651141782739757,
+    "reasons": [
+      "positive 1-month momentum (8.7%) with above-average volume"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "WEN",
+    "name": "The Wendy's Company",
+    "price": 10.199999809265137,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 9428092,
+    "avg_volume": 6693109,
+    "volume_ratio": 1.40862669351418,
+    "perf_1m": 0.10990209738831247,
+    "reasons": [
+      "positive 1-month momentum (11.0%) with above-average volume"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "NTCT",
+    "name": "NetScout Systems, Inc.",
+    "price": 40.86000061035156,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 770508,
+    "avg_volume": 581301,
+    "volume_ratio": 1.3254888603322548,
+    "perf_1m": 0.20887578498966253,
+    "reasons": [
+      "positive 1-month momentum (20.9%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "SAIL",
+    "name": "SailPoint, Inc.",
+    "price": 29.450000762939453,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 7597040,
+    "avg_volume": 5789837,
+    "volume_ratio": 1.3121336576487386,
+    "perf_1m": 0.25747227442365217,
+    "reasons": [
+      "positive 1-month momentum (25.7%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "AVPT",
+    "name": "AvePoint, Inc.",
+    "price": 22.170000076293945,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 3811256,
+    "avg_volume": 2956295,
+    "volume_ratio": 1.2892001643949607,
+    "perf_1m": 0.2194719309208275,
+    "reasons": [
+      "positive 1-month momentum (21.9%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "VGNT",
+    "name": "Versigent PLC",
+    "price": 46.29999923706055,
+    "price_timestamp": "2026-12-31T21:00:02Z",
+    "volume": 955026,
+    "avg_volume": 758300,
+    "volume_ratio": 1.259430304628775,
+    "perf_1m": 0.010993995059340955,
+    "reasons": [
+      "breaking/positive catalyst news or filing"
+    ],
+    "flag": "Further research",
+    "headlines": [
+      "RBC Trims Price Target on Versigent to $52 From $53, Keeps Outperform Rating"
+    ],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "OSPN",
+    "name": "OneSpan Inc.",
+    "price": 29.18000030517578,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 881245,
+    "avg_volume": 716183,
+    "volume_ratio": 1.2304746133320674,
+    "perf_1m": 0.2291491401223964,
+    "reasons": [
+      "positive 1-month momentum (22.9%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "TLS",
+    "name": "Telos Corporation",
+    "price": 12.25,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 1503871,
+    "avg_volume": 1239862,
+    "volume_ratio": 1.2129341813847025,
+    "perf_1m": 0.3826185637341324,
+    "reasons": [
+      "positive 1-month momentum (38.3%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "S",
+    "name": "SentinelOne, Inc.",
+    "price": 39.290000915527344,
+    "price_timestamp": "2026-12-31T21:00:03Z",
+    "volume": 15143889,
+    "avg_volume": 12519753,
+    "volume_ratio": 1.209599662229758,
+    "perf_1m": 0.5128995746766669,
+    "reasons": [
+      "positive 1-month momentum (51.3%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "CRTO",
+    "name": "Criteo S.A.",
+    "price": 26.549999237060547,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 1397849,
+    "avg_volume": 1281087,
+    "volume_ratio": 1.0911429122300047,
+    "perf_1m": 0.26972737593522567,
+    "reasons": [
+      "positive 1-month momentum (27.0%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "ALLT",
+    "name": "Allot Ltd.",
+    "price": 10.649999618530273,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 463241,
+    "avg_volume": 501816,
+    "volume_ratio": 0.923129194764615,
+    "perf_1m": 0.24999988806640072,
+    "reasons": [
+      "positive 1-month momentum (25.0%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "EXTR",
+    "name": "Extreme Networks, Inc.",
+    "price": 34.4900016784668,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 1225620,
+    "avg_volume": 1659946,
+    "volume_ratio": 0.73834931979715,
+    "perf_1m": 0.24963772470173318,
+    "reasons": [
+      "positive 1-month momentum (25.0%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "MGNI",
+    "name": "Magnite, Inc.",
+    "price": 32.310001373291016,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 2018730,
+    "avg_volume": 2896530,
+    "volume_ratio": 0.6969477271079533,
+    "perf_1m": 0.15310495522631906,
+    "reasons": [
+      "positive 1-month momentum (15.3%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "RELY",
+    "name": "Remitly Global, Inc.",
+    "price": 26.979999542236328,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 2313366,
+    "avg_volume": 3438638,
+    "volume_ratio": 0.6727564809090111,
+    "perf_1m": 0.1559554141324564,
+    "reasons": [
+      "positive 1-month momentum (15.6%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "RLAY",
+    "name": "Relay Therapeutics, Inc.",
+    "price": 24.719999313354492,
+    "price_timestamp": "2026-12-31T21:00:00Z",
+    "volume": 1869248,
+    "avg_volume": 3084458,
+    "volume_ratio": 0.6060215441416288,
+    "perf_1m": 0.2895148260288116,
+    "reasons": [
+      "positive 1-month momentum (29.0%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "GRND",
+    "name": "Grindr Inc.",
+    "price": 17.3799991607666,
+    "price_timestamp": "2026-12-31T21:00:02Z",
+    "volume": 931263,
+    "avg_volume": 1865038,
+    "volume_ratio": 0.49932655527662173,
+    "perf_1m": 0.16331992295281572,
+    "reasons": [
+      "positive 1-month momentum (16.3%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "LIFE",
+    "name": "Ethos Technologies Inc.",
+    "price": 45.310001373291016,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 729053,
+    "avg_volume": 1637680,
+    "volume_ratio": 0.4451742709198378,
+    "perf_1m": 0.33303910373136625,
+    "reasons": [
+      "positive 1-month momentum (33.3%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  },
+  {
+    "ticker": "BLZE",
+    "name": "Backblaze, Inc.",
+    "price": 10.279999732971191,
+    "price_timestamp": "2026-12-31T21:00:01Z",
+    "volume": 767055,
+    "avg_volume": 1966050,
+    "volume_ratio": 0.39015030136568246,
+    "perf_1m": 0.23557693630280618,
+    "reasons": [
+      "positive 1-month momentum (23.6%)"
+    ],
+    "flag": "Further research",
+    "headlines": [],
+    "source": "Yahoo Finance",
+    "delayed": true
+  }
+]

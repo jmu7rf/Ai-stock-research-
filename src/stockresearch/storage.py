@@ -20,10 +20,34 @@ NEWS_DIR = DATA_DIR / "news"
 LATEST_DIR = DATA_DIR / "latest"
 RUN_DIR = DATA_DIR / "runs"
 MANIFEST_PATH = FORECAST_DIR / "manifest.json"
+ACTIVE_TIER = "under5"
+
+
+def activate_tier(tier_id: str, *, legacy: bool) -> None:
+    """Point storage at the Under-$5 paths, or at a new tier folder."""
+    global FORECAST_DIR, READY_POP_DIR, EVAL_DIR, RANK_DIR, SNAP_DIR, LATEST_DIR, MANIFEST_PATH, ACTIVE_TIER
+    ACTIVE_TIER = tier_id
+    if legacy:
+        FORECAST_DIR = DATA_DIR / "forecasts"
+        READY_POP_DIR = DATA_DIR / "ready_to_pop"
+        EVAL_DIR = DATA_DIR / "evaluations"
+        RANK_DIR = DATA_DIR / "rankings"
+        SNAP_DIR = DATA_DIR / "snapshots"
+        LATEST_DIR = DATA_DIR / "latest"
+    else:
+        root = DATA_DIR / "tiers" / tier_id
+        FORECAST_DIR = root / "forecasts"
+        READY_POP_DIR = root / "ready_to_pop"
+        EVAL_DIR = root / "evaluations"
+        RANK_DIR = root / "rankings"
+        SNAP_DIR = root / "snapshots"
+        LATEST_DIR = root / "latest"
+    MANIFEST_PATH = FORECAST_DIR / "manifest.json"
+    ensure_dirs()
 
 
 def ensure_dirs() -> None:
-    for path in (FORECAST_DIR, READY_POP_DIR, EVAL_DIR, RANK_DIR, SNAP_DIR, NEWS_DIR, LATEST_DIR, RUN_DIR, DATA_DIR / "prices"):
+    for path in (FORECAST_DIR, READY_POP_DIR, EVAL_DIR, RANK_DIR, SNAP_DIR, NEWS_DIR, LATEST_DIR, RUN_DIR, DATA_DIR / "prices", DATA_DIR / "tiers"):
         path.mkdir(parents=True, exist_ok=True)
 
 
@@ -82,6 +106,8 @@ def verify_forecast_immutability() -> list[str]:
     problems = []
     for rel, expected in (manifest.get("files") or {}).items():
         path = DATA_DIR / rel
+        if not path.exists() and ACTIVE_TIER != "under5":
+            path = FORECAST_DIR / Path(rel).name
         if not path.exists():
             problems.append(f"missing immutable forecast file {rel}")
             continue
@@ -98,7 +124,7 @@ def store_forecasts_append_only(as_of_date: str, forecasts: list[dict[str, Any]]
     if problems:
         raise RuntimeError("Forecast immutability check failed: " + "; ".join(problems))
     path = FORECAST_DIR / f"{as_of_date}.json"
-    rel = f"forecasts/{as_of_date}.json"
+    rel = f"forecasts/{as_of_date}.json" if ACTIVE_TIER == "under5" else f"tiers/{ACTIVE_TIER}/forecasts/{as_of_date}.json"
     manifest = load_manifest()
     if path.exists():
         existing = read_json(path, {})
@@ -216,7 +242,11 @@ def previous_rank_map() -> dict[str, int]:
 
 
 def save_ranking_snapshot(as_of_date: str, payload: dict[str, Any]) -> None:
-    write_json(RANK_DIR / f"{as_of_date}.json", payload)
+    path = RANK_DIR / f"{as_of_date}.json"
+    # Under-$5 ranking history that already exists stays untouched.
+    if ACTIVE_TIER == "under5" and path.exists():
+        return
+    write_json(path, payload)
 
 
 def save_latest(name: str, payload: Any) -> Path:

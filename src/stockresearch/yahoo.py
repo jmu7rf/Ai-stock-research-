@@ -119,11 +119,28 @@ def _ts_iso(epoch: Any) -> str | None:
 
 def screen_under_five() -> dict[str, Any]:
     """US equities with price < $5 and 3-month avg volume > 100k. Includes OTC; caller filters."""
+    return screen_price_band(0.0, PRICE_MAX, max_inclusive=False, cache_prefix="screener")
+
+
+def screen_price_band(
+    price_min: float,
+    price_max: float,
+    *,
+    max_inclusive: bool = False,
+    cache_prefix: str = "screener",
+) -> dict[str, Any]:
+    """US equities in a price band with 3-month avg volume > 100k. Includes OTC; caller filters."""
     quotes: list[dict[str, Any]] = []
     errors: list[str] = []
     fetched_at = None
     offset = 0
     total = None
+    price_ops = []
+    if price_min > 0:
+        price_ops.append({"operator": "gte", "operands": ["intradayprice", price_min]})
+    price_ops.append(
+        {"operator": "lte" if max_inclusive else "lt", "operands": ["intradayprice", price_max]}
+    )
     while True:
         payload = {
             "size": 250,
@@ -135,7 +152,7 @@ def screen_under_five() -> dict[str, Any]:
                 "operator": "AND",
                 "operands": [
                     {"operator": "eq", "operands": ["region", "us"]},
-                    {"operator": "lt", "operands": ["intradayprice", PRICE_MAX]},
+                    *price_ops,
                     {"operator": "gt", "operands": ["avgdailyvol3m", AVG_VOLUME_MIN]},
                 ],
             },
@@ -143,7 +160,7 @@ def screen_under_five() -> dict[str, Any]:
         result = _yahoo_post(
             "https://query1.finance.yahoo.com/v1/finance/screener?lang=en-US&region=US",
             payload,
-            cache_key=f"screener:{offset}",
+            cache_key=f"{cache_prefix}:{price_min}:{price_max}:{offset}",
         )
         fetched_at = result.get("fetched_at")
         if not result["ok"]:
