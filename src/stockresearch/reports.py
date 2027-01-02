@@ -130,6 +130,64 @@ def write_excel(app: dict[str, Any], path: Path) -> None:
             ("score", "Score"),
             ("confidence", "Confidence"),
             ("direction", "Direction"),
+            ("trend_label", "Trend"),
+            ("rsi14", "RSI 14"),
+            ("relative_volume", "Relative volume"),
+            ("signals_label", "Bullish signals"),
+            ("cash_runway_months", "Cash runway months"),
+            ("setup_summary", "Setup summary"),
+        ],
+    )
+    metric_rows = []
+    for row in top50:
+        m = row.get("metrics") or {}
+        metric_rows.append(
+            {
+                "ticker": row.get("ticker"),
+                "rsi14": m.get("rsi14"),
+                "relative_volume": m.get("relative_volume"),
+                "volume_trend": m.get("volume_trend"),
+                "cross": m.get("cross"),
+                "atr_pct": m.get("atr_pct"),
+                "hist_vol_30": m.get("hist_vol_30"),
+                "max_drawdown_3m": m.get("max_drawdown_3m"),
+                "beta": m.get("beta"),
+                "market_cap": m.get("market_cap"),
+                "float_shares": m.get("float_shares"),
+                "short_percent_float": m.get("short_percent_float"),
+                "short_ratio": m.get("short_ratio"),
+                "avg_dollar_volume": m.get("avg_dollar_volume"),
+                "revenue_growth": m.get("revenue_growth"),
+                "cash_runway_months": m.get("cash_runway_months"),
+                "dilution": m.get("dilution"),
+                "signals": row.get("signals_label"),
+                "setup_summary": row.get("setup_summary"),
+            }
+        )
+    _sheet(
+        wb,
+        "Metrics",
+        metric_rows,
+        [
+            ("ticker", "Ticker"),
+            ("rsi14", "RSI 14"),
+            ("relative_volume", "Relative volume"),
+            ("volume_trend", "Volume trend"),
+            ("cross", "50/200 cross"),
+            ("atr_pct", "ATR %"),
+            ("hist_vol_30", "30-day volatility"),
+            ("max_drawdown_3m", "Max drawdown 3m"),
+            ("beta", "Beta"),
+            ("market_cap", "Market cap"),
+            ("float_shares", "Float"),
+            ("short_percent_float", "Short % float"),
+            ("short_ratio", "Days to cover"),
+            ("avg_dollar_volume", "Avg dollar volume"),
+            ("revenue_growth", "Revenue growth"),
+            ("cash_runway_months", "Cash runway months"),
+            ("dilution", "Dilution"),
+            ("signals", "Signals"),
+            ("setup_summary", "Setup summary"),
         ],
     )
     _sheet(
@@ -322,6 +380,23 @@ def write_dashboard_md(app: dict[str, Any]) -> None:
         )
     if not app.get("top10"):
         lines.append("|  |  |  | No ranking data yet |  |  |  |  |  |  |  |")
+
+    lines += ["", "## Beginner metrics for the top 10", ""]
+    lines.append("These are research signals, not guarantees. Missing values stay n/a.")
+    lines += ["", "| Ticker | Trend | RSI | Rel. volume | Signals | Setup |", "| --- | --- | ---: | ---: | --- | --- |"]
+    for row in app.get("top10") or []:
+        rsi = row.get("rsi14")
+        rel = row.get("relative_volume")
+        lines.append(
+            "| {ticker} | {trend} | {rsi} | {rel} | {signals} | {setup} |".format(
+                ticker=markdown_ticker(row.get("ticker")),
+                trend=row.get("trend_label") or "n/a",
+                rsi=f"{rsi:.0f}" if isinstance(rsi, (int, float)) else "n/a",
+                rel=f"{rel:.1f}x" if isinstance(rel, (int, float)) else "n/a",
+                signals=row.get("signals_label") or "n/a",
+                setup=(row.get("setup_summary") or "n/a").replace("|", "/"),
+            )
+        )
 
     lines += ["", "## Near-term hot stocks", ""]
     hot = app.get("hot") or []

@@ -129,6 +129,30 @@ td.num, th.num { text-align: right; }
 .sources { padding-left: 18px; color: var(--muted); }
 .empty { color: var(--muted); padding: 12px 0; }
 footer { padding: 10px 0 40px; }
+.badge { display: inline-flex; gap: 4px; align-items: center; border-radius: 999px; padding: 2px 8px; font-size: 12px; border: 1px solid var(--line); }
+.tone-up { color: #9be7c4; }
+.tone-down { color: #ffb3bb; }
+.tone-neutral { color: #f5c451; }
+.tone-na { color: var(--muted); }
+.detail-btn, .metric-toggle { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.detail-btn { min-height: 36px; padding: 6px 10px; }
+.chart-box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; overflow-x: auto; }
+.chart-box svg { width: 100%; height: auto; }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+.metric { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+.metric-toggle { width: 100%; text-align: left; display: grid; gap: 4px; padding: 8px; min-height: 44px; }
+.metric-label { color: var(--muted); font-size: 13px; }
+.metric-help { margin: 6px 8px 4px; color: var(--muted); }
+.learn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.learn-grid article { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.learn-grid h3 { margin: 0 0 6px; font-size: 16px; }
+.learn-grid p { margin: 0; color: var(--muted); line-height: 1.45; }
+.spark { display: block; }
+.mobile-cards { display: none; }
+.rank-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+.rank-card-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rank-card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.badge { white-space: nowrap; }
 
 @media (max-width: 760px) {
   .top .wrap { flex-direction: column; align-items: stretch; }
@@ -137,4 +161,6 @@ footer { padding: 10px 0 40px; }
   table { min-width: 640px; }
   .news-toolbar { width: 100%; }
   .news-bulk { flex: 1 1 140px; }
+  .desktop-only { display: none; }
+  .mobile-cards { display: block; }
 }

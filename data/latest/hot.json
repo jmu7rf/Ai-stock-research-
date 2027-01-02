@@ -5,12 +5,12 @@
     "price": 3.0999999046325684,
     "price_timestamp": "2026-12-31T21:00:00Z",
     "volume": 5819369,
-    "avg_volume": 914680,
-    "volume_ratio": 6.362191148817073,
+    "avg_volume": 929345,
+    "volume_ratio": 6.261796211310116,
     "perf_1m": 1.3308269207551344,
     "reasons": [
       "breaking/positive catalyst news or filing",
-      "unusual volume (6.4x average)",
+      "unusual volume (6.3x average)",
       "positive 1-month momentum (133.1%)"
     ],
     "flag": "Further research",
@@ -26,12 +26,12 @@
     "price": 4.110000133514404,
     "price_timestamp": "2026-12-31T21:00:01Z",
     "volume": 3057431,
-    "avg_volume": 1151293,
-    "volume_ratio": 2.6556497781190367,
+    "avg_volume": 1159422,
+    "volume_ratio": 2.637030347880237,
     "perf_1m": 0.177650464837666,
     "reasons": [
       "breaking/positive catalyst news or filing",
-      "unusual volume (2.7x average)",
+      "unusual volume (2.6x average)",
       "positive 1-month momentum (17.8%)"
     ],
     "flag": "Further research",
@@ -43,31 +43,13 @@
     "delayed": true
   },
   {
-    "ticker": "TMDE",
-    "name": "TMD Energy Limited",
-    "price": 0.6859999895095825,
-    "price_timestamp": "2026-12-31T21:00:00Z",
-    "volume": 2453438,
-    "avg_volume": 687815,
-    "volume_ratio": 3.567002755101299,
-    "perf_1m": 0.5043859411204143,
-    "reasons": [
-      "unusual volume (3.6x average)",
-      "positive 1-month momentum (50.4%)"
-    ],
-    "flag": "Further research",
-    "headlines": [],
-    "source": "Yahoo Finance",
-    "delayed": true
-  },
-  {
     "ticker": "TMCI",
     "name": "Treace Medical Concepts, Inc.",
     "price": 4.940000057220459,
     "price_timestamp": "2026-12-31T21:00:00Z",
     "volume": 724627,
-    "avg_volume": 424128,
-    "volume_ratio": 1.7085101667421156,
+    "avg_volume": 428474,
+    "volume_ratio": 1.691180795100753,
     "perf_1m": 0.12018145762961097,
     "reasons": [
       "breaking/positive catalyst news or filing",
@@ -87,8 +69,8 @@
     "price": 4.170000076293945,
     "price_timestamp": "2026-12-31T21:00:03Z",
     "volume": 2230955,
-    "avg_volume": 1300073,
-    "volume_ratio": 1.7160228694850213,
+    "avg_volume": 1307511,
+    "volume_ratio": 1.7062609798311448,
     "perf_1m": -0.23765992024876426,
     "reasons": [
       "breaking/positive catalyst news or filing"
@@ -106,8 +88,8 @@
     "price": 1.2000000476837158,
     "price_timestamp": "2026-12-31T21:00:00Z",
     "volume": 24268590,
-    "avg_volume": 14989958,
-    "volume_ratio": 1.6189898597447705,
+    "avg_volume": 15194700,
+    "volume_ratio": 1.5971746727477345,
     "perf_1m": 0.6000000635782878,
     "reasons": [
       "positive 1-month momentum (60.0%)"
@@ -123,8 +105,8 @@
     "price": 0.8320000171661377,
     "price_timestamp": "2026-12-31T21:00:01Z",
     "volume": 31471340,
-    "avg_volume": 19964971,
-    "volume_ratio": 1.5763278594293977,
+    "avg_volume": 19987222,
+    "volume_ratio": 1.5745729946863052,
     "perf_1m": -0.28275858525288555,
     "reasons": [
       "breaking/positive catalyst news or filing"
@@ -142,8 +124,8 @@
     "price": 2.0999999046325684,
     "price_timestamp": "2026-12-31T21:00:00Z",
     "volume": 5974035,
-    "avg_volume": 4334506,
-    "volume_ratio": 1.378250485753163,
+    "avg_volume": 4360729,
+    "volume_ratio": 1.369962453525546,
     "perf_1m": -0.17322837158606175,
     "reasons": [
       "breaking/positive catalyst news or filing"
@@ -163,8 +145,8 @@
     "price": 2.880000114440918,
     "price_timestamp": "2026-12-31T21:00:00Z",
     "volume": 818520,
-    "avg_volume": 923565,
-    "volume_ratio": 0.8862613892904126,
+    "avg_volume": 933129,
+    "volume_ratio": 0.8771777535581897,
     "perf_1m": 1.1254613091520005,
     "reasons": [
       "positive 1-month momentum (112.5%)"
@@ -180,8 +162,8 @@
     "price": 3.430000066757202,
     "price_timestamp": "2026-12-31T21:00:00Z",
     "volume": 2431484,
-    "avg_volume": 3003822,
-    "volume_ratio": 0.8094634102819674,
+    "avg_volume": 3001250,
+    "volume_ratio": 0.81015710120783,
     "perf_1m": 0.3091603880071445,
     "reasons": [
       "positive 1-month momentum (30.9%)"
@@ -197,8 +179,8 @@
     "price": 2.869999885559082,
     "price_timestamp": "2026-12-31T21:00:02Z",
     "volume": 547697,
-    "avg_volume": 849128,
-    "volume_ratio": 0.6450111172873819,
+    "avg_volume": 848732,
+    "volume_ratio": 0.6453120655283411,
     "perf_1m": 0.2425387458170971,
     "reasons": [
       "positive 1-month momentum (24.3%)"

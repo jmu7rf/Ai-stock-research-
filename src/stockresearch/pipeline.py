@@ -56,8 +56,11 @@ from .timeutil import (
     to_iso,
 )
 from .universe import is_common_stock, load_listings
+from .indicators import compute_metrics
+from .setup import build_setup, chart_series
 from .yahoo import (
     fetch_chart,
+    fetch_key_stats,
     fetch_quotes,
     is_listed_exchange,
     normalize_quote,
@@ -172,6 +175,7 @@ def enrich_candidate(
             row["avg_volume"] = perf.get("avg_volume_calc")
         row["history_source"] = "Yahoo Finance chart (split-adjusted)"
         row["history_fetched_at"] = chart.get("fetched_at")
+        row["bars_full"] = chart.get("bars") or []
         # persist compact price snapshot
         write_json(
             DATA_DIR / "prices" / f"{ticker}.json",
@@ -431,6 +435,17 @@ def build_app_payload(
                 "source_url": row.get("source_url"),
                 "history_30d": row.get("price_history"),
                 "fetched_at": row.get("fetched_at"),
+                "metrics": row.get("metrics"),
+                "setup": row.get("setup"),
+                "chart": row.get("chart"),
+                "sparkline": [p.get("close") for p in (row.get("chart") or [])[-60:]],
+                "trend_label": ((row.get("setup") or {}).get("badges") or {}).get("trend", {}).get("text"),
+                "rsi14": (row.get("metrics") or {}).get("rsi14"),
+                "relative_volume": (row.get("metrics") or {}).get("relative_volume"),
+                "signals_label": ((row.get("setup") or {}).get("checklist") or {}).get("label"),
+                "setup_summary": (row.get("setup") or {}).get("summary"),
+                "cash_runway_months": (row.get("metrics") or {}).get("cash_runway_months"),
+                "ma50_above": ((row.get("metrics") or {}).get("ma50") or {}).get("above"),
             }
         )
     return {
@@ -692,6 +707,23 @@ def run_pipeline(mode: str = "all", force_hot: bool = False) -> dict[str, Any]:
                 ],
             },
         )
+
+    for row in ranked:
+        bars = row.get("bars_full")
+        if not bars:
+            saved = read_json(DATA_DIR / "prices" / f"{row['ticker']}.json", {}) or {}
+            bars = saved.get("bars") or []
+        stats = _safe(run, f"stats:{row['ticker']}", lambda t=row["ticker"]: fetch_key_stats(t), {"ok": False})
+        metrics = compute_metrics(
+            bars or [],
+            quote=row,
+            fundamentals=row.get("fundamentals") or {},
+            stats=stats,
+        )
+        row["metrics"] = metrics
+        row["setup"] = build_setup(metrics, row)
+        row["chart"] = chart_series(bars or [])
+        row["key_stats_fetched_at"] = stats.get("fetched_at")
 
     hot = detect_hot(ranked)
     news_flat = []

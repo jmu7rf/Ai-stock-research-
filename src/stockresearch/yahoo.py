@@ -405,6 +405,89 @@ def performance_from_bars(bars: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _raw_num(node: Any) -> float | None:
+    if isinstance(node, dict) and isinstance(node.get("raw"), (int, float)):
+        return float(node["raw"])
+    if isinstance(node, (int, float)):
+        return float(node)
+    return None
+
+
+def fetch_key_stats(ticker: str) -> dict[str, Any]:
+    """Float, short interest, and beta from Yahoo quoteSummary. Missing stays missing."""
+    crumb = _ensure_crumb()
+    url = (
+        "https://query2.finance.yahoo.com/v10/finance/quoteSummary/"
+        f"{ticker}?modules=defaultKeyStatistics,summaryDetail"
+    )
+    if crumb:
+        url += f"&crumb={crumb}"
+    try:
+        resp = _SESSION.get(url, timeout=HTTP_TIMEOUT, headers={"User-Agent": HTTP_USER_AGENT, "Accept": "application/json"})
+        if resp.status_code in {401, 403}:
+            global _CRUMB
+            _CRUMB = None
+            crumb = _ensure_crumb()
+            if crumb:
+                url = (
+                    "https://query2.finance.yahoo.com/v10/finance/quoteSummary/"
+                    f"{ticker}?modules=defaultKeyStatistics,summaryDetail&crumb={crumb}"
+                )
+                resp = _SESSION.get(url, timeout=HTTP_TIMEOUT, headers={"User-Agent": HTTP_USER_AGENT, "Accept": "application/json"})
+        ok = 200 <= resp.status_code < 300
+        body = resp.json() if ok else None
+        result = {
+            "ok": ok and isinstance(body, dict),
+            "body": body,
+            "error": None if ok else f"HTTP {resp.status_code}",
+            "fetched_at": to_iso(datetime.now(timezone.utc)),
+        }
+    except (requests.RequestException, ValueError) as exc:
+        result = {"ok": False, "body": None, "error": str(exc), "fetched_at": to_iso(datetime.now(timezone.utc))}
+    empty = {
+        "ok": False,
+        "beta": None,
+        "float_shares": None,
+        "short_percent_float": None,
+        "short_ratio": None,
+        "market_cap": None,
+        "beta_reason": result.get("error") or "Yahoo key statistics unavailable",
+        "float_reason": result.get("error") or "Yahoo key statistics unavailable",
+        "short_reason": result.get("error") or "Yahoo key statistics unavailable",
+        "fetched_at": result.get("fetched_at"),
+        "source": "Yahoo Finance quoteSummary",
+    }
+    if not result["ok"]:
+        return empty
+    block = (((result["body"] or {}).get("quoteSummary") or {}).get("result") or [None])[0]
+    if not block:
+        empty["beta_reason"] = empty["float_reason"] = empty["short_reason"] = "Yahoo key statistics empty"
+        return empty
+    stats = block.get("defaultKeyStatistics") or {}
+    detail = block.get("summaryDetail") or {}
+    beta = _raw_num(stats.get("beta"))
+    if beta is None:
+        beta = _raw_num(detail.get("beta"))
+    float_shares = _raw_num(stats.get("floatShares"))
+    short_pct = _raw_num(stats.get("shortPercentOfFloat"))
+    short_ratio = _raw_num(stats.get("shortRatio"))
+    return {
+        "ok": True,
+        "beta": beta,
+        "float_shares": float_shares,
+        "short_percent_float": short_pct,
+        "short_ratio": short_ratio,
+        "shares_short": _raw_num(stats.get("sharesShort")),
+        "market_cap": _raw_num(detail.get("marketCap")),
+        "beta_reason": None if beta is not None else "beta not reported",
+        "float_reason": None if float_shares is not None else "float not reported",
+        "short_reason": None if short_pct is not None else "short interest not reported",
+        "fetched_at": result.get("fetched_at"),
+        "source": "Yahoo Finance quoteSummary",
+        "delayed": True,
+    }
+
+
 def search_news(ticker: str, count: int = 8) -> dict[str, Any]:
     url = qs(
         "https://query1.finance.yahoo.com/v1/finance/search",

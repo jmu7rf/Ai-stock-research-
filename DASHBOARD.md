@@ -2,7 +2,7 @@
 
 [Open Robinhood](https://robinhood.com)
 
-**Last refresh:** Jan 1, 2027 4:30 PM CT  
+**Last refresh:** Jan 2, 2027 8:36 AM CT  
 **Data as of:** 2026-12-31  
 
 > Research and monitoring only. This is not financial advice, not a recommendation to buy or sell any security, and not a prediction that any stock will rise. Data may be delayed or incomplete. Missing values are left blank rather than guessed. Past performance and model scores do not guarantee future results.
@@ -11,30 +11,46 @@
 
 | Rank | Move | Ticker | Name | Price | 1M | 6M | 1Y | Score | Confidence | 1D outlook |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| 1 | NEW | [CMRC](https://robinhood.com/stocks/CMRC/) | Commerce.com, Inc. | 4.11 | 17.8% | 30.5% | 1.2% | 75.2 | high | up |
+| 1 | NEW | [CMRC](https://robinhood.com/stocks/CMRC/) | Commerce.com, Inc. | 4.11 | 17.8% | 30.5% | 1.2% | 75.1 | high | up |
 | 2 | NEW | [WTF](https://robinhood.com/stocks/WTF/) | Waton Financial Limited | 3.10 | 133.1% | 13.1% | -4.3% | 72.7 | high | up |
 | 3 | NEW | [IPSC](https://robinhood.com/stocks/IPSC/) | Century Therapeutics, Inc. | 2.05 | 4.1% | -15.6% | 106.0% | 61.8 | high | flat |
 | 4 | NEW | [SERV](https://robinhood.com/stocks/SERV/) | Serve Robotics Inc. | 2.10 | -17.3% | -66.7% | -82.2% | 60.9 | high | flat |
-| 5 | NEW | [TMDE](https://robinhood.com/stocks/TMDE/) | TMD Energy Limited | 0.69 | 50.4% | -11.8% | 54.9% | 59.3 | high | flat |
-| 6 | NEW | [SFIX](https://robinhood.com/stocks/SFIX/) | Stitch Fix, Inc. | 3.43 | 30.9% | -10.7% | -33.0% | 58.3 | high | flat |
-| 7 | NEW | [XRX](https://robinhood.com/stocks/XRX/) | Xerox Holdings Corporation | 1.20 | 60.0% | -56.8% | -49.5% | 58.1 | high | flat |
-| 8 | NEW | [TMCI](https://robinhood.com/stocks/TMCI/) | Treace Medical Concepts, Inc. | 4.94 | 12.0% | 17.3% | 97.6% | 57.0 | high | flat |
-| 9 | NEW | [MDXG](https://robinhood.com/stocks/MDXG/) | MiMedx Group, Inc. | 3.42 | 9.3% | -13.4% | -47.2% | 55.8 | high | flat |
-| 10 | NEW | [NNBR](https://robinhood.com/stocks/NNBR/) | NN, Inc. | 3.81 | 14.4% | 9.2% | 184.3% | 54.6 | high | flat |
+| 5 | NEW | [SFIX](https://robinhood.com/stocks/SFIX/) | Stitch Fix, Inc. | 3.43 | 30.9% | -10.7% | -33.0% | 58.3 | high | flat |
+| 6 | NEW | [XRX](https://robinhood.com/stocks/XRX/) | Xerox Holdings Corporation | 1.20 | 60.0% | -56.8% | -49.5% | 58.0 | high | flat |
+| 7 | NEW | [TMCI](https://robinhood.com/stocks/TMCI/) | Treace Medical Concepts, Inc. | 4.94 | 12.0% | 17.3% | 97.6% | 56.9 | high | flat |
+| 8 | NEW | [MDXG](https://robinhood.com/stocks/MDXG/) | MiMedx Group, Inc. | 3.42 | 9.3% | -13.4% | -47.2% | 55.8 | high | flat |
+| 9 | NEW | [NNBR](https://robinhood.com/stocks/NNBR/) | NN, Inc. | 3.81 | 14.4% | 9.2% | 184.3% | 54.6 | high | flat |
+| 10 | NEW | [CERS](https://robinhood.com/stocks/CERS/) | Cerus Corporation | 2.39 | 10.1% | -24.4% | 21.3% | 52.6 | high | flat |
+
+## Beginner metrics for the top 10
+
+These are research signals, not guarantees. Missing values stay n/a.
+
+| Ticker | Trend | RSI | Rel. volume | Signals | Setup |
+| --- | --- | ---: | ---: | --- | --- |
+| [CMRC](https://robinhood.com/stocks/CMRC/) | Above 50-day | 66 | 1.8x | 6 of 9 signals present | Price is above its 50-day average with relative volume 1.8x and RSI 66 — an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn). |
+| [WTF](https://robinhood.com/stocks/WTF/) | Above 50-day | 77 | 3.6x | 6 of 9 signals present | Price is above its 50-day average with relative volume 3.6x and RSI 77 — an uptrend that looks overbought. Cash runway is about 18 months, so dilution risk looks lower. |
+| [IPSC](https://robinhood.com/stocks/IPSC/) | Above 50-day | 58 | 1.0x | 5 of 9 signals present | Price is above its 50-day average with relative volume 1.0x and RSI 58 — an uptrend that isn't overheated yet. Cash runway is about 6 months, so dilution risk looks moderate. |
+| [SERV](https://robinhood.com/stocks/SERV/) | Below 50-day | 44 | 1.2x | 2 of 9 signals present | Price is below its 50-day average, so the short-term trend is not clearly up. Cash runway is about 4 months, so dilution risk looks moderate. |
+| [SFIX](https://robinhood.com/stocks/SFIX/) | Above 50-day | 57 | 0.6x | 5 of 9 signals present | Price is above its 50-day average with relative volume 0.6x and RSI 57 — an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn). |
+| [XRX](https://robinhood.com/stocks/XRX/) | Above 50-day | 53 | 1.1x | 4 of 9 signals present | Price is above its 50-day average with relative volume 1.1x and RSI 53 — an uptrend that isn't overheated yet. Cash runway is about 48 months, so dilution risk looks lower. |
+| [TMCI](https://robinhood.com/stocks/TMCI/) | Above 50-day | 50 | 1.3x | 3 of 9 signals present | Price is above its 50-day average with relative volume 1.3x and RSI 50 — an uptrend that isn't overheated yet. Cash runway is about 97 months, so dilution risk looks lower. |
+| [MDXG](https://robinhood.com/stocks/MDXG/) | Above 50-day | 58 | 1.0x | 4 of 9 signals present | Price is above its 50-day average with relative volume 1.0x and RSI 58 — an uptrend that isn't overheated yet. Cash runway is about 256 months, so dilution risk looks lower. |
+| [NNBR](https://robinhood.com/stocks/NNBR/) | Above 50-day | 56 | 0.5x | 5 of 9 signals present | Price is above its 50-day average with relative volume 0.5x and RSI 56 — an uptrend that isn't overheated yet. Cash runway is n/a (operating cash flow is not negative, so runway is not estimated from burn). |
+| [CERS](https://robinhood.com/stocks/CERS/) | Above 50-day | 52 | 0.5x | 3 of 9 signals present | Price is above its 50-day average with relative volume 0.5x and RSI 52 — an uptrend that isn't overheated yet. Cash runway is about 54 months, so dilution risk looks lower. |
 
 ## Near-term hot stocks
 
 | Ticker | Price | Volume vs avg | Why flagged |
 | --- | ---: | ---: | --- |
-| [WTF](https://robinhood.com/stocks/WTF/) | 3.10 | 6.36x | breaking/positive catalyst news or filing; unusual volume (6.4x average); positive 1-month momentum (133.1%) |
-| [CMRC](https://robinhood.com/stocks/CMRC/) | 4.11 | 2.66x | breaking/positive catalyst news or filing; unusual volume (2.7x average); positive 1-month momentum (17.8%) |
-| [TMDE](https://robinhood.com/stocks/TMDE/) | 0.69 | 3.57x | unusual volume (3.6x average); positive 1-month momentum (50.4%) |
-| [TMCI](https://robinhood.com/stocks/TMCI/) | 4.94 | 1.71x | breaking/positive catalyst news or filing; positive 1-month momentum (12.0%) with above-average volume |
-| [ASPN](https://robinhood.com/stocks/ASPN/) | 4.17 | 1.72x | breaking/positive catalyst news or filing |
-| [XRX](https://robinhood.com/stocks/XRX/) | 1.20 | 1.62x | positive 1-month momentum (60.0%) |
-| [HTZ](https://robinhood.com/stocks/HTZ/) | 0.83 | 1.58x | breaking/positive catalyst news or filing |
-| [SERV](https://robinhood.com/stocks/SERV/) | 2.10 | 1.38x | breaking/positive catalyst news or filing |
-| [SPWH](https://robinhood.com/stocks/SPWH/) | 2.88 | 0.89x | positive 1-month momentum (112.5%) |
+| [WTF](https://robinhood.com/stocks/WTF/) | 3.10 | 6.26x | breaking/positive catalyst news or filing; unusual volume (6.3x average); positive 1-month momentum (133.1%) |
+| [CMRC](https://robinhood.com/stocks/CMRC/) | 4.11 | 2.64x | breaking/positive catalyst news or filing; unusual volume (2.6x average); positive 1-month momentum (17.8%) |
+| [TMCI](https://robinhood.com/stocks/TMCI/) | 4.94 | 1.69x | breaking/positive catalyst news or filing; positive 1-month momentum (12.0%) with above-average volume |
+| [ASPN](https://robinhood.com/stocks/ASPN/) | 4.17 | 1.71x | breaking/positive catalyst news or filing |
+| [XRX](https://robinhood.com/stocks/XRX/) | 1.20 | 1.60x | positive 1-month momentum (60.0%) |
+| [HTZ](https://robinhood.com/stocks/HTZ/) | 0.83 | 1.57x | breaking/positive catalyst news or filing |
+| [SERV](https://robinhood.com/stocks/SERV/) | 2.10 | 1.37x | breaking/positive catalyst news or filing |
+| [SPWH](https://robinhood.com/stocks/SPWH/) | 2.88 | 0.88x | positive 1-month momentum (112.5%) |
 | [SFIX](https://robinhood.com/stocks/SFIX/) | 3.43 | 0.81x | positive 1-month momentum (30.9%) |
 | [DSX](https://robinhood.com/stocks/DSX/) | 2.87 | 0.65x | positive 1-month momentum (24.3%) |
 
@@ -92,17 +108,6 @@
 - [SERV filed 8-K: CURRENT REPORT](https://www.sec.gov/Archives/edgar/data/1832483/000121390026071318/ea0295519-8k_serve.htm) · SEC EDGAR · sec_filing · Jun 24, 2026 · neutral
 - [SERV filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1832483/000183248326000025/serv-20260617.htm) · SEC EDGAR · sec_filing · Jun 18, 2026 · neutral
 
-### [TMDE](https://robinhood.com/stocks/TMDE/) · TMD Energy Limited · 8 items
-
-- [TMDE filed 20-F: 20-F](https://www.sec.gov/Archives/edgar/data/2009714/000149315226049262/form20-f.htm) · SEC EDGAR · sec_filing · Oct 29, 2026 · neutral
-- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226049261/form6-k.htm) · SEC EDGAR · sec_filing · Oct 29, 2026 · neutral
-- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226049260/form6-k.htm) · SEC EDGAR · sec_filing · Oct 29, 2026 · neutral
-- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226046130/form6-k.htm) · SEC EDGAR · sec_filing · Oct 7, 2026 · neutral
-- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226042044/form6-k.htm) · SEC EDGAR · sec_filing · Sep 10, 2026 · neutral
-- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226037106/form6-k.htm) · SEC EDGAR · sec_filing · Aug 11, 2026 · neutral
-- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226031084/form6-k.htm) · SEC EDGAR · sec_filing · Jun 29, 2026 · neutral
-- [TMDE filed 6-K: 6-K](https://www.sec.gov/Archives/edgar/data/2009714/000149315226027627/form6-k.htm) · SEC EDGAR · sec_filing · Jun 8, 2026 · neutral
-
 ### [SFIX](https://robinhood.com/stocks/SFIX/) · Stitch Fix, Inc. · 8 items
 
 - [SFIX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1576942/000162828026079691/sfix-20261215.htm) · SEC EDGAR · sec_filing · Dec 16, 2026 · neutral
@@ -114,23 +119,27 @@
 - [SFIX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1576942/000162828026050133/sfix-20260722.htm) · SEC EDGAR · sec_filing · Jul 28, 2026 · neutral
 - [SFIX filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1576942/000162828026042504/sfix-20260502.htm) · SEC EDGAR · sec_filing · Jun 11, 2026 · neutral
 
-### [XRX](https://robinhood.com/stocks/XRX/) · Xerox Holdings Corporation · 1 item
+### [XRX](https://robinhood.com/stocks/XRX/) · Xerox Holdings Corporation · 8 items
 
 - [XRX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1770450/000119312526460692/d134827d8k.htm) · SEC EDGAR · sec_filing · Nov 13, 2026 · neutral
+- [XRX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1770450/000119312526458602/d128835d8k.htm) · SEC EDGAR · sec_filing · Nov 12, 2026 · neutral
+- [XRX filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1770450/000177045026000051/xrx-20260930.htm) · SEC EDGAR · sec_filing · Nov 5, 2026 · neutral
+- [XRX filed S-3: EX-FILING FEES](https://www.sec.gov/Archives/edgar/data/1770450/000119312526438353/d19055dexfilingfees.htm) · SEC EDGAR · sec_filing · Oct 30, 2026 · neutral
+- [XRX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1770450/000119312526437046/d18274d8k.htm) · SEC EDGAR · sec_filing · Oct 29, 2026 · neutral
+- [XRX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1770450/000177045026000044/xrx-20261029.htm) · SEC EDGAR · sec_filing · Oct 29, 2026 · neutral
+- [XRX filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1770450/000177045026000040/xrx-20260630.htm) · SEC EDGAR · sec_filing · Aug 6, 2026 · neutral
+- [XRX filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1770450/000177045026000034/xrx-20260730.htm) · SEC EDGAR · sec_filing · Jul 30, 2026 · neutral
 
-### [TMCI](https://robinhood.com/stocks/TMCI/) · Treace Medical Concepts, Inc. · 2 items
+### [TMCI](https://robinhood.com/stocks/TMCI/) · Treace Medical Concepts, Inc. · 4 items
 
 - [Treace Medical Concepts Shares Rise After Stifel Upgrade](https://finance.yahoo.com/markets/stocks/articles/treace-medical-concepts-shares-rise-200445436.html) · MT Newswires · analyst_upgrade · Nov 9, 2026 · positive
 - [Stifel Upgrades Treace Medical Concepts to Buy From Hold, Price Target is $6.50](https://finance.yahoo.com/markets/stocks/articles/stifel-upgrades-treace-medical-concepts-121237522.html) · MT Newswires · analyst_upgrade · Nov 9, 2026 · positive
+- [TMCI filed 10-Q: 10-Q](https://www.sec.gov/Archives/edgar/data/1630627/000119312526450722/tmci-20260930.htm) · SEC EDGAR · sec_filing · Nov 6, 2026 · neutral
+- [TMCI filed 8-K: 8-K](https://www.sec.gov/Archives/edgar/data/1630627/000119312526450715/tmci-20261106.htm) · SEC EDGAR · sec_filing · Nov 6, 2026 · neutral
 
 ### [NNBR](https://robinhood.com/stocks/NNBR/) · NN, Inc. · 1 item
 
 - [NN (NNBR) Upgraded to Strong Buy: What Does It Mean for the Stock?](https://finance.yahoo.com/markets/stocks/articles/nn-nnbr-upgraded-strong-buy-160002745.html) · Zacks · analyst_upgrade · Dec 25, 2026 · positive
-
-### [AMBP](https://robinhood.com/stocks/AMBP/) · Ardagh Metal Packaging S.A. · 2 items
-
-- [Ardagh Metal Packaging Launches $1.37 Billion in Debt Notes](https://finance.yahoo.com/markets/stocks/articles/ardagh-metal-packaging-launches-1-100301421.html) · MT Newswires · product_launch · Nov 18, 2026 · positive
-- [Ardagh Metal Packaging S.A. Launches €1,250 Million Senior Secured Floating Rate Green Notes Offering](https://finance.yahoo.com/markets/stocks/articles/ardagh-metal-packaging-launches-1-093200539.html) · PR Newswire · product_launch · Nov 18, 2026 · positive
 
 ### [VRRM](https://robinhood.com/stocks/VRRM/) · Verra Mobility Corporation · 1 item
 
@@ -169,9 +178,9 @@
 
 - [Gilat Satellite Networks Wins Multi-Million-Dollar Orders for US Army SATCOM Upgrades](https://finance.yahoo.com/technology/articles/gilat-satellite-networks-wins-multi-124152686.html) · MT Newswires · analyst_upgrade · Dec 14, 2026 · positive
 
-### [LAR](https://robinhood.com/stocks/LAR/) · Lithium Argentina AG · 1 item
+### [AMBP](https://robinhood.com/stocks/AMBP/) · Ardagh Metal Packaging S.A. · 1 item
 
-- [Deutsche Bank Adjusts Lithium Argentina AG Price Target to $6.90 From $8.75, Maintains Buy Rating](https://finance.yahoo.com/markets/stocks/articles/deutsche-bank-adjusts-lithium-argentina-111702788.html) · MT Newswires · analyst_upgrade · Oct 27, 2026 · positive
+- [Ardagh Metal Packaging Launches $1.37 Billion in Debt Notes](https://finance.yahoo.com/markets/stocks/articles/ardagh-metal-packaging-launches-1-100301421.html) · MT Newswires · product_launch · Nov 18, 2026 · positive
 
 ### [BDN](https://robinhood.com/stocks/BDN/) · Brandywine Realty Trust · 1 item
 
@@ -204,6 +213,10 @@
 ### [LZ](https://robinhood.com/stocks/LZ/) · LegalZoom.com, Inc. · 1 item
 
 - [LegalZoom Introduces a New Way to Start and Run a Business](https://finance.yahoo.com/small-business/articles/legalzoom-introduces-way-start-run-140000008.html) · GlobeNewswire · product_launch · Dec 17, 2026 · positive
+
+### [PGEN](https://robinhood.com/stocks/PGEN/) · Precigen, Inc. · 1 item
+
+- [Precigen Posts Strong Q3: PAPZIMEOS Net Revenue Rose 37%; Positive Cash Flow Achieved Ahead of Schedule](https://finance.yahoo.com/healthcare/articles/precigen-posts-strong-q3-papzimeos-113000328.html) · ACCESS Newswire · revenue_growth · Nov 10, 2026 · positive
 
 ## Forecasts
 
@@ -270,51 +283,51 @@ Latest snapshot: 2026-12-31
 
 | Rank | Ticker | Score | Move |
 | ---: | --- | ---: | --- |
-| 1 | [CMRC](https://robinhood.com/stocks/CMRC/) | 75.2 | NEW |
+| 1 | [CMRC](https://robinhood.com/stocks/CMRC/) | 75.1 | NEW |
 | 2 | [WTF](https://robinhood.com/stocks/WTF/) | 72.7 | NEW |
 | 3 | [IPSC](https://robinhood.com/stocks/IPSC/) | 61.8 | NEW |
 | 4 | [SERV](https://robinhood.com/stocks/SERV/) | 60.9 | NEW |
-| 5 | [TMDE](https://robinhood.com/stocks/TMDE/) | 59.3 | NEW |
-| 6 | [SFIX](https://robinhood.com/stocks/SFIX/) | 58.3 | NEW |
-| 7 | [XRX](https://robinhood.com/stocks/XRX/) | 58.1 | NEW |
-| 8 | [TMCI](https://robinhood.com/stocks/TMCI/) | 57.0 | NEW |
-| 9 | [MDXG](https://robinhood.com/stocks/MDXG/) | 55.8 | NEW |
-| 10 | [NNBR](https://robinhood.com/stocks/NNBR/) | 54.6 | NEW |
-| 11 | [AMBP](https://robinhood.com/stocks/AMBP/) | 53.1 | NEW |
-| 12 | [CERS](https://robinhood.com/stocks/CERS/) | 52.6 | NEW |
-| 13 | [VRRM](https://robinhood.com/stocks/VRRM/) | 51.4 | NEW |
-| 14 | [DSX](https://robinhood.com/stocks/DSX/) | 51.4 | NEW |
-| 15 | [ABUS](https://robinhood.com/stocks/ABUS/) | 51.4 | NEW |
-| 16 | [VISN](https://robinhood.com/stocks/VISN/) | 50.6 | NEW |
-| 17 | [LXRX](https://robinhood.com/stocks/LXRX/) | 50.5 | NEW |
-| 18 | [VNDA](https://robinhood.com/stocks/VNDA/) | 49.8 | NEW |
-| 19 | [ABEV](https://robinhood.com/stocks/ABEV/) | 49.6 | NEW |
-| 20 | [TTEC](https://robinhood.com/stocks/TTEC/) | 49.3 | NEW |
-| 21 | [TKC](https://robinhood.com/stocks/TKC/) | 49.0 | NEW |
-| 22 | [MNKD](https://robinhood.com/stocks/MNKD/) | 48.7 | NEW |
-| 23 | [ENVX](https://robinhood.com/stocks/ENVX/) | 48.4 | NEW |
-| 24 | [USAS](https://robinhood.com/stocks/USAS/) | 48.1 | NEW |
-| 25 | [CLOV](https://robinhood.com/stocks/CLOV/) | 48.0 | NEW |
-| 26 | [ICL](https://robinhood.com/stocks/ICL/) | 48.0 | NEW |
-| 27 | [COUR](https://robinhood.com/stocks/COUR/) | 47.8 | NEW |
-| 28 | [SPWH](https://robinhood.com/stocks/SPWH/) | 47.4 | NEW |
-| 29 | [ASPN](https://robinhood.com/stocks/ASPN/) | 47.2 | NEW |
-| 30 | [BGS](https://robinhood.com/stocks/BGS/) | 46.9 | NEW |
-| 31 | [GILT](https://robinhood.com/stocks/GILT/) | 46.7 | NEW |
-| 32 | [GEVO](https://robinhood.com/stocks/GEVO/) | 46.5 | NEW |
-| 33 | [LAR](https://robinhood.com/stocks/LAR/) | 45.8 | NEW |
-| 34 | [BDN](https://robinhood.com/stocks/BDN/) | 45.7 | NEW |
-| 35 | [HTZ](https://robinhood.com/stocks/HTZ/) | 45.7 | NEW |
-| 36 | [PLX](https://robinhood.com/stocks/PLX/) | 45.6 | NEW |
-| 37 | [BTE](https://robinhood.com/stocks/BTE/) | 45.0 | NEW |
-| 38 | [INTR](https://robinhood.com/stocks/INTR/) | 44.9 | NEW |
-| 39 | [POWW](https://robinhood.com/stocks/POWW/) | 44.5 | NEW |
-| 40 | [GGB](https://robinhood.com/stocks/GGB/) | 44.5 | NEW |
-| 41 | [ALEC](https://robinhood.com/stocks/ALEC/) | 44.1 | NEW |
-| 42 | [LYG](https://robinhood.com/stocks/LYG/) | 43.7 | NEW |
-| 43 | [DNN](https://robinhood.com/stocks/DNN/) | 43.7 | NEW |
-| 44 | [MPT](https://robinhood.com/stocks/MPT/) | 43.4 | NEW |
-| 45 | [LZ](https://robinhood.com/stocks/LZ/) | 42.3 | NEW |
+| 5 | [SFIX](https://robinhood.com/stocks/SFIX/) | 58.3 | NEW |
+| 6 | [XRX](https://robinhood.com/stocks/XRX/) | 58.0 | NEW |
+| 7 | [TMCI](https://robinhood.com/stocks/TMCI/) | 56.9 | NEW |
+| 8 | [MDXG](https://robinhood.com/stocks/MDXG/) | 55.8 | NEW |
+| 9 | [NNBR](https://robinhood.com/stocks/NNBR/) | 54.6 | NEW |
+| 10 | [CERS](https://robinhood.com/stocks/CERS/) | 52.6 | NEW |
+| 11 | [ABUS](https://robinhood.com/stocks/ABUS/) | 51.6 | NEW |
+| 12 | [VRRM](https://robinhood.com/stocks/VRRM/) | 51.4 | NEW |
+| 13 | [DSX](https://robinhood.com/stocks/DSX/) | 51.4 | NEW |
+| 14 | [VISN](https://robinhood.com/stocks/VISN/) | 50.6 | NEW |
+| 15 | [LXRX](https://robinhood.com/stocks/LXRX/) | 50.6 | NEW |
+| 16 | [VNDA](https://robinhood.com/stocks/VNDA/) | 49.8 | NEW |
+| 17 | [ABEV](https://robinhood.com/stocks/ABEV/) | 49.6 | NEW |
+| 18 | [TTEC](https://robinhood.com/stocks/TTEC/) | 49.3 | NEW |
+| 19 | [TKC](https://robinhood.com/stocks/TKC/) | 49.0 | NEW |
+| 20 | [MNKD](https://robinhood.com/stocks/MNKD/) | 48.7 | NEW |
+| 21 | [ENVX](https://robinhood.com/stocks/ENVX/) | 48.4 | NEW |
+| 22 | [USAS](https://robinhood.com/stocks/USAS/) | 48.0 | NEW |
+| 23 | [CLOV](https://robinhood.com/stocks/CLOV/) | 48.0 | NEW |
+| 24 | [ICL](https://robinhood.com/stocks/ICL/) | 48.0 | NEW |
+| 25 | [COUR](https://robinhood.com/stocks/COUR/) | 47.8 | NEW |
+| 26 | [SPWH](https://robinhood.com/stocks/SPWH/) | 47.4 | NEW |
+| 27 | [ASPN](https://robinhood.com/stocks/ASPN/) | 47.2 | NEW |
+| 28 | [BGS](https://robinhood.com/stocks/BGS/) | 46.9 | NEW |
+| 29 | [GILT](https://robinhood.com/stocks/GILT/) | 46.7 | NEW |
+| 30 | [GEVO](https://robinhood.com/stocks/GEVO/) | 46.5 | NEW |
+| 31 | [AMBP](https://robinhood.com/stocks/AMBP/) | 46.5 | NEW |
+| 32 | [BDN](https://robinhood.com/stocks/BDN/) | 45.7 | NEW |
+| 33 | [HTZ](https://robinhood.com/stocks/HTZ/) | 45.7 | NEW |
+| 34 | [PLX](https://robinhood.com/stocks/PLX/) | 45.6 | NEW |
+| 35 | [BTE](https://robinhood.com/stocks/BTE/) | 45.0 | NEW |
+| 36 | [INTR](https://robinhood.com/stocks/INTR/) | 44.9 | NEW |
+| 37 | [POWW](https://robinhood.com/stocks/POWW/) | 44.5 | NEW |
+| 38 | [GGB](https://robinhood.com/stocks/GGB/) | 44.5 | NEW |
+| 39 | [ALEC](https://robinhood.com/stocks/ALEC/) | 44.1 | NEW |
+| 40 | [DNN](https://robinhood.com/stocks/DNN/) | 43.7 | NEW |
+| 41 | [LYG](https://robinhood.com/stocks/LYG/) | 43.7 | NEW |
+| 42 | [MPT](https://robinhood.com/stocks/MPT/) | 43.4 | NEW |
+| 43 | [ASM](https://robinhood.com/stocks/ASM/) | 42.4 | NEW |
+| 44 | [LZ](https://robinhood.com/stocks/LZ/) | 42.3 | NEW |
+| 45 | [PGEN](https://robinhood.com/stocks/PGEN/) | 41.3 | NEW |
 | 46 | [QS](https://robinhood.com/stocks/QS/) | 41.3 | NEW |
 | 47 | [TLRY](https://robinhood.com/stocks/TLRY/) | 41.1 | NEW |
 | 48 | [EVGO](https://robinhood.com/stocks/EVGO/) | 40.9 | NEW |
@@ -329,22 +342,22 @@ Latest snapshot: 2026-12-31
 | [WTF](https://robinhood.com/stocks/WTF/) | 1 | 2 | 2 |
 | [IPSC](https://robinhood.com/stocks/IPSC/) | 1 | 3 | 3 |
 | [SERV](https://robinhood.com/stocks/SERV/) | 1 | 4 | 4 |
-| [TMDE](https://robinhood.com/stocks/TMDE/) | 1 | 5 | 5 |
-| [SFIX](https://robinhood.com/stocks/SFIX/) | 1 | 6 | 6 |
-| [XRX](https://robinhood.com/stocks/XRX/) | 1 | 7 | 7 |
-| [TMCI](https://robinhood.com/stocks/TMCI/) | 1 | 8 | 8 |
-| [MDXG](https://robinhood.com/stocks/MDXG/) | 1 | 9 | 9 |
-| [NNBR](https://robinhood.com/stocks/NNBR/) | 1 | 10 | 10 |
-| [AMBP](https://robinhood.com/stocks/AMBP/) | 1 | 11 | 11 |
-| [CERS](https://robinhood.com/stocks/CERS/) | 1 | 12 | 12 |
-| [VRRM](https://robinhood.com/stocks/VRRM/) | 1 | 13 | 13 |
-| [DSX](https://robinhood.com/stocks/DSX/) | 1 | 14 | 14 |
-| [ABUS](https://robinhood.com/stocks/ABUS/) | 1 | 15 | 15 |
-| [VISN](https://robinhood.com/stocks/VISN/) | 1 | 16 | 16 |
-| [LXRX](https://robinhood.com/stocks/LXRX/) | 1 | 17 | 17 |
-| [VNDA](https://robinhood.com/stocks/VNDA/) | 1 | 18 | 18 |
-| [ABEV](https://robinhood.com/stocks/ABEV/) | 1 | 19 | 19 |
-| [TTEC](https://robinhood.com/stocks/TTEC/) | 1 | 20 | 20 |
+| [SFIX](https://robinhood.com/stocks/SFIX/) | 1 | 5 | 5 |
+| [XRX](https://robinhood.com/stocks/XRX/) | 1 | 6 | 6 |
+| [TMCI](https://robinhood.com/stocks/TMCI/) | 1 | 7 | 7 |
+| [MDXG](https://robinhood.com/stocks/MDXG/) | 1 | 8 | 8 |
+| [NNBR](https://robinhood.com/stocks/NNBR/) | 1 | 9 | 9 |
+| [CERS](https://robinhood.com/stocks/CERS/) | 1 | 10 | 10 |
+| [ABUS](https://robinhood.com/stocks/ABUS/) | 1 | 11 | 11 |
+| [VRRM](https://robinhood.com/stocks/VRRM/) | 1 | 12 | 12 |
+| [DSX](https://robinhood.com/stocks/DSX/) | 1 | 13 | 13 |
+| [VISN](https://robinhood.com/stocks/VISN/) | 1 | 14 | 14 |
+| [LXRX](https://robinhood.com/stocks/LXRX/) | 1 | 15 | 15 |
+| [VNDA](https://robinhood.com/stocks/VNDA/) | 1 | 16 | 16 |
+| [ABEV](https://robinhood.com/stocks/ABEV/) | 1 | 17 | 17 |
+| [TTEC](https://robinhood.com/stocks/TTEC/) | 1 | 18 | 18 |
+| [TKC](https://robinhood.com/stocks/TKC/) | 1 | 19 | 19 |
+| [MNKD](https://robinhood.com/stocks/MNKD/) | 1 | 20 | 20 |
 
 ## Where to look
 
